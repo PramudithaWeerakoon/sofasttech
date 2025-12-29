@@ -1,17 +1,13 @@
-import {
-  ArrowRightIcon,
-  ChevronRightIcon,
-  MailIcon,
-  MapPinIcon,
-  PhoneIcon,
-} from "lucide-react";
-import React from "react";
+import { ArrowRightIcon, ChevronRightIcon } from "lucide-react";
 import { Button } from "../../components/ui/button";
-import { Card, CardContent } from "../../components/ui/card";
 import { Checkbox } from "../../components/ui/checkbox";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { Textarea } from "../../components/ui/textarea";
+import { Footer, CodeBlockDemo, WorldMapDemo } from "../../components";
+
+
+
 
 const navigationItems = [
   { label: "How to start", href: "#" },
@@ -100,7 +96,7 @@ const staffRoles = [
   { icon: "/padlock-1.png", title: "Information Scurity\nEngineers" },
   { icon: "/go-logo-black-1.png", title: "Golang Dev" },
   { icon: "/idea-1.png", title: "Product Designer" },
-  { icon: "/database-1.png", title: "Database admin" },
+
 ];
 
 const technologies = [
@@ -117,35 +113,7 @@ const clientLogos = [
   { text: "Logo" },
 ];
 
-const footerCompany = [
-  { label: "About Us", href: "#" },
-  { label: "Success Stories", href: "#" },
-  { label: "Privacy Policy", href: "#" },
-  { label: "Terms & Conditions", href: "#" },
-  { label: "Contact Us", href: "#" },
-];
 
-const footerServices = [
-  { label: "Hire Permanent Staff", href: "#" },
-  { label: "Staff Augmentation", href: "#" },
-  { label: "Software Outsourcing", href: "#" },
-  { label: "Build Remote Office", href: "#" },
-];
-
-const footerHowToStart = [
-  { label: "You Asked", href: "#" },
-  { label: "We Proceed", href: "#" },
-  { label: "Negotiate", href: "#" },
-  { label: "You Get", href: "#" },
-];
-
-const socialIcons = [
-  { src: "/linkedin.svg", alt: "LinkedIn" },
-  { src: "/facebook.svg", alt: "Facebook" },
-  { src: "/instagram.svg", alt: "Instagram" },
-  { src: "/twitter.svg", alt: "Twitter" },
-  { src: "/youtube.svg", alt: "YouTube" },
-];
 
 export const Frame = (): JSX.Element => {
   return (
@@ -168,12 +136,12 @@ export const Frame = (): JSX.Element => {
                 {item.label}
                 {(item.label === "Services" ||
                   item.label === "Technologies") && (
-                  <img
-                    className="inline-block ml-2 w-6 h-6"
-                    alt="Dropdown"
-                    src="/keyboard-arrow-down.svg"
-                  />
-                )}
+                    <img
+                      className="inline-block ml-2 w-6 h-6"
+                      alt="Dropdown"
+                      src="/keyboard-arrow-down.svg"
+                    />
+                  )}
               </a>
             ))}
             <a
@@ -242,36 +210,118 @@ export const Frame = (): JSX.Element => {
           </div>
         </section>
 
-        <section className="shadow-shadow bg-[linear-gradient(90deg,rgba(255,153,0,1)_0%,rgba(242,203,0,1)_100%)] py-[76px]">
-          <div className="text-center mb-[56px]">
-            <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-[22px] tracking-[0] leading-[normal] mb-4">
-              How to Start
+        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 lg:py-24">
+          <div className="text-center mb-12">
+            <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-4">
+              Code Quality
             </p>
-            <h2 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205f] text-[46px] text-center tracking-[0] leading-[58px] mb-6">
-              Easy Process
+            <h2 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-3xl lg:text-[46px] tracking-[0] leading-tight lg:leading-[58px] mb-8">
+              Clean Code Examples
             </h2>
-            <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg text-center tracking-[0] leading-[normal] max-w-[453px] mx-auto">
-              We specialize in helping you build a team of expert developers,
-              testers, and leaders.
+            <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] max-w-[600px] mx-auto mb-12">
+              Our developers write clean, maintainable code following industry best practices
             </p>
           </div>
 
-          <div className="flex flex-wrap items-start justify-center gap-8 lg:gap-[54px] px-8 lg:px-16 xl:px-24 2xl:px-32">
-            {processSteps.map((step, index) => (
-              <div key={index} className="flex flex-col items-center">
-                <img
-                  className="w-[125px] h-[123px] mb-6"
-                  alt={step.title}
-                  src={step.icon}
-                />
-                <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205f] text-[46px] tracking-[0] leading-[58px] mb-2">
-                  {step.number}
+          <CodeBlockDemo />
+        </section>
+
+        <WorldMapDemo />
+
+        <section className="relative py-20 lg:py-28 bg-gradient-to-br from-[#001c83] via-[#16205e] to-[#001c83] overflow-hidden">
+          {/* Animated background elements */}
+          <div className="absolute inset-0 opacity-20">
+            <div className="absolute top-10 left-10 w-72 h-72 bg-[#ff9900] rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-10 right-10 w-96 h-96 bg-[#f2cb00] rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-gradient-to-r from-[#ff9900]/30 to-[#f2cb00]/30 rounded-full blur-3xl" />
+          </div>
+
+          {/* Decorative grid pattern */}
+          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
+
+          <div className="relative z-10 px-8 lg:px-16 xl:px-24 2xl:px-32">
+            {/* Section Header */}
+            <div className="text-center mb-20">
+              <div className="inline-flex items-center gap-3 mb-6 px-8 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
+                <div className="w-2 h-2 rounded-full bg-[#f2cb00] animate-ping" />
+                <p className="[font-family:'Poppins',Helvetica] font-bold text-[#f2cb00] text-[20px] tracking-widest uppercase">
+                  How to Start
                 </p>
-                <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205f] text-[28px] tracking-[0] leading-9 whitespace-nowrap">
-                  {step.title}
-                </p>
+                <div className="w-2 h-2 rounded-full bg-[#f2cb00] animate-ping" style={{ animationDelay: '0.5s' }} />
               </div>
-            ))}
+              <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-[56px] tracking-tight leading-tight mb-6">
+                Easy Process
+              </h2>
+              <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg lg:text-xl max-w-2xl mx-auto leading-relaxed">
+                We specialize in helping you build a team of expert developers, testers, and leaders through our streamlined 4-step process.
+              </p>
+            </div>
+
+            {/* Process Steps - Timeline Style */}
+            <div className="max-w-7xl mx-auto">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-6 relative">
+                {/* Connection line for desktop */}
+                <div className="hidden lg:block absolute top-24 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-white/30 to-transparent" style={{ top: '80px' }} />
+
+                {processSteps.map((step, index) => (
+                  <div
+                    key={index}
+                    className="group relative"
+                  >
+                    {/* Connector arrow (desktop only) */}
+                    {index < processSteps.length - 1 && (
+                      <div className="hidden lg:block absolute top-[80px] -right-3 z-10">
+                        <ChevronRightIcon className="w-6 h-6 text-[#f2cb00] animate-pulse" />
+                      </div>
+                    )}
+
+                    {/* Step Card */}
+                    <div className="relative bg-white/10 backdrop-blur-lg rounded-2xl p-8 border border-white/20 transition-all duration-500 hover:bg-white/20 hover:border-[#f2cb00]/50 hover:scale-105 hover:-translate-y-2 shadow-xl hover:shadow-2xl">
+                      {/* Step number badge */}
+                      <div className="absolute -top-5 -right-5 w-14 h-14 bg-gradient-to-br from-[#ff9900] to-[#f2cb00] rounded-2xl flex items-center justify-center shadow-lg rotate-12 group-hover:rotate-0 transition-transform duration-300">
+                        <span className="[font-family:'Poppins',Helvetica] font-bold text-white text-2xl">
+                          {step.number}
+                        </span>
+                      </div>
+
+                      {/* Icon container */}
+                      <div className="relative mb-6">
+                        <div className="w-32 h-32 mx-auto rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center transition-all duration-300 group-hover:bg-white/30 group-hover:scale-110 group-hover:rotate-6 border border-white/30">
+                          <div className="absolute inset-0 bg-gradient-to-br from-[#ff9900]/20 to-[#f2cb00]/20 rounded-2xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                          <img
+                            className="w-20 h-20 object-cover relative z-10 transition-transform duration-300 group-hover:scale-110"
+                            alt={step.title}
+                            src={step.icon}
+                          />
+                        </div>
+                      </div>
+
+                      {/* Step title */}
+                      <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-2xl text-center tracking-tight mb-3 group-hover:text-[#f2cb00] transition-colors duration-300">
+                        {step.title}
+                      </h3>
+
+                      {/* Decorative line */}
+                      <div className="h-1 w-16 bg-gradient-to-r from-[#ff9900] to-[#f2cb00] rounded-full mx-auto opacity-0 group-hover:opacity-100 group-hover:w-24 transition-all duration-500" />
+
+                      {/* Glow effect on hover */}
+                      <div className="absolute inset-0 rounded-2xl bg-gradient-to-br from-[#ff9900]/0 via-[#f2cb00]/0 to-[#ff9900]/0 group-hover:from-[#ff9900]/20 group-hover:via-[#f2cb00]/20 group-hover:to-[#ff9900]/20 transition-all duration-500 -z-10 blur-xl" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Bottom CTA */}
+            <div className="text-center mt-16">
+              <Button className="group relative overflow-hidden rounded-xl shadow-[0px_10px_40px_rgba(242,203,0,0.4)] bg-white hover:bg-white/95 transition-all duration-300 [font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-lg px-12 py-5 border-0 hover:scale-105">
+                <span className="relative z-10 flex items-center gap-2">
+                  Get Started Now
+                  <ArrowRightIcon className="w-6 h-6 transition-transform duration-300 group-hover:translate-x-2" />
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#f2cb00]/20 via-[#ff9900]/20 to-[#f2cb00]/20 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+              </Button>
+            </div>
           </div>
         </section>
 
@@ -314,36 +364,85 @@ export const Frame = (): JSX.Element => {
           </div>
         </section>
 
-        <section className="bg-[#f8f8f8] py-16 lg:py-24">
-          <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
-            <div className="mb-[59px]">
-              <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#001c83] text-[22px] tracking-[0] leading-[normal] mb-4">
-                Specialized
-              </p>
-              <h2 className="[font-family:'Poppins',Helvetica] font-semibold text-[#001c83] text-3xl lg:text-[46px] tracking-[0] leading-tight lg:leading-[58px]">
+        <section className="relative py-16 lg:py-24 bg-gradient-to-br from-[#f9fafb] via-white to-[#f3f4f6] overflow-hidden">
+          {/* Animated background patterns */}
+          <div className="absolute inset-0 opacity-30">
+            <div className="absolute top-0 left-1/4 w-64 h-64 bg-gradient-to-br from-[#ff9900]/20 to-[#f2cb00]/20 rounded-full blur-3xl animate-pulse" />
+            <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-gradient-to-tl from-[#16205e]/10 to-[#001c83]/10 rounded-full blur-3xl animate-pulse" style={{ animationDelay: '1s' }} />
+          </div>
+
+          <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 relative z-10">
+            {/* Section Header */}
+            <div className="mb-16 text-center">
+              <div className="inline-flex items-center gap-2 mb-6 px-6 py-2 bg-gradient-to-r from-[#ff9900]/10 via-[#f2cb00]/10 to-[#ff9900]/10 rounded-full">
+                <div className="w-2 h-2 rounded-full bg-[#ff9900] animate-pulse" />
+                <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#ff9900] text-[20px] tracking-wide">
+                  SPECIALIZED TALENT
+                </p>
+                <div className="w-2 h-2 rounded-full bg-[#ff9900] animate-pulse" />
+              </div>
+              <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#001c83] text-4xl lg:text-[52px] tracking-tight leading-tight mb-4">
                 Specialized Staff We Provide
               </h2>
+              <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-lg max-w-2xl mx-auto">
+                Top-tier professionals ready to transform your vision into reality
+              </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-[26px]">
+            {/* Staff Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-4 lg:gap-6">
               {staffRoles.map((role, index) => (
-                <Card
+                <div
                   key={index}
-                  className="bg-white rounded-xl shadow-shadow border-0 overflow-hidden"
+                  className="group relative"
                 >
-                  <CardContent className="p-0 flex items-center h-[93px]">
-                    <div className="w-[13px] h-full bg-yellow-light rounded-[12px_0px_0px_12px]" />
-                    <img
-                      className="w-[58px] h-[58px] object-cover mx-4"
-                      alt={role.title}
-                      src={role.icon}
-                    />
-                    <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-lg tracking-[0] leading-[normal] pr-4 whitespace-pre-line">
+                  {/* Hover glow effect */}
+                  <div className="absolute -inset-1 bg-gradient-to-r from-[#ff9900] via-[#f2cb00] to-[#ff9900] rounded-2xl opacity-0 group-hover:opacity-20 blur transition-all duration-500" />
+
+                  {/* Main content */}
+                  <div className="relative bg-white rounded-xl p-5 transition-all duration-300 group-hover:scale-105 group-hover:shadow-2xl shadow-lg border border-gray-100 group-hover:border-[#ff9900]/30">
+                    {/* Icon badge */}
+                    <div className="relative mb-4">
+                      <div className="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-br from-[#fff8e7] to-[#ffe5b4] flex items-center justify-center transition-all duration-300 group-hover:scale-110 group-hover:rotate-6">
+                        <div className="absolute inset-0 bg-gradient-to-br from-[#ff9900]/20 to-[#f2cb00]/20 rounded-2xl blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                        <img
+                          className="w-10 h-10 object-cover relative z-10 transition-transform duration-300 group-hover:scale-110"
+                          alt={role.title}
+                          src={role.icon}
+                        />
+                      </div>
+                      {/* Floating badge number */}
+                      <div className="absolute -top-2 -right-2 w-7 h-7 bg-gradient-to-br from-[#ff9900] to-[#f2cb00] rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:scale-100 scale-0">
+                        <span className="text-white text-xs font-bold">{index + 1}</span>
+                      </div>
+                    </div>
+
+                    {/* Title */}
+                    <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-center text-sm lg:text-base leading-snug min-h-[40px] flex items-center justify-center transition-colors duration-300 group-hover:text-[#ff9900] whitespace-pre-line">
                       {role.title}
                     </p>
-                  </CardContent>
-                </Card>
+
+                    {/* Bottom accent line */}
+                    <div className="mt-4 h-1 w-0 group-hover:w-full bg-gradient-to-r from-[#ff9900] to-[#f2cb00] rounded-full transition-all duration-500 mx-auto" />
+                  </div>
+                </div>
               ))}
+            </div>
+
+            {/* Bottom CTA */}
+            <div className="mt-16 text-center">
+              <div className="inline-flex flex-col sm:flex-row items-center gap-4">
+                <Button className="group relative overflow-hidden rounded-xl shadow-[0px_8px_30px_rgba(255,153,0,0.3)] bg-gradient-to-r from-[#ff9900] via-[#f2cb00] to-[#ff9900] bg-[length:200%_100%] hover:bg-[position:100%_0] transition-all duration-500 [font-family:'Poppins',Helvetica] font-bold text-white text-base px-10 py-4 border-0">
+                  <span className="relative z-10 flex items-center gap-2">
+                    Explore All Roles
+                    <ArrowRightIcon className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                  <div className="absolute inset-0 bg-gradient-to-r from-[#ff9900]/0 via-white/20 to-[#ff9900]/0 translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700" />
+                </Button>
+                <p className="[font-family:'Poppins',Helvetica] font-medium text-[#16205e]/60 text-sm">
+                  Can't find what you need? <span className="text-[#ff9900] underline cursor-pointer hover:text-[#f2cb00]">Contact us</span>
+                </p>
+              </div>
             </div>
           </div>
         </section>
@@ -492,131 +591,7 @@ export const Frame = (): JSX.Element => {
         </section>
       </main>
 
-      <footer className="border-t border-gray-200 py-12">
-        <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-16 mb-12">
-            <div>
-              <img
-                className="w-[197px] h-[83px] object-cover mb-8"
-                alt="Logo"
-                src="/logo-2.png"
-              />
-
-              <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] mb-8">
-                Expertly trained, battle-tested, elite software developers on
-                demand
-              </p>
-
-              <div className="space-y-4 mb-8">
-                <div className="flex items-center gap-3">
-                  <PhoneIcon className="w-6 h-6 text-[#16205e]" />
-                  <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                    +94 713249222
-                  </p>
-                </div>
-
-                <div className="flex items-center gap-3">
-                  <MailIcon className="w-6 h-6 text-[#16205e]" />
-                  <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                    hello@courtney.lk
-                  </p>
-                </div>
-
-                <div className="flex items-start gap-3">
-                  <MapPinIcon className="w-6 h-6 text-[#16205e] mt-1" />
-                  <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                    Courtney Lanka (Private) Limited
-                    <br />
-                    Level 35
-                    <br />
-                    World Trade Center
-                    <br />
-                    Colombo 01
-                  </p>
-                </div>
-              </div>
-
-              <div>
-                <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-lg tracking-[0] leading-[normal] mb-4">
-                  Follow us
-                </p>
-                <div className="flex items-center gap-4">
-                  {socialIcons.map((icon, index) => (
-                    <a
-                      key={index}
-                      href="#"
-                      className="hover:opacity-70 transition-opacity"
-                    >
-                      <img
-                        className="w-[30px] h-[30px]"
-                        alt={icon.alt}
-                        src={icon.src}
-                      />
-                    </a>
-                  ))}
-                </div>
-              </div>
-            </div>
-
-            <div>
-              <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-default text-[22px] tracking-[0] leading-[normal] mb-6">
-                Company
-              </h3>
-              <nav className="space-y-4">
-                {footerCompany.map((link, index) => (
-                  <a
-                    key={index}
-                    href={link.href}
-                    className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div>
-              <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-6">
-                Services
-              </h3>
-              <nav className="space-y-4">
-                {footerServices.map((link, index) => (
-                  <a
-                    key={index}
-                    href={link.href}
-                    className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-
-            <div>
-              <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-6">
-                How to Start
-              </h3>
-              <nav className="space-y-4">
-                {footerHowToStart.map((link, index) => (
-                  <a
-                    key={index}
-                    href={link.href}
-                    className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
-                  >
-                    {link.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </div>
-
-          <div className="border-t border-gray-200 pt-6">
-            <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-              © 2022 courtney
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 };
