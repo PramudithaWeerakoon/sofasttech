@@ -10,28 +10,33 @@ export const GeminiEffectDemo = () => {
         offset: ["start start", "end start"],
     });
 
-    const pathLengthFirst = useTransform(scrollYProgress, [0, 0.8], [0.2, 1.2]);
-    const pathLengthSecond = useTransform(scrollYProgress, [0, 0.8], [0.15, 1.2]);
-    const pathLengthThird = useTransform(scrollYProgress, [0, 0.8], [0.1, 1.2]);
-    const pathLengthFourth = useTransform(scrollYProgress, [0, 0.8], [0.05, 1.2]);
-    const pathLengthFifth = useTransform(scrollYProgress, [0, 0.8], [0, 1.2]);
+    // All waves complete together by the end of scrolling through this section
+    const pathLengthFirst = useTransform(scrollYProgress, [0, 0.65], [0.2, 1.2]);
+    const pathLengthSecond = useTransform(scrollYProgress, [0, 0.65], [0.15, 1.2]);
+    const pathLengthThird = useTransform(scrollYProgress, [0, 0.65], [0.1, 1.2]);
+    const pathLengthFourth = useTransform(scrollYProgress, [0, 0.65], [0.05, 1.2]);
+    const pathLengthFifth = useTransform(scrollYProgress, [0, 0.65], [0, 1.2]);
 
     return (
         <div
-            className="h-[400vh] bg-black w-full dark:border dark:border-white/[0.1] rounded-md relative pt-40 overflow-clip"
+            className="h-[300vh] w-full relative"
+            style={{ backgroundColor: "#000000" }}
             ref={ref}
         >
-            <GoogleGeminiEffect
-                title="Build Your Dream Team"
-                description="Experience seamless collaboration with our expert developers. Watch as your vision comes to life through our innovative solutions."
-                pathLengths={[
-                    pathLengthFirst,
-                    pathLengthSecond,
-                    pathLengthThird,
-                    pathLengthFourth,
-                    pathLengthFifth,
-                ]}
-            />
+            <div className="sticky top-0 h-screen flex items-center justify-center overflow-hidden" style={{ backgroundColor: "#000000" }}>
+                <GoogleGeminiEffect
+                    className="w-full"
+                    title="Build Your Dream Team"
+                    description="Experience seamless collaboration with our expert developers. Watch as your vision comes to life through our innovative solutions."
+                    pathLengths={[
+                        pathLengthFirst,
+                        pathLengthSecond,
+                        pathLengthThird,
+                        pathLengthFourth,
+                        pathLengthFifth,
+                    ]}
+                />
+            </div>
         </div>
     );
 };

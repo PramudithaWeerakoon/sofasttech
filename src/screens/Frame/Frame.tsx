@@ -5,6 +5,10 @@ import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { Textarea } from "../../components/ui/textarea";
 import { Footer, CodeBlockDemo, WorldMapDemo, GeminiEffectDemo } from "../../components";
+import { TechStackCards } from "../../components/TechStackCards";
+import { EvervaultCardDemo } from "../../components/EvervaultCardDemo";
+import Hyperspeed from "../../components/Hyperspeed";
+import { Navbar } from "../../components/Navbar";
 
 
 
@@ -117,57 +121,21 @@ const clientLogos = [
 
 export const Frame = (): JSX.Element => {
   return (
-    <div className="bg-white overflow-hidden w-full relative">
-      <header className="fixed top-0 left-0 right-0 bg-white z-50 border-b border-gray-200">
-        <div className="flex items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32 py-4">
-          <img
-            className="w-[197px] h-[83px] object-cover"
-            alt="Logo"
-            src="/logo-2.png"
-          />
-
-          <nav className="flex items-center gap-[52px]">
-            {navigationItems.map((item, index) => (
-              <a
-                key={index}
-                href={item.href}
-                className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
-              >
-                {item.label}
-                {(item.label === "Services" ||
-                  item.label === "Technologies") && (
-                    <img
-                      className="inline-block ml-2 w-6 h-6"
-                      alt="Dropdown"
-                      src="/keyboard-arrow-down.svg"
-                    />
-                  )}
-              </a>
-            ))}
-            <a
-              href="#"
-              className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
-            >
-              Contact us
-            </a>
-          </nav>
-
-          <Button className="rounded-lg border-2 border-solid border-[#16205f] shadow-[0px_4px_22px_#0000001f] bg-transparent hover:bg-[#16205f] text-dark hover:text-white [font-family:'Poppins',Helvetica] font-semibold text-lg px-6 py-3">
-            BUILD A TEAM
-            <ArrowRightIcon className="ml-2 w-5 h-5" />
-          </Button>
-        </div>
-      </header>
+    <div className="bg-white w-full relative">
+      <div className="absolute top-0 left-0 w-full h-screen z-0 pointer-events-none overflow-hidden">
+        <Hyperspeed />
+      </div>
+      <Navbar />
 
       <main className="pt-[92px]">
-        <section className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 lg:py-24 gap-8">
-          <div className="w-full lg:w-[650px] xl:w-[730px] bg-white rounded-[0px_100px_0px_0px] py-[51px]">
-            <h1 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-4xl lg:text-5xl xl:text-[64px] tracking-[0] leading-tight lg:leading-[78px] mb-8">
+        <section className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32 py-4 lg:py-12 gap-8 overflow-hidden min-h-[calc(100vh-92px)]">
+          <div className="relative z-10 w-full lg:w-[650px] xl:w-[730px] bg-transparent">
+            <h1 className="[font-family:'Poppins',Helvetica] font-semibold text-black text-4xl lg:text-5xl xl:text-[64px] tracking-[0] leading-tight lg:leading-[78px] mb-8">
               Building dev team, <br />
               Quickly and Affordably
             </h1>
 
-            <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-2xl tracking-[0] leading-[normal] mb-[73px] max-w-[615px]">
+            <p className="[font-family:'Poppins',Helvetica] font-normal text-black text-2xl tracking-[0] leading-[normal] mb-[73px] max-w-[615px]">
               We specialize in helping you build a team of expert developers,
               testers, and leaders. We are setup to deliver long term solutions,
               or scale to different needs quickly.
@@ -179,41 +147,41 @@ export const Frame = (): JSX.Element => {
             </Button>
           </div>
 
-          <img
-            className="w-full lg:w-[550px] xl:w-[700px] 2xl:w-[800px] h-auto"
-            alt="Team collaboration"
-            src="/rectangle-26.png"
-          />
+
         </section>
 
         <GeminiEffectDemo />
 
-        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-[58px]">
-            {featureCards.map((card, index) => (
-              <div key={index} className="flex flex-col">
-                <div className="w-20 h-20 bg-yellow-light rounded-xl mb-12 relative">
-                  <img
-                    className="w-[70px] h-[70px] object-cover absolute top-1 left-1"
-                    alt={card.title}
-                    src={card.icon}
-                  />
-                </div>
-
-                <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[28px] tracking-[0] leading-9 mb-12">
-                  {card.title}
-                </h3>
-
-                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                  {card.description}
-                </p>
-              </div>
-            ))}
+        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 bg-white">
+          <h2 className="text-3xl font-semibold text-center mb-12 font-['Poppins'] text-[#16205e]">
+            Hire Permanent and Remote Developers
+          </h2>
+          <div className="flex justify-center">
+            <TechStackCards />
           </div>
         </section>
 
-        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 lg:py-24">
-          <div className="text-center mb-12">
+        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 bg-gray-50">
+          <div className="flex flex-col lg:flex-row items-center gap-12">
+            <div className="flex-1 text-left">
+              <h2 className="text-3xl font-semibold mb-6 font-['Poppins'] text-[#16205e]">
+                Uncompromised Security
+              </h2>
+              <p className="text-lg text-gray-600 font-['Poppins'] leading-relaxed mb-6">
+                We prioritize the security of your data with state-of-the-art encryption standards.
+                Your intellectual property is safe with us. We adhere to strict security protocols to ensure your data and intellectual property remain protected at all times.
+              </p>
+            </div>
+            <div className="flex-1 w-full flex justify-center">
+              <EvervaultCardDemo />
+            </div>
+          </div>
+        </section>
+
+
+
+        <section className="py-16 lg:py-24 w-full">
+          <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 text-center mb-12">
             <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-4">
               Code Quality
             </p>
