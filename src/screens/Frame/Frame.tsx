@@ -9,6 +9,7 @@ import { TechStackCards } from "../../components/TechStackCards";
 import { EvervaultCardDemo } from "../../components/EvervaultCardDemo";
 import Hyperspeed from "../../components/Hyperspeed";
 import { Navbar } from "../../components/Navbar";
+import { CarouselDemo } from "../../components/CarouselDemo";
 
 
 
@@ -151,6 +152,15 @@ export const Frame = (): JSX.Element => {
         </section>
 
         <GeminiEffectDemo />
+
+        <section className="w-full bg-[#16205e] py-16">
+          <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
+            <h2 className="text-3xl lg:text-5xl font-bold text-center mb-8 text-white font-['Poppins']">
+              Expertise
+            </h2>
+            <CarouselDemo />
+          </div>
+        </section>
 
         <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 bg-white">
           <h2 className="text-3xl font-semibold text-center mb-12 font-['Poppins'] text-[#16205e]">
@@ -295,44 +305,7 @@ export const Frame = (): JSX.Element => {
           </div>
         </section>
 
-        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 lg:py-24">
-          <div className="mb-[59px]">
-            <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-4">
-              Expertise
-            </p>
-            <h2 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-3xl lg:text-[46px] tracking-[0] leading-tight lg:leading-[58px] mb-8">
-              Hire Permanent and Remote Developers
-            </h2>
-            <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] max-w-[486px]">
-              From full-time remote engineering teams to hourly contractors,
-              work with remote devs as needed
-            </p>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[26px]">
-            {serviceCards.map((card, index) => (
-              <div key={index} className="flex flex-col">
-                <div
-                  className={`w-[84px] h-[84px] ${card.bgColor} rounded-xl mb-[23px] relative`}
-                >
-                  <img
-                    className="w-[74px] h-[74px] object-cover absolute top-1 left-1"
-                    alt={card.title}
-                    src={card.icon}
-                  />
-                </div>
-
-                <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[28px] tracking-[0] leading-9 mb-12">
-                  {card.title}
-                </h3>
-
-                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                  {card.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </section>
 
         <section className="relative py-16 lg:py-24 bg-gradient-to-br from-[#f9fafb] via-white to-[#f3f4f6] overflow-hidden">
           {/* Animated background patterns */}
