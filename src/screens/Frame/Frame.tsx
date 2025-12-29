@@ -4,7 +4,7 @@ import { Checkbox } from "../../components/ui/checkbox";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { Textarea } from "../../components/ui/textarea";
-import { Footer, CodeBlockDemo, WorldMapDemo } from "../../components";
+import { Footer, CodeBlockDemo, WorldMapDemo, GeminiEffectDemo } from "../../components";
 
 
 
@@ -185,6 +185,8 @@ export const Frame = (): JSX.Element => {
             src="/rectangle-26.png"
           />
         </section>
+
+        <GeminiEffectDemo />
 
         <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-[58px]">
