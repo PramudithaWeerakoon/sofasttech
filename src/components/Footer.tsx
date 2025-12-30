@@ -58,14 +58,14 @@ export const Footer = (): JSX.Element => {
                             <div className="flex items-center gap-3">
                                 <MailIcon className="w-6 h-6 text-[#16205e]" />
                                 <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                                    hello@courtney.lk
+                                    hello@sofasttech.com
                                 </p>
                             </div>
 
                             <div className="flex items-start gap-3">
                                 <MapPinIcon className="w-6 h-6 text-[#16205e] mt-1" />
                                 <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                                    Courtney Lanka (Private) Limited
+                                    Sofast Tech Solutions
                                     <br />
                                     Level 35
                                     <br />
@@ -152,7 +152,7 @@ export const Footer = (): JSX.Element => {
 
                 <div className="border-t border-gray-200 pt-6">
                     <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
-                        © 2022 courtney
+                        © 2024 Sofast Tech
                     </p>
                 </div>
             </div>

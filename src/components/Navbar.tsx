@@ -19,8 +19,10 @@ export const Navbar = () => {
         <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
             <div className="flex h-[92px] items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32">
                 {/* Logo */}
-                <div className="flex-shrink-0">
-                    <img src="/logo-2.png" alt="Logo" className="w-[150px] md:w-[197px] h-auto object-contain" />
+                <div className="flex-shrink-0 cursor-pointer flex items-center gap-2">
+                    <span className="text-2xl lg:text-3xl font-bold font-['Poppins'] text-[#16205e]">
+                        Sofast<span className="text-[#ff9900]">Tech</span>
+                    </span>
                 </div>
 
                 {/* Desktop Nav */}

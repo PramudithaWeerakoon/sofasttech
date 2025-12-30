@@ -26,8 +26,8 @@ export const GeminiEffectDemo = () => {
             <div className="sticky top-0 h-screen flex items-center justify-center overflow-hidden" style={{ backgroundColor: "#000000" }}>
                 <GoogleGeminiEffect
                     className="w-full"
-                    title="Build Your Dream Team"
-                    description="Experience seamless collaboration with our expert developers. Watch as your vision comes to life through our innovative solutions."
+                    title="Sofast Tech"
+                    description="A Leading Software Developing Entity & Consultancy. Innovating your future with expert solutions."
                     pathLengths={[
                         pathLengthFirst,
                         pathLengthSecond,

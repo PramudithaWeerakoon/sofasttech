@@ -86,7 +86,7 @@ const defaultOptions: HyperspeedOptions = {
     colors: {
         roadColor: 0x000000,
         islandColor: 0x000000,
-        background: 0x000000,
+        background: 0x150766,
         shoulderLines: 0x000000,
         brokenLines: 0x000000,
         leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
