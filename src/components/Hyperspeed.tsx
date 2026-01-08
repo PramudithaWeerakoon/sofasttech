@@ -89,9 +89,9 @@ const defaultOptions: HyperspeedOptions = {
         background: 0x150766,
         shoulderLines: 0x000000,
         brokenLines: 0x000000,
-        leftCars: [0xd856bf, 0x6750a2, 0xc247ac],
-        rightCars: [0x03b3c3, 0x0e5ea5, 0x324555],
-        sticks: 0x03b3c3
+        leftCars: [0xFFD700, 0xFFA500, 0xB8860B],
+        rightCars: [0xFFD700, 0xFFA500, 0xB8860B],
+        sticks: 0xFFD700
     }
 };
 
@@ -955,8 +955,11 @@ class App {
         });
         this.renderer.setSize(container.offsetWidth, container.offsetHeight, false);
         this.renderer.setPixelRatio(window.devicePixelRatio);
+        this.renderer.setClearColor(0x000000, 0);
 
-        this.composer = new EffectComposer(this.renderer);
+        this.composer = new EffectComposer(this.renderer, {
+            alpha: true
+        });
         container.appendChild(this.renderer.domElement);
 
         this.camera = new THREE.PerspectiveCamera(options.fov, container.offsetWidth / container.offsetHeight, 0.1, 10000);
@@ -965,10 +968,12 @@ class App {
         this.camera.position.x = 0;
 
         this.scene = new THREE.Scene();
-        this.scene.background = null;
+        const loader = new THREE.TextureLoader();
+        this.scene.background = loader.load('/gig.gif');
+
 
         const fog = new THREE.Fog(options.colors.background, options.length * 0.2, options.length * 500);
-        this.scene.fog = fog;
+        // this.scene.fog = fog;
 
         this.fogUniforms = {
             fogColor: { value: fog.color },
@@ -1173,7 +1178,8 @@ class App {
     }
 
     render(delta: number) {
-        this.composer.render(delta);
+        // this.composer.render(delta);
+        this.renderer.render(this.scene, this.camera);
     }
 
     dispose() {

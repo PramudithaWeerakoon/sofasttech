@@ -122,7 +122,11 @@ const clientLogos = [
 
 export const Frame = (): JSX.Element => {
   return (
-    <div className="bg-[#150766] w-full relative">
+    <div
+      className="w-full relative bg-cover bg-center"
+     
+    >
+      <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-0 pointer-events-none" /> {/* Overlay for readability */}
       <div className="absolute top-0 left-0 w-full h-screen z-0 pointer-events-none overflow-hidden">
         <Hyperspeed />
       </div>
@@ -132,8 +136,8 @@ export const Frame = (): JSX.Element => {
         <section className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32 py-4 lg:py-12 gap-8 overflow-hidden min-h-[calc(100vh-92px)]">
           <div className="relative z-10 w-full lg:w-[650px] xl:w-[730px] bg-transparent">
             <h1 className="[font-family:'Poppins',Helvetica] font-semibold text-white text-4xl lg:text-5xl xl:text-[64px] tracking-[0] leading-tight lg:leading-[78px] mb-8">
-              Building dev team, <br />
-              Quickly and Affordably
+              Software Development <br />
+              and Consultancy
             </h1>
 
             <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-2xl tracking-[0] leading-[normal] mb-[73px] max-w-[615px]">

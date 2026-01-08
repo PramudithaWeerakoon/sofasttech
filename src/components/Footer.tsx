@@ -1,25 +1,26 @@
 import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const footerCompany = [
-    { label: "About Us", href: "#" },
-    { label: "Success Stories", href: "#" },
-    { label: "Privacy Policy", href: "#" },
-    { label: "Terms & Conditions", href: "#" },
-    { label: "Contact Us", href: "#" },
+    { label: "About Us", href: "/about" },
+    { label: "Success Stories", href: "/success-stories" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Contact Us", href: "/contact" },
 ];
 
 const footerServices = [
-    { label: "Hire Permanent Staff", href: "#" },
-    { label: "Staff Augmentation", href: "#" },
-    { label: "Software Outsourcing", href: "#" },
-    { label: "Build Remote Office", href: "#" },
+    { label: "Web Development", href: "/services/web-development" },
+    { label: "Mobile App Development", href: "/services/mobile-app-development" },
+    { label: "Cloud Solutions", href: "/services/cloud-solutions" },
+    { label: "Custom Software Development", href: "/services/custom-software" },
 ];
 
 const footerHowToStart = [
-    { label: "You Asked", href: "#" },
-    { label: "We Proceed", href: "#" },
-    { label: "Negotiate", href: "#" },
-    { label: "You Get", href: "#" },
+    { label: "You Asked", href: "/how-to-start#you-asked" },
+    { label: "We Proceed", href: "/how-to-start#we-proceed" },
+    { label: "Negotiate", href: "/how-to-start#negotiate" },
+    { label: "You Get", href: "/how-to-start#you-get" },
 ];
 
 const socialIcons = [
@@ -104,13 +105,13 @@ export const Footer = (): JSX.Element => {
                         </h3>
                         <nav className="space-y-4">
                             {footerCompany.map((link, index) => (
-                                <a
+                                <Link
                                     key={index}
-                                    href={link.href}
+                                    to={link.href}
                                     className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
                                 >
                                     {link.label}
-                                </a>
+                                </Link>
                             ))}
                         </nav>
                     </div>
@@ -121,13 +122,13 @@ export const Footer = (): JSX.Element => {
                         </h3>
                         <nav className="space-y-4">
                             {footerServices.map((link, index) => (
-                                <a
+                                <Link
                                     key={index}
-                                    href={link.href}
+                                    to={link.href}
                                     className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
                                 >
                                     {link.label}
-                                </a>
+                                </Link>
                             ))}
                         </nav>
                     </div>
@@ -138,13 +139,13 @@ export const Footer = (): JSX.Element => {
                         </h3>
                         <nav className="space-y-4">
                             {footerHowToStart.map((link, index) => (
-                                <a
+                                <Link
                                     key={index}
-                                    href={link.href}
+                                    to={link.href}
                                     className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
                                 >
                                     {link.label}
-                                </a>
+                                </Link>
                             ))}
                         </nav>
                     </div>

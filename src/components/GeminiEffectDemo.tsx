@@ -27,7 +27,7 @@ export const GeminiEffectDemo = () => {
                 <GoogleGeminiEffect
                     className="w-full"
                     title="Sofast Tech"
-                    description="A Leading Software Developing Entity & Consultancy. Innovating your future with expert solutions."
+                    description="A Leading Software Development & Consultancy. Innovating your future with expert solutions."
                     pathLengths={[
                         pathLengthFirst,
                         pathLengthSecond,

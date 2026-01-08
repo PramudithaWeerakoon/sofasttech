@@ -1,80 +1,143 @@
 "use client";
-import React, { useState } from "react";
-import { Menu, X, ArrowRight } from "lucide-react";
+import { useState } from "react";
+import { Menu, X } from "lucide-react";
+import { Link } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
-import { Button } from "./ui/button";
 
-const navLinks = [
-    { label: "How to start", href: "#" },
-    { label: "Services", href: "#", hasDropdown: true },
-    { label: "Technologies", href: "#", hasDropdown: true },
-    { label: "Careers", href: "#" },
-    { label: "Contact us", href: "#" },
+const companyLinks = [
+    { label: "About Us", href: "/about" },
+    { label: "Success Stories", href: "/success-stories" },
+    { label: "Privacy Policy", href: "/privacy-policy" },
+    { label: "Terms & Conditions", href: "/terms" },
+    { label: "Contact Us", href: "/contact" },
+];
+
+const servicesLinks = [
+    { label: "Web Development", href: "/services/web-development" },
+    { label: "Mobile App Development", href: "/services/mobile-app-development" },
+    { label: "Cloud Solutions", href: "/services/cloud-solutions" },
+    { label: "Custom Software Development", href: "/services/custom-software" },
+];
+
+const howToStartLinks = [
+    { label: "You Asked", href: "/how-to-start#you-asked" },
+    { label: "We Proceed", href: "/how-to-start#we-proceed" },
+    { label: "Negotiate", href: "/how-to-start#negotiate" },
+    { label: "You Get", href: "/how-to-start#you-get" },
 ];
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 bg-white border-b border-gray-200">
-            <div className="flex h-[92px] items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32">
-                {/* Logo */}
-                <div className="flex-shrink-0 cursor-pointer flex items-center gap-2">
+        <>
+            <header className="fixed top-0 left-0 right-0 z-50 flex justify-between items-center px-8 lg:px-16 xl:px-24 2xl:px-32 h-[92px] bg-white/95 backdrop-blur-md border-b border-gray-200">
+                <Link to="/" className="flex-shrink-0 cursor-pointer flex items-center gap-2">
                     <span className="text-2xl lg:text-3xl font-bold font-['Poppins'] text-[#16205e]">
                         Sofast<span className="text-[#ff9900]">Tech</span>
                     </span>
-                </div>
+                </Link>
 
-                {/* Desktop Nav */}
-                <div className="hidden xl:flex items-center gap-[40px]">
-                    {navLinks.map(link => (
-                        <a key={link.label} href={link.href} className="flex items-center gap-1 font-['Poppins'] text-[#16205e] font-normal text-lg hover:text-[#ff9900] transition-colors">
-                            {link.label}
-                            {link.hasDropdown && (
-                                <img src="/keyboard-arrow-down.svg" alt="v" className="w-4 h-4 ml-1" />
-                            )}
-                        </a>
-                    ))}
-                </div>
-
-                {/* CTA Button */}
-                <div className="hidden xl:block">
-                    <Button className="rounded-lg border-2 border-[#16205f] bg-transparent hover:bg-[#16205f] text-[#16205f] hover:text-white font-['Poppins'] font-semibold text-lg px-6 py-3 shadow-[0px_4px_22px_#0000001f] transition-all flex items-center">
-                        BUILD A TEAM
-                        <ArrowRight className="ml-2 w-5 h-5" />
-                    </Button>
-                </div>
-
-                {/* Mobile Toggle */}
-                <button className="xl:hidden p-2 text-[#16205e]" onClick={() => setIsOpen(!isOpen)}>
-                    {isOpen ? <X size={32} /> : <Menu size={32} />}
+                <button
+                    onClick={() => setIsOpen(!isOpen)}
+                    className="flex items-center gap-2 px-4 py-2 rounded-lg border-2 border-[#16205e] text-[#16205e] hover:bg-[#16205e] hover:text-white transition-colors"
+                >
+                    {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                    <span className="font-semibold">Menu</span>
                 </button>
-            </div>
+            </header>
 
-            {/* Mobile Menu */}
+            {/* Full Width Dropdown */}
             <AnimatePresence>
                 {isOpen && (
-                    <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        className="xl:hidden bg-white border-b border-gray-200 overflow-hidden absolute top-[92px] left-0 right-0 shadow-xl"
-                    >
-                        <div className="flex flex-col p-8 gap-6">
-                            {navLinks.map(link => (
-                                <a key={link.label} href={link.href} className="text-[#16205e] font-medium text-xl border-b border-gray-50 pb-4 flex justify-between items-center transition-colors hover:text-[#ff9900]">
-                                    {link.label}
-                                    {link.hasDropdown && <img src="/keyboard-arrow-down.svg" alt="v" className="w-4 h-4 -rotate-90 opacity-50" />}
-                                </a>
-                            ))}
-                            <Button className="w-full mt-4 rounded-lg bg-[#16205f] text-white py-4 font-semibold text-lg flex justify-center items-center shadow-lg">
-                                BUILD A TEAM
-                                <ArrowRight className="ml-2 w-5 h-5" />
-                            </Button>
-                        </div>
-                    </motion.div>
+                    <>
+                        {/* Backdrop */}
+                        <motion.div
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            exit={{ opacity: 0 }}
+                            onClick={() => setIsOpen(false)}
+                            className="fixed inset-0 bg-black/50 z-40 top-[92px]"
+                        />
+
+                        {/* Dropdown Menu */}
+                        <motion.div
+                            initial={{ opacity: 0, y: -20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0, y: -20 }}
+                            transition={{ type: "spring", damping: 25, stiffness: 300 }}
+                            className="fixed top-[92px] left-0 right-0 z-50 bg-white border-b border-gray-200 shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto"
+                        >
+                            <div className="container mx-auto px-8 lg:px-16 xl:px-24 2xl:px-32 py-12">
+                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                                    {/* Company Section */}
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-[#16205e] mb-6 uppercase border-b-4 border-[#ff9900] pb-2 inline-block">
+                                            Company
+                                        </h3>
+                                        <ul className="space-y-4 mt-6">
+                                            {companyLinks.map((link) => (
+                                                <li key={link.label}>
+                                                    <Link
+                                                        to={link.href}
+                                                        onClick={() => setIsOpen(false)}
+                                                        className="group relative flex items-center gap-2 text-lg font-semibold text-[#16205e] hover:text-[#ff9900] transition-colors py-2"
+                                                    >
+                                                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-[#ff9900] group-hover:w-full transition-all duration-300"></span>
+                                                        {link.label}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    {/* Services Section */}
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-[#16205e] mb-6 uppercase border-b-4 border-[#ff9900] pb-2 inline-block">
+                                            Services
+                                        </h3>
+                                        <ul className="space-y-4 mt-6">
+                                            {servicesLinks.map((link) => (
+                                                <li key={link.label}>
+                                                    <Link
+                                                        to={link.href}
+                                                        onClick={() => setIsOpen(false)}
+                                                        className="group relative flex items-center gap-2 text-lg font-semibold text-[#16205e] hover:text-[#ff9900] transition-colors py-2"
+                                                    >
+                                                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-[#ff9900] group-hover:w-full transition-all duration-300"></span>
+                                                        {link.label}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+
+                                    {/* How to Start Section */}
+                                    <div>
+                                        <h3 className="text-2xl font-bold text-[#16205e] mb-6 uppercase border-b-4 border-[#ff9900] pb-2 inline-block">
+                                            How to Start
+                                        </h3>
+                                        <ul className="space-y-4 mt-6">
+                                            {howToStartLinks.map((link) => (
+                                                <li key={link.label}>
+                                                    <Link
+                                                        to={link.href}
+                                                        onClick={() => setIsOpen(false)}
+                                                        className="group relative flex items-center gap-2 text-lg font-semibold text-[#16205e] hover:text-[#ff9900] transition-colors py-2"
+                                                    >
+                                                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-[#ff9900] group-hover:w-full transition-all duration-300"></span>
+                                                        {link.label}
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </motion.div>
+                    </>
                 )}
             </AnimatePresence>
-        </nav>
+        </>
     );
 };
