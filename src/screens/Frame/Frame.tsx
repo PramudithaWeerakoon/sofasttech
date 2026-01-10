@@ -9,6 +9,10 @@ import { TechStackCards } from "../../components/TechStackCards";
 import { EvervaultCardDemo } from "../../components/EvervaultCardDemo";
 import { Navbar } from "../../components/Navbar";
 import { CarouselDemo } from "../../components/CarouselDemo";
+import { EnhancedHero } from "../../components/EnhancedHero";
+import { ServicesSection } from "../../components/ServicesSection";
+import { AboutSection } from "../../components/AboutSection";
+import { StatsSection } from "../../components/StatsSection";
 
 
 
@@ -124,10 +128,14 @@ export const Frame = (): JSX.Element => {
     <div className="w-full relative">
       <Navbar />
 
-      <main className="pt-[92px]">
-        <ImagesSliderDemo />
+      <main>
+        <EnhancedHero />
 
-        <GeminiEffectDemo />
+        <ServicesSection />
+
+        <AboutSection />
+
+        <StatsSection />
 
         <section className="w-full bg-[#16205e] py-16">
           <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
@@ -147,17 +155,80 @@ export const Frame = (): JSX.Element => {
           </div>
         </section>
 
-        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-16 bg-gray-50">
-          <div className="flex flex-col lg:flex-row items-center gap-12">
+        <section className="px-8 lg:px-16 xl:px-24 2xl:px-32 py-20 bg-gradient-to-br from-[#0f1729] via-[#16205e] to-[#1a2558] relative overflow-hidden">
+          {/* Background decorative elements */}
+          <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl"></div>
+          <div className="absolute bottom-0 left-0 w-96 h-96 bg-purple-500/10 rounded-full blur-3xl"></div>
+          
+          <div className="flex flex-col lg:flex-row items-center gap-16 relative z-10">
             <div className="flex-1 text-left">
-              <h2 className="text-3xl font-semibold mb-6 font-['Poppins'] text-[#16205e]">
+              <div className="inline-block px-4 py-2 bg-blue-500/20 rounded-full mb-6">
+                <p className="text-blue-300 font-['Poppins'] font-semibold text-sm uppercase tracking-wider">
+                  Enterprise-Grade Protection
+                </p>
+              </div>
+              
+              <h2 className="text-4xl lg:text-5xl font-bold mb-6 font-['Poppins'] text-white leading-tight">
                 Uncompromised Security
               </h2>
-              <p className="text-lg text-gray-600 font-['Poppins'] leading-relaxed mb-6">
+              
+              <p className="text-lg lg:text-xl text-gray-300 font-['Poppins'] leading-relaxed mb-8">
                 We prioritize the security of your data with state-of-the-art encryption standards.
                 Your intellectual property is safe with us. We adhere to strict security protocols to ensure your data and intellectual property remain protected at all times.
               </p>
+
+              {/* Security features list */}
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-8">
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                    <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-['Poppins'] font-semibold mb-1">End-to-End Encryption</h3>
+                    <p className="text-gray-400 text-sm">Military-grade encryption protocols</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                    <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-['Poppins'] font-semibold mb-1">Compliance Ready</h3>
+                    <p className="text-gray-400 text-sm">GDPR, SOC 2, ISO 27001 certified</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                    <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-['Poppins'] font-semibold mb-1">Regular Audits</h3>
+                    <p className="text-gray-400 text-sm">Continuous security monitoring</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <div className="w-6 h-6 rounded-full bg-green-500/20 flex items-center justify-center flex-shrink-0 mt-1">
+                    <svg className="w-4 h-4 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                  </div>
+                  <div>
+                    <h3 className="text-white font-['Poppins'] font-semibold mb-1">IP Protection</h3>
+                    <p className="text-gray-400 text-sm">Strict NDA and confidentiality</p>
+                  </div>
+                </div>
+              </div>
             </div>
+            
             <div className="flex-1 w-full flex justify-center">
               <EvervaultCardDemo />
             </div>
