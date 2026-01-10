@@ -86,31 +86,23 @@ export const ImagesSlider = ({
 
   const slideVariants = {
     initial: {
-      scale: 0,
+      x: "100%",
       opacity: 0,
-      rotateX: 45,
     },
     visible: {
-      scale: 1,
-      rotateX: 0,
+      x: 0,
       opacity: 1,
       transition: {
-        duration: 0.5,
+        duration: 0.8,
         ease: [0.645, 0.045, 0.355, 1.0],
       },
     },
-    upExit: {
-      opacity: 1,
-      y: "-150%",
+    exit: {
+      x: "-100%",
+      opacity: 0,
       transition: {
-        duration: 1,
-      },
-    },
-    downExit: {
-      opacity: 1,
-      y: "150%",
-      transition: {
-        duration: 1,
+        duration: 0,
+        ease: [0.645, 0.045, 0.355, 1.0],//
       },
     },
   };
@@ -123,9 +115,6 @@ export const ImagesSlider = ({
         "overflow-hidden h-full w-full relative flex items-center justify-center",
         className
       )}
-      style={{
-        perspective: "1000px",
-      }}
     >
       {areImagesLoaded && children}
       {areImagesLoaded && overlay && (
@@ -135,17 +124,36 @@ export const ImagesSlider = ({
       )}
 
       {areImagesLoaded && (
-        <AnimatePresence>
+        <AnimatePresence initial={false}>
           <motion.img
             key={currentIndex}
             src={loadedImages[currentIndex]}
             initial="initial"
             animate="visible"
-            exit={direction === "up" ? "upExit" : "downExit"}
+            exit="exit"
             variants={slideVariants}
             className="image h-full w-full absolute inset-0 object-cover object-center"
           />
         </AnimatePresence>
+      )}
+
+      {/* Navigation Dots */}
+      {areImagesLoaded && (
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 z-50 flex gap-3">
+          {images.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentIndex(index)}
+              className={cn(
+                "rounded-full transition-all duration-300",
+                index === currentIndex
+                  ? "w-10 h-3 bg-white"
+                  : "w-3 h-3 bg-white/50 hover:bg-white/75"
+              )}
+              aria-label={`Go to slide ${index + 1}`}
+            />
+          ))}
+        </div>
       )}
     </div>
   );
