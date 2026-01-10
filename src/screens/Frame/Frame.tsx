@@ -4,10 +4,9 @@ import { Checkbox } from "../../components/ui/checkbox";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { Textarea } from "../../components/ui/textarea";
-import { Footer, CodeBlockDemo, WorldMapDemo, GeminiEffectDemo } from "../../components";
+import { Footer, CodeBlockDemo, WorldMapDemo, GeminiEffectDemo, ImagesSliderDemo } from "../../components";
 import { TechStackCards } from "../../components/TechStackCards";
 import { EvervaultCardDemo } from "../../components/EvervaultCardDemo";
-import Hyperspeed from "../../components/Hyperspeed";
 import { Navbar } from "../../components/Navbar";
 import { CarouselDemo } from "../../components/CarouselDemo";
 
@@ -122,38 +121,11 @@ const clientLogos = [
 
 export const Frame = (): JSX.Element => {
   return (
-    <div
-      className="w-full relative bg-cover bg-center"
-     
-    >
-      <div className="absolute top-0 left-0 w-full h-full bg-black/50 z-0 pointer-events-none" /> {/* Overlay for readability */}
-      <div className="absolute top-0 left-0 w-full h-screen z-0 pointer-events-none overflow-hidden">
-        <Hyperspeed />
-      </div>
+    <div className="w-full relative">
       <Navbar />
 
       <main className="pt-[92px]">
-        <section className="relative flex flex-col lg:flex-row items-center justify-between px-8 lg:px-16 xl:px-24 2xl:px-32 py-4 lg:py-12 gap-8 overflow-hidden min-h-[calc(100vh-92px)]">
-          <div className="relative z-10 w-full lg:w-[650px] xl:w-[730px] bg-transparent">
-            <h1 className="[font-family:'Poppins',Helvetica] font-semibold text-white text-4xl lg:text-5xl xl:text-[64px] tracking-[0] leading-tight lg:leading-[78px] mb-8">
-              Software Development <br />
-              and Consultancy
-            </h1>
-
-            <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-2xl tracking-[0] leading-[normal] mb-[73px] max-w-[615px]">
-              We specialize in helping you build a team of expert developers,
-              testers, and leaders. We are setup to deliver long term solutions,
-              or scale to different needs quickly.
-            </p>
-
-            <Button className="rounded-lg shadow-[0px_4px_22px_#0000001f] bg-[linear-gradient(90deg,rgba(255,153,0,1)_0%,rgba(242,203,0,1)_100%)] hover:opacity-90 [font-family:'Poppins',Helvetica] font-semibold text-white text-base px-6 py-4">
-              Build a team
-              <ArrowRightIcon className="ml-2 w-5 h-5" />
-            </Button>
-          </div>
-
-
-        </section>
+        <ImagesSliderDemo />
 
         <GeminiEffectDemo />
 
