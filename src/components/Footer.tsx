@@ -94,7 +94,7 @@ export const Footer = (): JSX.Element => {
                                         className="hover:opacity-70 transition-opacity"
                                     >
                                         <img
-                                            className="w-[30px] h-[30px]"
+                                            className="w-[30px] h-[30px] hover:scale-110 transition-transform"
                                             alt={icon.alt}
                                             src={icon.src}
                                         />
