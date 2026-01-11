@@ -102,9 +102,9 @@ export const Projects = () => {
         : projects.filter(p => p.category === selectedCategory);
 
     return (
-        <main className="pt-[96px] lg:pt-0 relative overflow-x-hidden">
+        <main className="pt-[96px] lg:pt-0 pb-12 relative overflow-x-hidden">
             {/* Hero Section */}
-            <PageSection className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] relative overflow-hidden py-20">
+            <PageSection className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] relative overflow-hidden">
                 {/* Animated background */}
                 <motion.div
                     animate={{
@@ -181,7 +181,7 @@ export const Projects = () => {
             </PageSection>
 
             {/* Achievements Section */}
-            <PageSection backgroundColor="bg-white">
+            <PageSection backgroundColor="bg-white" className="py-16 lg:py-20">
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
                     {achievements.map((achievement, index) => (
                         <motion.div
@@ -190,8 +190,8 @@ export const Projects = () => {
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
                             transition={{ delay: index * 0.1 }}
-                            whileHover={{ y: -10, scale: 1.05 }}
-                            className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 border-2 border-gray-100 hover:border-cyan-200 hover:shadow-2xl hover:shadow-cyan-500/20 transition-all text-center"
+                            whileHover={{ y: -10, scale: 1.02 }}
+                            className="bg-white rounded-2xl p-8 border-2 border-gray-100 hover:border-cyan-400/50 hover:shadow-2xl hover:shadow-cyan-500/20 transition-all text-center"
                         >
                             <motion.div
                                 whileHover={{ rotate: 360, scale: 1.2 }}
@@ -200,7 +200,7 @@ export const Projects = () => {
                             >
                                 <achievement.icon className="w-8 h-8 text-white" />
                             </motion.div>
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-4xl mb-2">
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-4xl mb-2">
                                 {achievement.value}
                             </h3>
                             <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-sm">
@@ -212,7 +212,7 @@ export const Projects = () => {
             </PageSection>
 
             {/* Projects Section */}
-            <PageSection backgroundColor="bg-gradient-to-br from-gray-50 to-white">
+            <PageSection backgroundColor="bg-white" className="py-16 lg:py-20">
                 <div className="max-w-7xl mx-auto">
                     {/* Category Filter */}
                     <div className="text-center mb-16">
@@ -247,10 +247,10 @@ export const Projects = () => {
                                     whileHover={{ scale: 1.05 }}
                                     whileTap={{ scale: 0.95 }}
                                     onClick={() => setSelectedCategory(category)}
-                                    className={`px-6 py-3 rounded-full font-semibold transition-all ${
+                                    className={`px-6 py-3 rounded-full [font-family:'Poppins',Helvetica] font-semibold transition-all ${
                                         selectedCategory === category
                                             ? "bg-gradient-to-r from-cyan-500 to-blue-600 text-white shadow-lg shadow-cyan-500/50"
-                                            : "bg-white text-gray-700 border-2 border-gray-200 hover:border-cyan-300"
+                                            : "bg-white text-gray-700 border-2 border-gray-200 hover:border-cyan-400"
                                     }`}
                                 >
                                     {category}
@@ -274,7 +274,7 @@ export const Projects = () => {
                             >
                                 <motion.div
                                     whileHover={{ y: -10 }}
-                                    className="bg-white rounded-2xl overflow-hidden shadow-xl hover:shadow-2xl transition-all border-2 border-gray-100 hover:border-cyan-300"
+                                    className="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all border-2 border-gray-100 hover:border-cyan-400/50"
                                 >
                                     {/* Project Image */}
                                     <div className="relative h-64 overflow-hidden bg-gradient-to-br from-gray-200 to-gray-300">
@@ -309,7 +309,7 @@ export const Projects = () => {
                                             <Zap className="w-5 h-5 text-yellow-500" />
                                         </div>
 
-                                        <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl mb-3">
+                                        <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-xl mb-3">
                                             {project.title}
                                         </h3>
                                         <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-sm mb-4 line-clamp-2">
@@ -358,7 +358,7 @@ export const Projects = () => {
             </PageSection>
 
             {/* Technologies Section */}
-            <PageSection className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] py-20">
+            <PageSection className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
                 <div className="max-w-7xl mx-auto text-center">
                     <motion.div
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -417,7 +417,7 @@ export const Projects = () => {
             </PageSection>
 
             {/* CTA Section */}
-            <PageSection backgroundColor="bg-white">
+            <PageSection backgroundColor="bg-white" className="py-16 lg:py-20">
                 <motion.div
                     initial={{ opacity: 0, y: 50 }}
                     whileInView={{ opacity: 1, y: 0 }}
@@ -448,21 +448,21 @@ export const Projects = () => {
                                 Start Your Project Today
                             </span>
                         </motion.div>
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-6xl mb-6">
+                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl mb-6">
                             Ready to Build Something Amazing?
                         </h2>
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-xl mb-8 max-w-3xl mx-auto">
+                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg mb-8 max-w-3xl mx-auto">
                             Let's transform your vision into reality with our expert development team
                         </p>
                         <div className="flex flex-col sm:flex-row gap-4 justify-center">
                             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                                <Button className="bg-white text-blue-600 hover:bg-gray-100 text-lg px-8 py-6 rounded-xl shadow-xl">
+                                <Button className="[font-family:'Poppins',Helvetica] bg-white text-blue-600 hover:bg-gray-100 font-bold text-lg px-8 py-6 rounded-xl shadow-xl">
                                     Get Started
                                     <ArrowRightIcon className="ml-2 w-5 h-5" />
                                 </Button>
                             </motion.div>
                             <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
-                                <Button variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-blue-600 text-lg px-8 py-6 rounded-xl">
+                                <Button className="[font-family:'Poppins',Helvetica] bg-transparent border-2 border-white text-white hover:bg-white hover:text-blue-600 font-bold text-lg px-8 py-6 rounded-xl shadow-xl">
                                     View All Projects
                                     <Layers className="ml-2 w-5 h-5" />
                                 </Button>

@@ -24,6 +24,7 @@ export const App = () => {
                 <Route path="/privacy-policy" element={<><Navbar /><PrivacyPolicy /><Footer /></>} />
                 <Route path="/terms" element={<><Navbar /><Terms /><Footer /></>} />
                 <Route path="/contact" element={<><Navbar /><ContactUs /><Footer /></>} />
+                <Route path="/projects" element={<><Navbar /><Projects /><Footer /></>} />
                 <Route path="/services/web-development" element={<><Navbar /><WebDevelopment /><Footer /></>} />
                 <Route path="/services/mobile-app-development" element={<><Navbar /><MobileAppDevelopment /><Footer /></>} />
                 <Route path="/services/cloud-solutions" element={<><Navbar /><CloudSolutions /><Footer /></>} />
