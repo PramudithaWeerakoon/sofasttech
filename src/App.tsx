@@ -7,6 +7,7 @@ import { SuccessStories } from "./screens/SuccessStories/SuccessStories";
 import { PrivacyPolicy } from "./screens/PrivacyPolicy/PrivacyPolicy";
 import { Terms } from "./screens/Terms/Terms";
 import { ContactUs } from "./screens/ContactUs/ContactUs";
+import { Projects } from "./screens/Projects/Projects";
 import { WebDevelopment } from "./screens/Services/WebDevelopment";
 import { MobileAppDevelopment } from "./screens/Services/MobileAppDevelopment";
 import { CloudSolutions } from "./screens/Services/CloudSolutions";
