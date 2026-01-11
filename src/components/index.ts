@@ -9,7 +9,7 @@ export { AboutSection } from "./AboutSection";
 export { StatsSection } from "./StatsSection";
 export { TechTrendsSection } from "./TechTrendsSection";
 export { TestimonialsSection } from "./TestimonialsSection";
-export { LeadershipSection } from "./LeadershipSection";
+export { SecuritySection } from "./SecuritySection";
 export { NewsSection } from "./NewsSection";
 export { WhatWeDoSection } from "./WhatWeDoSection";
 export { StatsCardsSection } from "./StatsCardsSection";

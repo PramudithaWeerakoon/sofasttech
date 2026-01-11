@@ -55,7 +55,7 @@ export const ServicesSection = () => {
                     <p className="text-[#6a5acd] font-semibold text-sm tracking-wider uppercase mb-4">
                         // OUR SERVICES
                     </p>
-                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-4">
+                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-4">
                         We Offer a Wide
                         <br />
                         Variety of IT Services
@@ -77,10 +77,10 @@ export const ServicesSection = () => {
                             </div>
 
                             {/* Content */}
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-xl mb-3">
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-xl mb-3">
                                 {service.title}
                             </h3>
-                            <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-sm leading-relaxed">
+                            <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-700 text-sm leading-relaxed">
                                 {service.description}
                             </p>
 

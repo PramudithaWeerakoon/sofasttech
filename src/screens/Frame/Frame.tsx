@@ -10,7 +10,7 @@ import {
   TechTrendsSection,
   ServicesSection,
   WhatWeDoSection,
-  LeadershipSection,
+  SecuritySection,
   TestimonialsSection,
   NewsSection,
   StatsCardsSection,
@@ -161,8 +161,8 @@ export const Frame = (): JSX.Element => {
         {/* Services Section */}
         <ServicesSection />
 
-        {/* Leadership Team Section */}
-        <LeadershipSection />
+        {/* Security Section */}
+        <SecuritySection />
 
         {/* News Section */}
         <NewsSection />
