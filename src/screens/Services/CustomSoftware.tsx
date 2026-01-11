@@ -1,8 +1,38 @@
-import { Hero } from "../../components/shared/Hero";
 import { PageSection } from "../../components/shared/PageSection";
 import { Button } from "../../components/ui/button";
-import { ArrowRightIcon, Code, Cog, Users, Target, CheckCircle } from "lucide-react";
+import { ArrowRightIcon, Code, Target, CheckCircle, Layers, Database, Cpu, Package, Settings, TestTube, Rocket, LayoutGrid } from "lucide-react";
 import { motion } from "motion/react";
+
+const solutionTypes = [
+    {
+        icon: Database,
+        title: "Enterprise Resource Planning (ERP)",
+        description: "Unified systems for managing business processes",
+        features: ["Inventory Management", "Financial Planning", "Supply Chain", "HR Management"],
+        color: "from-blue-500 to-indigo-600"
+    },
+    {
+        icon: Cpu,
+        title: "Customer Relationship Management (CRM)",
+        description: "Custom solutions to manage customer interactions",
+        features: ["Sales Pipeline", "Customer Analytics", "Marketing Automation", "Support Ticketing"],
+        color: "from-purple-500 to-pink-600"
+    },
+    {
+        icon: Package,
+        title: "Business Process Automation",
+        description: "Automate workflows and reduce manual tasks",
+        features: ["Workflow Engine", "Document Management", "Approval Systems", "Integration APIs"],
+        color: "from-green-500 to-emerald-600"
+    },
+    {
+        icon: Settings,
+        title: "Legacy System Modernization",
+        description: "Upgrade outdated systems with modern technology",
+        features: ["System Migration", "API Integration", "Cloud Migration", "Performance Boost"],
+        color: "from-orange-500 to-red-600"
+    }
+];
 
 const industries = [
     { name: "Healthcare", desc: "HIPAA-compliant healthcare management systems", icon: "🏥", color: "from-red-500 to-pink-500" },
@@ -13,11 +43,18 @@ const industries = [
     { name: "Manufacturing", desc: "ERP and inventory management solutions", icon: "🏭", color: "from-cyan-500 to-teal-600" }
 ];
 
-const approach = [
-    { icon: Target, title: "Requirements Analysis", desc: "Deep dive into your business needs and objectives", color: "from-blue-500 to-indigo-600" },
-    { icon: Code, title: "Custom Development", desc: "Build tailored solutions from the ground up", color: "from-purple-500 to-pink-600" },
-    { icon: Cog, title: "System Integration", desc: "Seamlessly connect with existing systems", color: "from-green-500 to-emerald-600" },
-    { icon: Users, title: "User Training", desc: "Comprehensive training for your team", color: "from-orange-500 to-red-600" }
+const developmentProcess = [
+    { step: 1, title: "Discovery & Analysis", desc: "Understand your business processes and requirements", icon: Target },
+    { step: 2, title: "Solution Design", desc: "Architect scalable and secure software solution", icon: Layers },
+    { step: 3, title: "Development & Testing", desc: "Build with agile methodology and continuous testing", icon: Code },
+    { step: 4, title: "Quality Assurance", desc: "Rigorous testing for bugs, security, and performance", icon: TestTube },
+    { step: 5, title: "Deployment", desc: "Smooth deployment with minimal disruption", icon: Rocket },
+    { step: 6, title: "Support & Maintenance", desc: "Ongoing updates, monitoring, and optimization", icon: Settings }
+];
+
+const tech = [
+    "React ⚛️", "Node.js 🟢", "Python 🐍", ".NET ⚡", "Java ☕",
+    "PostgreSQL 🐘", "MongoDB 🍃", "Docker 🐳", "Kubernetes ☸️", "AWS ☁️"
 ];
 
 const benefits = [
@@ -28,149 +65,260 @@ const benefits = [
     "Ongoing maintenance and updates",
     "Dedicated project manager",
     "Agile development process",
-    "Transparent communication"
+    "Transparent communication and reporting"
 ];
 
 export const CustomSoftware = () => {
     return (
-        <main className="pt-[92px] relative overflow-hidden">
-            {/* Animated Geometric Shapes */}
-            <div className="fixed inset-0 pointer-events-none">
-                <motion.div
-                    animate={{
-                        rotate: [0, 360],
-                        scale: [1, 1.2, 1],
-                    }}
-                    transition={{ duration: 30, repeat: Infinity }}
-                    className="absolute top-20 right-20 w-80 h-80 border-8 border-[#ff9900]/10 rotate-45"
-                />
-                <motion.div
-                    animate={{
-                        rotate: [360, 0],
-                        x: [0, 50, 0],
-                    }}
-                    transition={{ duration: 25, repeat: Infinity }}
-                    className="absolute bottom-40 left-10 w-96 h-96 bg-gradient-to-br from-[#16205e]/10 to-[#001c83]/10 rounded-full blur-3xl"
-                />
-                <motion.div
-                    animate={{
-                        y: [0, -30, 0],
-                        rotate: [0, 180, 360],
-                    }}
-                    transition={{ duration: 20, repeat: Infinity }}
-                    className="absolute top-1/2 left-1/4 w-40 h-40 border-4 border-[#f2cb00]/20 transform rotate-12"
-                />
-            </div>
+        <main className="pt-[96px] lg:pt-0 pb-12 lg:pb-16 relative overflow-x-hidden">
+            {/* Hero Section */}
+            <PageSection backgroundColor="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
+                <div className="relative z-10">
+                    {/* Animated background */}
+                    <motion.div
+                        animate={{
+                            scale: [1, 1.2, 1],
+                            opacity: [0.15, 0.25, 0.15]
+                        }}
+                        transition={{ duration: 8, repeat: Infinity }}
+                        className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-purple-500 to-pink-500 rounded-full blur-3xl z-0"
+                    />
+                    <motion.div
+                        animate={{
+                            scale: [1.2, 1, 1.2],
+                            opacity: [0.1, 0.2, 0.1]
+                        }}
+                        transition={{ duration: 10, repeat: Infinity, delay: 1 }}
+                        className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-cyan-500 to-purple-600 rounded-full blur-3xl z-0"
+                    />
 
-            <Hero subtitle="Services" title="Custom Software Development" description="Tailored software solutions designed specifically for your unique business requirements and processes." />
+                    <div className="max-w-5xl mx-auto text-center relative z-10">
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6 }}
+                            className="inline-block mb-6"
+                        >
+                            <div className="px-6 py-2 bg-gradient-to-r from-purple-500/20 to-pink-500/20 rounded-full border border-purple-500/30">
+                                <span className="[font-family:'Poppins',Helvetica] text-purple-400 font-semibold text-sm flex items-center gap-2">
+                                    <LayoutGrid className="w-4 h-4" />
+                                    Custom Software Development
+                                </span>
+                            </div>
+                        </motion.div>
+                        <motion.h1
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.2 }}
+                            className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-7xl mb-6"
+                        >
+                            Built for <span className="bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">Your Business</span>
+                        </motion.h1>
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            transition={{ duration: 0.6, delay: 0.4 }}
+                            className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg lg:text-xl max-w-3xl mx-auto"
+                        >
+                            Tailored software solutions designed specifically for your unique business requirements and processes
+                        </motion.p>
+                    </div>
+                </div>
+            </PageSection>
 
+            {/* Solution Types */}
             <PageSection backgroundColor="bg-white">
                 <div className="text-center mb-16">
                     <motion.h2
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl lg:text-5xl mb-6"
+                        className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-5xl mb-6"
                     >
-                        Industries We Serve
+                        Custom Software Solutions
                     </motion.h2>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                        className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-lg max-w-3xl mx-auto"
+                    >
+                        Tailored solutions for every business need
+                    </motion.p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-                    {industries.map((ind, i) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto mb-16">
+                    {solutionTypes.map((type, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, scale: 0.5, rotate: -10 }}
-                            whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+                            initial={{ opacity: 0, y: 50 }}
+                            whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            transition={{ delay: i * 0.1, type: "spring", stiffness: 100 }}
-                            whileHover={{ scale: 1.05, y: -10 }}
-                            className="relative group"
+                            transition={{ delay: i * 0.15 }}
+                            whileHover={{ y: -10, scale: 1.02 }}
+                            className="bg-gradient-to-br from-gray-50 to-white rounded-3xl p-8 border-2 border-gray-100 hover:border-purple-200 transition-all shadow-lg hover:shadow-2xl"
                         >
-                            <div className={`absolute -inset-1 bg-gradient-to-r ${ind.color} rounded-2xl opacity-0 group-hover:opacity-100 blur transition-all duration-500`} />
-                            <div className="relative bg-gradient-to-br from-gray-50 to-white rounded-2xl p-8 shadow-lg border border-gray-100 h-full">
-                                <motion.div
-                                    animate={{
-                                        rotateY: [0, 360],
-                                    }}
-                                    transition={{ duration: 3, repeat: Infinity, ease: "linear" }}
-                                    className="text-5xl mb-4"
-                                >
-                                    {ind.icon}
-                                </motion.div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-xl mb-3">{ind.name}</h3>
-                                <p className="[font-family:'Poppins',Helvetica] text-[#16205e]/70">{ind.desc}</p>
+                            <motion.div
+                                whileHover={{ rotate: 360, scale: 1.2 }}
+                                transition={{ duration: 0.6 }}
+                                className={`w-16 h-16 rounded-2xl bg-gradient-to-br ${type.color} flex items-center justify-center mb-6`}
+                            >
+                                <type.icon className="w-8 h-8 text-white" />
+                            </motion.div>
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl mb-3">{type.title}</h3>
+                            <p className="[font-family:'Poppins',Helvetica] text-gray-600 mb-4">{type.description}</p>
+                            <div className="flex flex-wrap gap-2">
+                                {type.features.map((feat, idx) => (
+                                    <span key={idx} className="px-3 py-1 bg-purple-50 text-purple-700 rounded-full text-xs font-medium border border-purple-100">
+                                        {feat}
+                                    </span>
+                                ))}
                             </div>
                         </motion.div>
                     ))}
                 </div>
             </PageSection>
 
-            <PageSection backgroundColor="bg-gradient-to-br from-gray-50 to-white">
+            {/* Industries We Serve */}
+            <PageSection backgroundColor="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
                 <div className="text-center mb-16">
                     <motion.h2
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl lg:text-5xl mb-6"
+                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-5xl mb-6"
                     >
-                        Our Approach
+                        Industries We Serve
                     </motion.h2>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                        className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg max-w-3xl mx-auto"
+                    >
+                        Domain expertise across multiple sectors
+                    </motion.p>
                 </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 max-w-7xl mx-auto">
-                    {approach.map((a, i) => (
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    {industries.map((ind, i) => (
                         <motion.div
                             key={i}
-                            initial={{ opacity: 0, y: 100 }}
-                            whileInView={{ opacity: 1, y: 0 }}
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
                             viewport={{ once: true }}
-                            transition={{ delay: i * 0.15, type: "spring" }}
-                            className="text-center relative"
+                            transition={{ delay: i * 0.1, type: "spring" }}
+                            whileHover={{ y: -10, scale: 1.05 }}
+                            className="bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 relative overflow-hidden group"
                         >
                             <motion.div
-                                whileHover={{ scale: 1.2, rotate: 360 }}
-                                transition={{ duration: 0.6 }}
-                                className={`w-24 h-24 mx-auto rounded-full bg-gradient-to-br ${a.color} flex items-center justify-center mb-6 shadow-2xl relative z-10`}
-                            >
-                                <a.icon className="w-12 h-12 text-white" />
-                            </motion.div>
-                            <motion.div
-                                className={`absolute top-0 left-1/2 -translate-x-1/2 w-24 h-24 bg-gradient-to-br ${a.color} rounded-full blur-2xl opacity-50`}
-                                animate={{
-                                    scale: [1, 1.5, 1],
-                                    opacity: [0.3, 0.6, 0.3]
-                                }}
-                                transition={{ duration: 2, repeat: Infinity }}
+                                className="absolute -right-10 -top-10 w-32 h-32 bg-white/10 rounded-full"
+                                animate={{ scale: [1, 1.2, 1], rotate: [0, 90, 0] }}
+                                transition={{ duration: 4, repeat: Infinity }}
                             />
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-lg mb-2 relative z-10">{a.title}</h3>
-                            <p className="[font-family:'Poppins',Helvetica] text-[#16205e]/70 text-sm relative z-10">{a.desc}</p>
+                            <div className="text-5xl mb-4 relative z-10">{ind.icon}</div>
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-xl mb-3 relative z-10">{ind.name}</h3>
+                            <p className="[font-family:'Poppins',Helvetica] text-white/80 relative z-10">{ind.desc}</p>
                         </motion.div>
                     ))}
                 </div>
             </PageSection>
 
-            <PageSection backgroundColor="bg-gradient-to-br from-[#16205e] to-[#001c83]">
+            {/* Development Process */}
+            <PageSection backgroundColor="bg-white">
+                <div className="text-center mb-16">
+                    <motion.h2
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-5xl mb-6"
+                    >
+                        Development Process
+                    </motion.h2>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                        className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-lg max-w-3xl mx-auto"
+                    >
+                        Structured approach from concept to deployment
+                    </motion.p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    {developmentProcess.map((proc, i) => (
+                        <motion.div
+                            key={i}
+                            initial={{ opacity: 0, scale: 0.9 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.1 }}
+                            whileHover={{ y: -5 }}
+                            className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border-2 border-gray-100 hover:border-purple-200 transition-all shadow-lg hover:shadow-xl"
+                        >
+                            <div className="flex items-center gap-4 mb-4">
+                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center text-white font-bold text-lg">
+                                    {proc.step}
+                                </div>
+                                <proc.icon className="w-8 h-8 text-purple-600" />
+                            </div>
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-lg mb-2">{proc.title}</h3>
+                            <p className="[font-family:'Poppins',Helvetica] text-gray-600 text-sm">{proc.desc}</p>
+                        </motion.div>
+                    ))}
+                </div>
+            </PageSection>
+
+            {/* Technologies */}
+            <PageSection backgroundColor="bg-gradient-to-br from-gray-50 to-white">
+                <div className="text-center mb-16">
+                    <motion.h2
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-5xl mb-6"
+                    >
+                        Technologies We Use
+                    </motion.h2>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.2 }}
+                        className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-lg max-w-3xl mx-auto"
+                    >
+                        Modern technology stack for robust solutions
+                    </motion.p>
+                </div>
+                <div className="flex flex-wrap justify-center gap-4 max-w-5xl mx-auto">
+                    {tech.map((t, i) => (
+                        <motion.span
+                            key={i}
+                            initial={{ opacity: 0, scale: 0 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: i * 0.05, type: "spring" }}
+                            whileHover={{ scale: 1.15, y: -5 }}
+                            className="px-6 py-3 bg-white rounded-xl font-semibold text-gray-700 border-2 border-purple-200 hover:border-purple-400 hover:shadow-lg transition-all shadow-md"
+                        >
+                            {t}
+                        </motion.span>
+                    ))}
+                </div>
+            </PageSection>
+
+            {/* Benefits */}
+            <PageSection backgroundColor="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
                 <div className="max-w-5xl mx-auto relative">
-                    {/* Animated Grid Background */}
-                    <motion.div
-                        animate={{
-                            backgroundPosition: ["0% 0%", "100% 100%"],
-                        }}
-                        transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                        className="absolute inset-0 opacity-10"
-                        style={{
-                            backgroundImage: "linear-gradient(#ff9900 1px, transparent 1px), linear-gradient(90deg, #ff9900 1px, transparent 1px)",
-                            backgroundSize: "50px 50px"
-                        }}
-                    />
                     <motion.h2
                         initial={{ opacity: 0 }}
                         whileInView={{ opacity: 1 }}
                         viewport={{ once: true }}
-                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl text-center mb-12 relative z-10"
+                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-5xl text-center mb-12"
                     >
-                        Why Custom Software?
+                        Why Choose Custom Software?
                     </motion.h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative z-10">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                         {benefits.map((b, i) => (
                             <motion.div
                                 key={i}
@@ -178,14 +326,10 @@ export const CustomSoftware = () => {
                                 whileInView={{ opacity: 1, x: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: i * 0.05 }}
-                                whileHover={{ scale: 1.05, x: 10 }}
-                                className="flex items-center gap-3 bg-white/5 backdrop-blur-sm p-5 rounded-xl border border-white/10"
+                                className="flex items-center gap-3 bg-white/5 backdrop-blur-sm p-4 rounded-lg border border-white/10"
                             >
-                                <motion.div
-                                    whileHover={{ scale: 1.3, rotate: 360 }}
-                                    transition={{ duration: 0.5 }}
-                                >
-                                    <CheckCircle className="w-6 h-6 text-[#f2cb00] flex-shrink-0" />
+                                <motion.div whileHover={{ scale: 1.3, rotate: 360 }} transition={{ duration: 0.4 }}>
+                                    <CheckCircle className="w-6 h-6 text-purple-400" />
                                 </motion.div>
                                 <p className="text-white/90 text-lg">{b}</p>
                             </motion.div>
@@ -194,42 +338,37 @@ export const CustomSoftware = () => {
                 </div>
             </PageSection>
 
-            <PageSection backgroundColor="bg-gradient-to-r from-[#ff9900] to-[#f2cb00]">
+            {/* CTA */}
+            <PageSection backgroundColor="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
                 <div className="max-w-4xl mx-auto text-center relative">
                     <motion.div
                         animate={{
-                            rotate: [0, 360],
-                            scale: [1, 1.3, 1],
+                            scale: [1, 1.5, 1],
+                            rotate: [0, 180, 360],
+                            opacity: [0.1, 0.3, 0.1]
                         }}
-                        transition={{ duration: 15, repeat: Infinity }}
-                        className="absolute top-0 right-0 w-64 h-64 bg-white/20 rounded-full blur-3xl"
-                    />
-                    <motion.div
-                        animate={{
-                            rotate: [360, 0],
-                            scale: [1.2, 1, 1.2],
-                        }}
-                        transition={{ duration: 12, repeat: Infinity }}
-                        className="absolute bottom-0 left-0 w-80 h-80 bg-white/20 rounded-full blur-3xl"
+                        transition={{ duration: 10, repeat: Infinity }}
+                        className="absolute -top-20 -left-20 w-40 h-40 bg-purple-500/30 rounded-full blur-2xl"
                     />
                     <motion.h2
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true }}
-                        className="font-bold text-white text-3xl lg:text-5xl mb-6 relative z-10"
+                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-5xl mb-6 relative z-10"
                     >
                         Ready to Build Your Custom Solution?
                     </motion.h2>
                     <motion.p
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="text-white/90 text-lg mb-10 relative z-10"
+                        transition={{ delay: 0.2 }}
+                        className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg lg:text-xl mb-10 relative z-10"
                     >
                         Let's create software that perfectly fits your business needs
                     </motion.p>
-                    <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.9 }}>
-                        <Button className="rounded-xl bg-white text-[#16205e] font-bold text-lg px-12 py-6 hover:scale-105 transition-all relative z-10 shadow-2xl">
+                    <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
+                        <Button className="rounded-xl bg-gradient-to-r from-purple-500 to-pink-600 hover:from-purple-600 hover:to-pink-700 text-white [font-family:'Poppins',Helvetica] font-bold text-lg px-12 py-6 shadow-2xl transition-all relative z-10">
                             Get Started <ArrowRightIcon className="ml-2" />
                         </Button>
                     </motion.div>
