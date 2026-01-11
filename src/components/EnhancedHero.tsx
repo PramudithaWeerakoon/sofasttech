@@ -1,85 +1,120 @@
-import { ArrowRightIcon } from "lucide-react";
-import { Button } from "./ui/button";
+import { PlayIcon } from "lucide-react";
 
 export const EnhancedHero = () => {
     return (
-        <section className="relative pt-[92px] min-h-[90vh] flex items-center justify-center bg-gradient-to-br from-[#0a1128] via-[#16205e] to-[#1e3a8a] overflow-hidden">
-            {/* Animated background elements */}
-            <div className="absolute inset-0 opacity-20">
-                <div className="absolute top-20 left-20 w-96 h-96 bg-[#f2cb00] rounded-full blur-3xl animate-pulse" />
-                <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#ff9900] rounded-full blur-3xl animate-pulse" style={{ animationDelay: '2s' }} />
+        <section className="relative pt-[92px] lg:pt-0 min-h-[85vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40 z-[1]">
+            {/* Wave pattern at bottom */}
+            <div className="absolute bottom-0 left-0 right-0 h-32 opacity-40">
+                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+                    <path d="M0 0C240 40 480 80 720 80C960 80 1200 40 1440 0V120H0V0Z" fill="url(#wave-gradient)"/>
+                    <defs>
+                        <linearGradient id="wave-gradient" x1="0" y1="0" x2="1440" y2="0">
+                            <stop offset="0%" stopColor="#4a5568" />
+                            <stop offset="50%" stopColor="#5a67d8" />
+                            <stop offset="100%" stopColor="#4a5568" />
+                        </linearGradient>
+                    </defs>
+                </svg>
             </div>
 
-            {/* Decorative grid pattern */}
-            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
+            {/* Dotted pattern overlay */}
+            <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
 
-            <div className="relative z-10 px-8 lg:px-16 xl:px-24 2xl:px-32 w-full">
-                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-20">
+            <div className="relative z-[5] px-8 lg:px-16 xl:px-24 2xl:px-32 w-full py-16">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
                     {/* Left content */}
-                    <div className="flex-1 text-left max-w-2xl">
-                        <div className="inline-flex items-center gap-2 mb-6 px-6 py-3 bg-white/10 backdrop-blur-md rounded-full border border-white/20">
-                            <div className="w-2 h-2 rounded-full bg-[#f2cb00] animate-ping" />
-                            <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#f2cb00] text-sm lg:text-base tracking-wider uppercase">
-                                Software Development Company
-                            </p>
-                        </div>
+                    <div className="text-left">
+                        <p className="text-white/60 text-sm lg:text-base mb-4 tracking-wider">
+                            // FOR OVER 15 YEARS. FOR MILLIONS OF USERS
+                        </p>
 
-                        <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-6xl xl:text-7xl tracking-tight leading-tight mb-6">
-                            Smart Solutions
-                            <span className="block text-[#f2cb00] mt-2">
-                                For Your Business
+                        <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl xl:text-6xl tracking-tight leading-tight mb-6">
+                            Enterprise Apps
+                            <br />
+                            <span className="text-white">
+                                Development
                             </span>
                         </h1>
 
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg lg:text-xl leading-relaxed mb-10">
-                            We are a team of talented engineers making innovative solutions to help businesses grow. 
-                            Transform your ideas into reality with cutting-edge technology.
+                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-base lg:text-lg leading-relaxed mb-8 max-w-xl">
+                            We are 100+ professional software engineers with more than 10 years of experience in delivering superior products.
                         </p>
 
-                        <div className="flex flex-col sm:flex-row gap-4">
-                            <Button className="bg-[#f2cb00] hover:bg-[#ffd700] text-[#16205e] font-semibold px-8 py-6 text-lg rounded-lg transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-xl">
-                                Get Started
-                                <ArrowRightIcon className="ml-2 w-5 h-5" />
-                            </Button>
-                            <Button variant="outline" className="border-2 border-white text-white hover:bg-white hover:text-[#16205e] font-semibold px-8 py-6 text-lg rounded-lg transition-all duration-300">
-                                Learn More
-                            </Button>
-                        </div>
-
-                        {/* Stats */}
-                        <div className="grid grid-cols-3 gap-8 mt-12 pt-12 border-t border-white/20">
-                            <div>
-                                <h3 className="text-4xl font-bold text-[#f2cb00] mb-2">500+</h3>
-                                <p className="text-white/80 text-sm">Projects Done</p>
+                        {/* Video Showcase Button */}
+                        <button className="group flex items-center gap-4 transition-all duration-300 hover:gap-6">
+                            <div className="relative">
+                                <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg group-hover:shadow-2xl transition-all duration-300">
+                                    <PlayIcon className="w-6 h-6 text-[#1a1f3a] ml-1" fill="currentColor" />
+                                </div>
+                                <div className="absolute inset-0 rounded-full bg-white animate-ping opacity-20"></div>
                             </div>
-                            <div>
-                                <h3 className="text-4xl font-bold text-[#f2cb00] mb-2">15+</h3>
-                                <p className="text-white/80 text-sm">Years Experience</p>
-                            </div>
-                            <div>
-                                <h3 className="text-4xl font-bold text-[#f2cb00] mb-2">98%</h3>
-                                <p className="text-white/80 text-sm">Client Satisfaction</p>
-                            </div>
-                        </div>
+                            <span className="[font-family:'Poppins',Helvetica] font-semibold text-white text-base uppercase tracking-wider">
+                                Video Showcase
+                            </span>
+                        </button>
                     </div>
 
-                    {/* Right content - Image/Illustration */}
-                    <div className="flex-1 relative">
-                        <div className="relative w-full max-w-lg mx-auto">
-                            {/* Decorative elements */}
-                            <div className="absolute -top-4 -left-4 w-72 h-72 bg-gradient-to-br from-[#f2cb00]/30 to-[#ff9900]/30 rounded-3xl blur-2xl animate-pulse" />
-                            <div className="absolute -bottom-4 -right-4 w-72 h-72 bg-gradient-to-br from-[#ff9900]/30 to-[#f2cb00]/30 rounded-3xl blur-2xl animate-pulse" style={{ animationDelay: '1s' }} />
-                            
-                            {/* Central image container */}
-                            <div className="relative bg-white/10 backdrop-blur-lg rounded-3xl p-8 border border-white/20 shadow-2xl">
-                                <div className="aspect-square bg-gradient-to-br from-[#f2cb00]/20 to-[#ff9900]/20 rounded-2xl flex items-center justify-center">
-                                    {/* You can add an image or illustration here */}
-                                    <div className="text-center">
-                                        <svg className="w-48 h-48 mx-auto text-white/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="0.5" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                                        </svg>
+                    {/* Right content - Laptop mockup */}
+                    <div className="relative">
+                        <div className="relative">
+                            {/* Laptop frame */}
+                            <div className="relative bg-gradient-to-br from-gray-200 to-white rounded-t-2xl p-3 shadow-2xl">
+                                {/* Screen */}
+                                <div className="bg-gradient-to-br from-[#4facfe] to-[#00f2fe] rounded-lg aspect-video overflow-hidden">
+                                    <div className="w-full h-full flex items-center justify-center">
+                                        <div className="grid grid-cols-2 gap-4 p-8">
+                                            <div className="bg-white/20 backdrop-blur-sm rounded-lg p-6 transform rotate-12 hover:rotate-0 transition-transform duration-300"></div>
+                                            <div className="bg-white/20 backdrop-blur-sm rounded-lg p-6 transform -rotate-12 hover:rotate-0 transition-transform duration-300"></div>
+                                        </div>
                                     </div>
                                 </div>
+                            </div>
+                            {/* Laptop base */}
+                            <div className="h-3 bg-gradient-to-b from-gray-300 to-gray-400 rounded-b-xl"></div>
+                            <div className="h-2 bg-gray-500 mx-auto w-2/3 rounded-b-lg"></div>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Service Cards at bottom */}
+                <div className="absolute bottom-0 left-0 right-0 px-8 lg:px-16 xl:px-24 2xl:px-32 transform translate-y-1/2 z-20">
+                    <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
+                        <div className="group bg-gradient-to-br from-[#6a5acd] to-[#7b68ee] rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
+                                    </svg>
+                                </div>
+                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
+                                    Custom Software<br/>Development
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div className="group bg-gradient-to-br from-[#00b4d8] to-[#0096c7] rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+                                    </svg>
+                                </div>
+                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
+                                    Outsourcing<br/>Development
+                                </h3>
+                            </div>
+                        </div>
+
+                        <div className="group bg-gradient-to-br from-[#00d4ff] to-[#00b8e6] rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
+                            <div className="flex items-center gap-4">
+                                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
+                                    </svg>
+                                </div>
+                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
+                                    Software Product<br/>Development
+                                </h3>
                             </div>
                         </div>
                     </div>

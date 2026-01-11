@@ -33,39 +33,39 @@ const socialIcons = [
 
 export const Footer = (): JSX.Element => {
     return (
-        <footer className="border-t border-gray-200 py-12">
+        <footer className="bg-[#1a1f3a] border-t border-white/10 py-12">
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-16 mb-12">
                     <div>
                         <img
-                            className="w-[197px] h-[83px] object-cover mb-8"
+                            className="w-full max-w-[197px] h-auto object-cover mb-8"
                             alt="Logo"
-                            src="/logo-2.png"
+                            src="/companylogo.png"
                         />
 
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] mb-8">
+                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] mb-8">
                             Expertly trained, battle-tested, elite software developers on
                             demand
                         </p>
 
                         <div className="space-y-4 mb-8">
                             <div className="flex items-center gap-3">
-                                <PhoneIcon className="w-6 h-6 text-[#16205e]" />
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
+                                <PhoneIcon className="w-6 h-6 text-[#00d4ff]" />
+                                <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-lg tracking-[0] leading-[normal]">
                                     +94 713249222
                                 </p>
                             </div>
 
                             <div className="flex items-center gap-3">
-                                <MailIcon className="w-6 h-6 text-[#16205e]" />
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
+                                <MailIcon className="w-6 h-6 text-[#00d4ff]" />
+                                <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-lg tracking-[0] leading-[normal]">
                                     hello@sofasttech.com
                                 </p>
                             </div>
 
                             <div className="flex items-start gap-3">
-                                <MapPinIcon className="w-6 h-6 text-[#16205e] mt-1" />
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
+                                <MapPinIcon className="w-6 h-6 text-[#00d4ff] mt-1" />
+                                <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-lg tracking-[0] leading-[normal]">
                                     Sofast Tech Solutions
                                     <br />
                                     Level 35
@@ -78,7 +78,7 @@ export const Footer = (): JSX.Element => {
                         </div>
 
                         <div>
-                            <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-lg tracking-[0] leading-[normal] mb-4">
+                            <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg tracking-[0] leading-[normal] mb-4">
                                 Follow us
                             </p>
                             <div className="flex items-center gap-4">
@@ -89,7 +89,7 @@ export const Footer = (): JSX.Element => {
                                         className="hover:opacity-70 transition-opacity"
                                     >
                                         <img
-                                            className="w-[30px] h-[30px]"
+                                            className="w-[30px] h-[30px] hover:scale-110 transition-transform"
                                             alt={icon.alt}
                                             src={icon.src}
                                         />
@@ -100,7 +100,7 @@ export const Footer = (): JSX.Element => {
                     </div>
 
                     <div>
-                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-default text-[22px] tracking-[0] leading-[normal] mb-6">
+                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-white text-[22px] tracking-[0] leading-[normal] mb-6">
                             Company
                         </h3>
                         <nav className="space-y-4">
@@ -108,7 +108,7 @@ export const Footer = (): JSX.Element => {
                                 <Link
                                     key={index}
                                     to={link.href}
-                                    className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
+                                    className="block [font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] hover:text-[#00d4ff] transition-colors"
                                 >
                                     {link.label}
                                 </Link>
@@ -117,7 +117,7 @@ export const Footer = (): JSX.Element => {
                     </div>
 
                     <div>
-                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-6">
+                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-white text-[22px] tracking-[0] leading-[normal] mb-6">
                             Services
                         </h3>
                         <nav className="space-y-4">
@@ -125,7 +125,7 @@ export const Footer = (): JSX.Element => {
                                 <Link
                                     key={index}
                                     to={link.href}
-                                    className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
+                                    className="block [font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] hover:text-[#00d4ff] transition-colors"
                                 >
                                     {link.label}
                                 </Link>
@@ -134,7 +134,7 @@ export const Footer = (): JSX.Element => {
                     </div>
 
                     <div>
-                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-[22px] tracking-[0] leading-[normal] mb-6">
+                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-white text-[22px] tracking-[0] leading-[normal] mb-6">
                             How to Start
                         </h3>
                         <nav className="space-y-4">
@@ -142,7 +142,7 @@ export const Footer = (): JSX.Element => {
                                 <Link
                                     key={index}
                                     to={link.href}
-                                    className="block [font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal] hover:text-[#ff9900] transition-colors"
+                                    className="block [font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] hover:text-[#00d4ff] transition-colors"
                                 >
                                     {link.label}
                                 </Link>
@@ -151,8 +151,8 @@ export const Footer = (): JSX.Element => {
                     </div>
                 </div>
 
-                <div className="border-t border-gray-200 pt-6">
-                    <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e] text-lg tracking-[0] leading-[normal]">
+                <div className="border-t border-white/10 pt-6">
+                    <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-lg tracking-[0] leading-[normal]">
                         © 2024 Sofast Tech
                     </p>
                 </div>
