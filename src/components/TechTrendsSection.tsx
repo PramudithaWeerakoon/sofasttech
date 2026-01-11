@@ -2,14 +2,14 @@ export const TechTrendsSection = () => {
     const technologies = [
         { name: "MOBILE DEVELOPMENT", percentage: 70 },
         { name: "WEB DEVELOPMENT", percentage: 90 },
-        { name: "UI/UX DESIGN", percentage: 65 }
+        { name: "UI/UX DESIGN", percentage: 60 }
     ];
 
     const cards = [
-        { title: "Our Mission", image: "/placeholder-mission.jpg" },
-        { title: "Our Vision", image: "/placeholder-vision.jpg" },
-        { title: "Our Philosophy", image: "/placeholder-philosophy.jpg" },
-        { title: "Our Strategy", image: "/placeholder-strategy.jpg" }
+        { title: "Our Mission", image: "/hero_images/team.png" },
+        { title: "Our Vision", image: "/hero_images/office.png" },
+        { title: "Our Philosophy", image: "/hero_images/work.png" },
+        { title: "Our Strategy", image: "/hero_images/global.png" }
     ];
 
     return (
@@ -43,8 +43,8 @@ export const TechTrendsSection = () => {
                                         </span>
                                     </div>
                                     <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                                        <div 
-                                            className="h-full bg-gradient-to-r from-[#6a5acd] to-[#7b68ee] rounded-full transition-all duration-1000 ease-out"
+                                        <div
+                                            className="h-full bg-gradient-to-r from-[#00d4ff] to-[#00b4d8] rounded-full transition-all duration-1000 ease-out"
                                             style={{ width: `${tech.percentage}%` }}
                                         />
                                     </div>
@@ -56,13 +56,22 @@ export const TechTrendsSection = () => {
                     {/* Right - Cards Grid */}
                     <div className="grid grid-cols-2 gap-4">
                         {cards.map((card, index) => (
-                            <div 
+                            <div
                                 key={index}
                                 className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[4/5] cursor-pointer"
                             >
-                                {/* Background with gradient overlay */}
+                                {/* Background Image */}
+                                <div className="absolute inset-0">
+                                    <img
+                                        src={card.image}
+                                        alt={card.title}
+                                        className="w-full h-full object-cover"
+                                    />
+                                </div>
+
+                                {/* Gradient overlay */}
                                 <div className="absolute inset-0 bg-gradient-to-br from-[#00b4d8]/80 to-[#0096c7]/90 group-hover:from-[#00b4d8]/70 group-hover:to-[#0096c7]/80 transition-all duration-300"></div>
-                                
+
                                 {/* Diagonal accent */}
                                 <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#00d4ff] to-transparent rounded-bl-full"></div>
 
