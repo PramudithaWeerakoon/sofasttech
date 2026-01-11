@@ -1,103 +1,113 @@
-import { ArrowRightIcon } from "lucide-react";
-import { Button } from "./ui/button";
-
 const services = [
     {
-        icon: "⚙️",
-        title: "Software Development",
-        description: "Custom software solutions tailored to your business needs with cutting-edge technology and best practices.",
-        color: "from-blue-500 to-blue-600"
+        icon: "🏰",
+        title: "Web Development",
+        description: "We carry more than just good coding skills. Our experience makes us stand out from other web development.",
+        color: "from-[#6a5acd] to-[#7b68ee]"
     },
     {
         icon: "📱",
-        title: "Mobile Applications",
-        description: "Native and cross-platform mobile apps that deliver exceptional user experiences on iOS and Android.",
-        color: "from-purple-500 to-purple-600"
-    },
-    {
-        icon: "☁️",
-        title: "Cloud Solutions",
-        description: "Scalable cloud infrastructure and migration services to modernize your business operations.",
-        color: "from-cyan-500 to-cyan-600"
+        title: "Mobile Development",
+        description: "Create complex enterprise software, ensure reliable software integration, modernize your legacy system.",
+        color: "from-[#6a5acd] to-[#7b68ee]"
     },
     {
         icon: "🎨",
         title: "UI/UX Design",
-        description: "Beautiful, intuitive interfaces that engage users and drive business results.",
-        color: "from-pink-500 to-pink-600"
+        description: "Build the product you need on time with an experienced team that uses a clear and effective design process.",
+        color: "from-[#6a5acd] to-[#7b68ee]"
     },
     {
-        icon: "🔒",
-        title: "Cybersecurity",
-        description: "Comprehensive security solutions to protect your business from digital threats.",
-        color: "from-red-500 to-red-600"
+        icon: "🧪",
+        title: "QA & Testing",
+        description: "Turn to our experts to perform comprehensive, multi-stage testing and auditing of your software.",
+        color: "from-[#6a5acd] to-[#7b68ee]"
     },
     {
-        icon: "📊",
-        title: "Data Analytics",
-        description: "Turn your data into actionable insights with advanced analytics and AI solutions.",
-        color: "from-green-500 to-green-600"
+        icon: "💼",
+        title: "IT Consultancy",
+        description: "Trust our top minds to eliminate workflow pain points, implement new tech, and consolidate app portfolios.",
+        color: "from-[#6a5acd] to-[#7b68ee]"
+    },
+    {
+        icon: "👥",
+        title: "Dedicated Team",
+        description: "Over the past decade, our customers succeeded by leveraging Intellectsoft's process of building, motivating.",
+        color: "from-[#6a5acd] to-[#7b68ee]"
     }
+];
+
+const partners = [
+    { name: "IBM Media", logo: "/placeholder-ibm.png" },
+    { name: "GREENHOST", logo: "/placeholder-green.png" },
+    { name: "Yadep", logo: "/placeholder-yadep.png" },
+    { name: "Atomic SEO", logo: "/placeholder-atomic.png" },
+    { name: "Bootstarp", logo: "/placeholder-bootstrap.png" },
+    { name: "SEO", logo: "/placeholder-seo.png" }
 ];
 
 export const ServicesSection = () => {
     return (
-        <section className="py-20 lg:py-28 bg-gradient-to-br from-gray-50 to-white">
+        <section className="py-20 lg:py-28 bg-white">
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 {/* Section Header */}
                 <div className="text-center mb-16">
-                    <div className="inline-flex items-center gap-2 mb-4 px-6 py-2 bg-[#16205e]/10 rounded-full">
-                        <div className="w-2 h-2 rounded-full bg-[#f2cb00]" />
-                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-sm tracking-wider uppercase">
-                            Our Services
-                        </p>
-                    </div>
-                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-4xl lg:text-5xl tracking-tight leading-tight mb-4">
-                        What We Offer
-                    </h2>
-                    <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-lg lg:text-xl max-w-3xl mx-auto">
-                        Comprehensive technology solutions to drive your business forward
+                    <p className="text-[#6a5acd] font-semibold text-sm tracking-wider uppercase mb-4">
+                        // OUR SERVICES
                     </p>
+                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-4">
+                        We Offer a Wide
+                        <br />
+                        Variety of IT Services
+                    </h2>
                 </div>
 
                 {/* Services Grid */}
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto mb-20">
                     {services.map((service, index) => (
                         <div
                             key={index}
-                            className="group relative bg-white rounded-2xl p-8 shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 border border-gray-100"
+                            className="group relative bg-white rounded-2xl p-8 border-2 border-gray-100 hover:border-transparent hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer"
                         >
                             {/* Icon container */}
-                            <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${service.color} flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform duration-300 shadow-md`}>
-                                {service.icon}
+                            <div className="mb-6">
+                                <div className="w-16 h-16 rounded-xl bg-gradient-to-br from-[#6a5acd]/10 to-[#8a7fd8]/10 flex items-center justify-center text-4xl group-hover:scale-110 transition-transform duration-300">
+                                    {service.icon}
+                                </div>
                             </div>
 
                             {/* Content */}
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-xl mb-3">
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-xl mb-3">
                                 {service.title}
                             </h3>
-                            <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed mb-6">
+                            <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-sm leading-relaxed">
                                 {service.description}
                             </p>
 
-                            {/* Learn more link */}
-                            <button className="flex items-center gap-2 text-[#16205e] font-semibold group-hover:text-[#f2cb00] transition-colors duration-300">
-                                Learn More
-                                <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-300" />
-                            </button>
-
-                            {/* Decorative element */}
-                            <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#f2cb00]/10 to-transparent rounded-bl-full opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                            {/* Hover gradient background */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-[#6a5acd]/5 to-[#8a7fd8]/5 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
                         </div>
                     ))}
                 </div>
 
-                {/* CTA Button */}
-                <div className="text-center mt-12">
-                    <Button className="bg-[#16205e] hover:bg-[#f2cb00] hover:text-[#16205e] text-white font-semibold px-8 py-6 text-lg rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl">
-                        View All Services
-                        <ArrowRightIcon className="ml-2 w-5 h-5" />
-                    </Button>
+                {/* Partners Section */}
+                <div className="pt-12 border-t border-gray-200">
+                    <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
+                        {partners.map((partner, index) => (
+                            <div
+                                key={index}
+                                className="group grayscale hover:grayscale-0 opacity-50 hover:opacity-100 transition-all duration-300 cursor-pointer"
+                            >
+                                <div className="flex items-center gap-2 text-gray-400 hover:text-gray-600">
+                                    <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
+                                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
+                                    </svg>
+                                    <span className="font-semibold text-sm">{partner.name}</span>
+                                </div>
+                            </div>
+                        ))}
+                    </div>
                 </div>
             </div>
         </section>
