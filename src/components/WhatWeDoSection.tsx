@@ -25,7 +25,7 @@ export const WhatWeDoSection = () => {
             <div className="relative z-10 px-8 lg:px-16 xl:px-24 2xl:px-32">
                 {/* Section Header */}
                 <div className="text-center mb-12">
-                    <p className="text-[#00b4d8] font-semibold text-sm tracking-wider uppercase mb-4">
+                    <p className="text-[#00d4ff] font-semibold text-sm tracking-wider uppercase mb-4">
                         // EXPERIENCE. EXECUTION. EXCELLENCE.
                     </p>
                     <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight">

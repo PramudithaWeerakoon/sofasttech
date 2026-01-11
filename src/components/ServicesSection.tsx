@@ -37,18 +37,21 @@ const services = [
     }
 ];
 
+import { motion } from "motion/react";
+import { Cloud, Database, Box, Boxes, Server } from "lucide-react";
+
 const partners = [
-    { name: "IBM Media", logo: "/placeholder-ibm.png" },
-    { name: "GREENHOST", logo: "/placeholder-green.png" },
-    { name: "Yadep", logo: "/placeholder-yadep.png" },
-    { name: "Atomic SEO", logo: "/placeholder-atomic.png" },
-    { name: "Bootstarp", logo: "/placeholder-bootstrap.png" },
-    { name: "SEO", logo: "/placeholder-seo.png" }
+    { name: "AWS", icon: Cloud, color: "from-[#FF9900] to-[#EC7211]" },
+    { name: "Azure", icon: Cloud, color: "from-[#0078D4] to-[#005A9E]" },
+    { name: "Google Cloud", icon: Server, color: "from-[#4285F4] to-[#34A853]" },
+    { name: "MongoDB", icon: Database, color: "from-[#47A248] to-[#3F8C3E]" },
+    { name: "Docker", icon: Box, color: "from-[#2496ED] to-[#1D7FC1]" },
+    { name: "Kubernetes", icon: Boxes, color: "from-[#326CE5] to-[#2654B9]" }
 ];
 
 export const ServicesSection = () => {
     return (
-        <section className="py-20 lg:py-28 bg-white">
+        <section className="py-20 lg:py-28 bg-gradient-to-br from-gray-50 via-purple-50/30 to-cyan-50/30">
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 {/* Section Header */}
                 <div className="text-center mb-16">
@@ -90,25 +93,73 @@ export const ServicesSection = () => {
                     ))}
                 </div>
 
-                {/* Partners Section */}
-                <div className="pt-12 border-t border-gray-200">
-                    <div className="flex flex-wrap items-center justify-center gap-8 lg:gap-12">
-                        {partners.map((partner, index) => (
-                            <div
-                                key={index}
-                                className="group grayscale hover:grayscale-0 opacity-50 hover:opacity-100 transition-all duration-300 cursor-pointer"
-                            >
-                                <div className="flex items-center gap-2 text-gray-400 hover:text-gray-600">
-                                    <svg className="w-8 h-8" fill="currentColor" viewBox="0 0 20 20">
-                                        <path d="M2 10a8 8 0 018-8v8h8a8 8 0 11-16 0z"/>
-                                        <path d="M12 2.252A8.014 8.014 0 0117.748 8H12V2.252z"/>
-                                    </svg>
-                                    <span className="font-semibold text-sm">{partner.name}</span>
-                                </div>
-                            </div>
-                        ))}
+                {/* Technology Partners Section */}
+                <motion.div 
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="mt-20 pt-16 relative"
+                >
+                    {/* Gradient Background */}
+                    <div className="absolute inset-0 bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] rounded-3xl -mx-8 px-8"></div>
+                    
+                    {/* Animated background elements */}
+                    <div className="absolute inset-0 opacity-10 rounded-3xl overflow-hidden">
+                        <div className="absolute top-10 left-20 w-64 h-64 bg-[#00d4ff] rounded-full blur-3xl animate-pulse"></div>
+                        <div className="absolute bottom-10 right-20 w-80 h-80 bg-[#6a5acd] rounded-full blur-3xl animate-pulse delay-1000"></div>
                     </div>
-                </div>
+
+                    <div className="relative z-10 py-12">
+                        <div className="text-center mb-12">
+                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-2xl lg:text-3xl mb-3">
+                                Technology Partners
+                            </h3>
+                            <p className="text-gray-400 text-sm">
+                                Powered by industry-leading platforms and tools
+                            </p>
+                        </div>
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 max-w-6xl mx-auto">
+                            {partners.map((partner, index) => {
+                                const IconComponent = partner.icon;
+                                return (
+                                    <motion.div
+                                        key={index}
+                                        initial={{ opacity: 0, scale: 0.8 }}
+                                        whileInView={{ opacity: 1, scale: 1 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.4, delay: index * 0.1 }}
+                                        whileHover={{ y: -8, scale: 1.05 }}
+                                        className="group relative"
+                                    >
+                                        <div className="relative bg-white/10 backdrop-blur-sm rounded-xl p-6 border-2 border-white/20 hover:border-white/40 hover:bg-white/20 transition-all duration-300 cursor-pointer overflow-hidden">
+                                            {/* Gradient glow on hover */}
+                                            <div className={`absolute inset-0 bg-gradient-to-br ${partner.color} opacity-0 group-hover:opacity-20 transition-opacity duration-300`}></div>
+                                            
+                                            {/* Content */}
+                                            <div className="relative z-10 flex flex-col items-center gap-3">
+                                                <motion.div
+                                                    whileHover={{ rotate: 360 }}
+                                                    transition={{ duration: 0.6 }}
+                                                    className={`w-12 h-12 rounded-lg bg-gradient-to-br ${partner.color} flex items-center justify-center shadow-lg`}
+                                                >
+                                                    <IconComponent className="w-6 h-6 text-white" />
+                                                </motion.div>
+                                                <span className="[font-family:'Poppins',Helvetica] font-semibold text-white text-sm">
+                                                    {partner.name}
+                                                </span>
+                                            </div>
+
+                                            {/* Animated corner accent */}
+                                            <div className="absolute top-0 right-0 w-20 h-20 bg-white/10 rounded-full blur-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
+                        </div>
+                    </div>
+                </motion.div>
             </div>
         </section>
     );

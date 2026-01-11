@@ -13,15 +13,15 @@ export const TechTrendsSection = () => {
     ];
 
     return (
-        <section className="py-20 lg:py-28 bg-white relative overflow-hidden mt-32">
+        <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-7xl mx-auto">
                     {/* Left - Tech Progress Bars */}
                     <div>
-                        <p className="text-[#00b4d8] font-semibold text-sm tracking-wider uppercase mb-4">
+                        <p className="text-[#6a5acd] font-semibold text-sm tracking-wider uppercase mb-4">
                             // TECHNOLOGY INDEX
                         </p>
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-6">
+                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-6">
                             Improve and Innovate
                             <br />
                             with the Tech Trends
@@ -35,16 +35,16 @@ export const TechTrendsSection = () => {
                             {technologies.map((tech, index) => (
                                 <div key={index}>
                                     <div className="flex justify-between items-center mb-2">
-                                        <span className="[font-family:'Poppins',Helvetica] font-semibold text-[#1a1f3a] text-sm">
+                                        <span className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-sm">
                                             {tech.name}
                                         </span>
-                                        <span className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-sm">
+                                        <span className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-sm">
                                             {tech.percentage}%
                                         </span>
                                     </div>
                                     <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
                                         <div 
-                                            className="h-full bg-gradient-to-r from-[#00b4d8] to-[#00d4ff] rounded-full transition-all duration-1000 ease-out"
+                                            className="h-full bg-gradient-to-r from-[#6a5acd] to-[#7b68ee] rounded-full transition-all duration-1000 ease-out"
                                             style={{ width: `${tech.percentage}%` }}
                                         />
                                     </div>

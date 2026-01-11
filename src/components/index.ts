@@ -15,4 +15,7 @@ export { WhatWeDoSection } from "./WhatWeDoSection";
 export { StatsCardsSection } from "./StatsCardsSection";
 export { TechLogosSection } from "./TechLogosSection";
 export { LoadingScreen } from "./LoadingScreen";
+export { WhyChooseUsSection } from "./WhyChooseUsSection";
+export { ProcessSection } from "./ProcessSection";
+export { CTASection } from "./CTASection";
 

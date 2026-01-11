@@ -15,7 +15,10 @@ import {
   NewsSection,
   StatsCardsSection,
   TechLogosSection,
-  LoadingScreen
+  LoadingScreen,
+  WhyChooseUsSection,
+  ProcessSection,
+  CTASection
 } from "../../components";
 import { Navbar } from "../../components/Navbar";
 import { useState } from "react";
@@ -146,11 +149,23 @@ export const Frame = (): JSX.Element => {
         {/* Technology Logos Section */}
         <TechLogosSection />
 
-        {/* Tech Trends Section */}
-        <TechTrendsSection />
+        {/* Why Choose Us Section */}
+        <WhyChooseUsSection />
 
         {/* Stats Cards Section */}
         <StatsCardsSection />
+
+        {/* Services Section */}
+        <ServicesSection />
+
+        {/* Process Section */}
+        <ProcessSection />
+
+        {/* Tech Trends Section */}
+        <TechTrendsSection />
+
+        {/* Security Section */}
+        <SecuritySection />
 
         {/* Testimonials Section */}
         <TestimonialsSection />
@@ -158,14 +173,11 @@ export const Frame = (): JSX.Element => {
         {/* What We Do Section */}
         <WhatWeDoSection />
 
-        {/* Services Section */}
-        <ServicesSection />
-
-        {/* Security Section */}
-        <SecuritySection />
-
         {/* News Section */}
         <NewsSection />
+
+        {/* CTA Section */}
+        <CTASection />
       </main>
 
       <Footer />
