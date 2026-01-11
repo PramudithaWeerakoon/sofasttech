@@ -14,4 +14,5 @@ export { NewsSection } from "./NewsSection";
 export { WhatWeDoSection } from "./WhatWeDoSection";
 export { StatsCardsSection } from "./StatsCardsSection";
 export { TechLogosSection } from "./TechLogosSection";
+export { LoadingScreen } from "./LoadingScreen";
 

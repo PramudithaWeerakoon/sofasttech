@@ -14,9 +14,11 @@ import {
   TestimonialsSection,
   NewsSection,
   StatsCardsSection,
-  TechLogosSection
+  TechLogosSection,
+  LoadingScreen
 } from "../../components";
 import { Navbar } from "../../components/Navbar";
+import { useState } from "react";
 
 
 
@@ -128,9 +130,14 @@ const clientLogos = [
 
 
 export const Frame = (): JSX.Element => {
+  const [showLoading, setShowLoading] = useState(true);
+
   return (
-    <div className="w-full relative bg-white">
-      <Navbar />
+    <>
+      {showLoading && <LoadingScreen onLoadingComplete={() => setShowLoading(false)} />}
+      
+      <div className="w-full relative bg-white">
+        <Navbar />
 
       <main>
         {/* Hero Section */}
@@ -163,5 +170,6 @@ export const Frame = (): JSX.Element => {
 
       <Footer />
     </div>
+    </>
   );
 };

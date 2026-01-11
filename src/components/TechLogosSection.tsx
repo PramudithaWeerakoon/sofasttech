@@ -9,9 +9,9 @@ const technologies = [
 
 export const TechLogosSection = () => {
     return (
-        <section className="relative py-16 lg:py-20 bg-gradient-to-br from-white via-gray-50 to-white overflow-hidden">
+        <section className="relative py-16 lg:py-20 bg-gradient-to-br from-[#6a5acd] via-[#7b68ee] to-[#6a5acd] overflow-hidden">
             {/* Animated background pattern */}
-            <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle, #1a1f3a 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+            <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
             
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 <div className="max-w-7xl mx-auto">
@@ -20,7 +20,7 @@ export const TechLogosSection = () => {
                         initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="font-['Poppins'] font-bold text-[#1a1f3a] text-2xl lg:text-3xl text-center mb-12"
+                        className="font-['Poppins'] font-bold text-white text-2xl lg:text-3xl text-center mb-12"
                     >
                         Technologies We Master
                     </motion.h2>
@@ -55,19 +55,19 @@ export const TechLogosSection = () => {
                                     <img
                                         src={tech.src}
                                         alt={tech.alt}
-                                        className="h-16 md:h-20 lg:h-24 w-auto object-contain opacity-70 group-hover:opacity-100 transition-opacity duration-300"
+                                        className="h-16 md:h-20 lg:h-24 w-auto object-contain filter brightness-0 invert opacity-80 group-hover:opacity-100 transition-opacity duration-300"
                                     />
                                     
                                     {/* Glow effect on hover */}
-                                    <div className="absolute inset-0 blur-xl bg-[#00d4ff]/30 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
+                                    <div className="absolute inset-0 blur-xl bg-white/40 opacity-0 group-hover:opacity-100 transition-opacity duration-300 -z-10"></div>
                                 </motion.div>
                             </motion.div>
                         ))}
                     </div>
 
                     {/* Decorative Elements */}
-                    <div className="absolute top-1/2 left-0 w-40 h-40 bg-gradient-to-r from-[#00d4ff]/10 to-transparent rounded-full blur-3xl"></div>
-                    <div className="absolute top-1/2 right-0 w-40 h-40 bg-gradient-to-l from-[#6a5acd]/10 to-transparent rounded-full blur-3xl"></div>
+                    <div className="absolute top-1/2 left-0 w-40 h-40 bg-gradient-to-r from-white/10 to-transparent rounded-full blur-3xl"></div>
+                    <div className="absolute top-1/2 right-0 w-40 h-40 bg-gradient-to-l from-white/10 to-transparent rounded-full blur-3xl"></div>
                 </div>
             </div>
         </section>
