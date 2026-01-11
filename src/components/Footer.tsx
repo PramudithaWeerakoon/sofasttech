@@ -38,9 +38,9 @@ export const Footer = (): JSX.Element => {
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-16 mb-12">
                     <div>
                         <img
-                            className="w-[197px] h-[83px] object-cover mb-8"
+                            className="w-full max-w-[197px] h-auto object-cover mb-8"
                             alt="Logo"
-                            src="/logo-2.png"
+                            src="/companylogo.png"
                         />
 
                         <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] mb-8">
@@ -89,7 +89,7 @@ export const Footer = (): JSX.Element => {
                                         className="hover:opacity-70 transition-opacity"
                                     >
                                         <img
-                                            className="w-[30px] h-[30px]"
+                                            className="w-[30px] h-[30px] hover:scale-110 transition-transform"
                                             alt={icon.alt}
                                             src={icon.src}
                                         />
