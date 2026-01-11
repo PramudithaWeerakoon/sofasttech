@@ -72,7 +72,7 @@ export const Navbar = () => {
             </div>
 
             {/* Main Header */}
-            <header className="fixed top-0 left-0 right-0 z-[100] bg-[#1a1f3a] lg:relative lg:z-10">
+            <header className="fixed top-0 left-0 right-0 z-[100] bg-[#1a1f3a] lg:relative lg:z-[100]">
                 <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 h-[92px] lg:h-[80px] flex items-center justify-between">
                     {/* Logo */}
                     <Link to="/" className="flex-shrink-0 cursor-pointer flex items-center gap-2">
@@ -97,7 +97,7 @@ export const Navbar = () => {
                             <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
                                 Company <ChevronDown className="w-4 h-4" />
                             </button>
-                            <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[110]">
+                            <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999]">  
                                 <div className="py-2">
                                     {companyLinks.map((link) => (
                                         <Link
@@ -116,7 +116,7 @@ export const Navbar = () => {
                             <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
                                 Services <ChevronDown className="w-4 h-4" />
                             </button>
-                            <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[110]">
+                            <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999]">
                                 <div className="py-2">
                                     {servicesLinks.map((link) => (
                                         <Link
