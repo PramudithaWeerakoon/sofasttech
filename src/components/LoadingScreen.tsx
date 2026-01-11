@@ -1,7 +1,6 @@
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { SiReact, SiAngular, SiVuedotjs, SiNodedotjs, SiTypescript } from "react-icons/si";
-import type { IconType } from "react-icons";
 
 interface LoadingScreenProps {
     onLoadingComplete?: () => void;
@@ -66,7 +65,7 @@ export const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
                         animate={{ scale: [0, 1, 1] }}
                         transition={{ duration: 0.5, delay: 1.8 }}
                     >
-                        {<SiNodedotjs className="text-white w-7 h-7" /> as any}
+                        {SiNodedotjs({ className: "text-white w-7 h-7" })}
                     </motion.div>
                 </motion.div>
 
@@ -105,7 +104,7 @@ export const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
                         animate={{ scale: [0, 1, 1] }}
                         transition={{ duration: 0.5, delay: 2.0 }}
                     >
-                        {<SiTypescript className="text-white w-7 h-7" /> as any}
+                        {SiTypescript({ className: "text-white w-7 h-7" })}
                     </motion.div>
                 </motion.div>
 
@@ -144,7 +143,7 @@ export const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
                             animate={{ scale: [0, 1, 1] }}
                             transition={{ duration: 0.4, delay: 2.2 }}
                         >
-                            {<SiVuedotjs className="text-white w-6 h-6" /> as any}
+                            {SiVuedotjs({ className: "text-white w-6 h-6" })}
                         </motion.div>
                         <motion.div
                             className="w-11 h-11 rounded-full bg-gradient-to-br from-[#dd0031] to-[#c3002f] flex items-center justify-center shadow-lg shadow-red-500/50"
@@ -152,7 +151,7 @@ export const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
                             animate={{ scale: [0, 1, 1] }}
                             transition={{ duration: 0.4, delay: 2.3 }}
                         >
-                            {<SiAngular className="text-white w-6 h-6" /> as any}
+                            {SiAngular({ className: "text-white w-6 h-6" })}
                         </motion.div>
                         <motion.div
                             className="w-11 h-11 rounded-full bg-gradient-to-br from-[#61dafb] to-[#0088cc] flex items-center justify-center shadow-lg shadow-cyan-400/50"
@@ -160,7 +159,7 @@ export const LoadingScreen = ({ onLoadingComplete }: LoadingScreenProps) => {
                             animate={{ scale: [0, 1, 1] }}
                             transition={{ duration: 0.4, delay: 2.4 }}
                         >
-                            {<SiReact className="text-white w-6 h-6" /> as any}
+                            {SiReact({ className: "text-white w-6 h-6" })}
                         </motion.div>
                     </div>
                 </motion.div>
