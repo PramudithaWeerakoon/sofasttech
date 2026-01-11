@@ -5,17 +5,17 @@ export const EnhancedHero = () => {
         <section className="relative pt-[92px] lg:pt-0 min-h-[85vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40">
             {/* Background Image */}
             <div className="absolute inset-0 opacity-100">
-                <img 
-                    src="/download.png" 
-                    alt="Background" 
+                <img
+                    src="/download.png"
+                    alt="Background"
                     className="w-full h-full object-cover"
                 />
             </div>
-            
+
             {/* Wave pattern at bottom */}
             <div className="absolute bottom-0 left-0 right-0 h-32 opacity-40">
                 <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                    <path d="M0 0C240 40 480 80 720 80C960 80 1200 40 1440 0V120H0V0Z" fill="url(#wave-gradient)"/>
+                    <path d="M0 0C240 40 480 80 720 80C960 80 1200 40 1440 0V120H0V0Z" fill="url(#wave-gradient)" />
                     <defs>
                         <linearGradient id="wave-gradient" x1="0" y1="0" x2="1440" y2="0">
                             <stop offset="0%" stopColor="#4a5568" />
@@ -70,10 +70,10 @@ export const EnhancedHero = () => {
                             <div className="relative bg-gradient-to-br from-gray-200 to-white rounded-t-2xl p-3 shadow-2xl">
                                 {/* Screen */}
                                 <div className="bg-gradient-to-br from-[#1a1f3a] to-[#2d3561] rounded-lg aspect-video overflow-hidden flex items-center justify-center">
-                                    <img 
-                                        src="/logo-2.png" 
-                                        alt="SoFast Tech Logo" 
-                                        className="w-2/3 h-auto object-contain filter brightness-0 invert"
+                                    <img
+                                        src="/hero_images/work.png"
+                                        alt="Professional Workspace"
+                                        className="w-full h-full object-cover"
                                     />
                                 </div>
                             </div>
@@ -95,7 +95,7 @@ export const EnhancedHero = () => {
                                     </svg>
                                 </div>
                                 <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
-                                    Custom Software<br/>Development
+                                    Custom Softwar e<br />Development
                                 </h3>
                             </div>
                         </div>
@@ -108,7 +108,7 @@ export const EnhancedHero = () => {
                                     </svg>
                                 </div>
                                 <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
-                                    Outsourcing<br/>Development
+                                    Outsourcin g<br />Development
                                 </h3>
                             </div>
                         </div>
@@ -121,7 +121,7 @@ export const EnhancedHero = () => {
                                     </svg>
                                 </div>
                                 <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
-                                    Software Product<br/>Development
+                                    Software Produc t<br />Development
                                 </h3>
                             </div>
                         </div>

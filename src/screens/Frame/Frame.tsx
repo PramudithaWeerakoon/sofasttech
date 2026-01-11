@@ -4,9 +4,9 @@ import { Checkbox } from "../../components/ui/checkbox";
 import { Input } from "../../components/ui/input";
 import { Label } from "../../components/ui/label";
 import { Textarea } from "../../components/ui/textarea";
-import { 
-  Footer, 
-  EnhancedHero, 
+import {
+  Footer,
+  EnhancedHero,
   TechTrendsSection,
   ServicesSection,
   WhatWeDoSection,
@@ -138,50 +138,48 @@ export const Frame = (): JSX.Element => {
   return (
     <>
       {showLoading && <LoadingScreen onLoadingComplete={() => setShowLoading(false)} />}
-      
+
       <div className="w-full relative bg-white">
         <Navbar />
 
-      <main>
-        {/* Hero Section */}
-        <EnhancedHero />
+        <main>
+          {/* Hero Section */}
+          <EnhancedHero />
 
-        {/* Technology Logos Section */}
-        <TechLogosSection />
+          {/* Technology Logos Section */}
+          <TechLogosSection />
 
-        {/* Why Choose Us Section */}
-        <WhyChooseUsSection />
+          {/* Why Choose Us Section */}
+          <WhyChooseUsSection />
 
-        {/* Stats Cards Section */}
-        <StatsCardsSection />
+          {/* What We Do Section */}
+          <WhatWeDoSection />
 
-        {/* Services Section */}
-        <ServicesSection />
+          {/* Stats Cards Section */}
+          <StatsCardsSection />
 
-        {/* Process Section */}
-        <ProcessSection />
 
-        {/* Tech Trends Section */}
-        <TechTrendsSection />
+          {/* Process Section */}
+          <ProcessSection />
 
-        {/* Security Section */}
-        <SecuritySection />
+          {/* Tech Trends Section */}
+          <TechTrendsSection />
 
-        {/* Testimonials Section */}
-        <TestimonialsSection />
+          {/* Security Section */}
+          <SecuritySection />
 
-        {/* What We Do Section */}
-        <WhatWeDoSection />
+          {/* Testimonials Section */}
+          <TestimonialsSection />
 
-        {/* News Section */}
-        <NewsSection />
+          {/* News Section */}
+          <NewsSection />
 
-        {/* CTA Section */}
-        <CTASection />
-      </main>
+          {/* CTA Section */}
+          <CTASection />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
     </>
   );
 };

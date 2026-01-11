@@ -66,67 +66,73 @@ export const ProcessSection = () => {
                     </p>
                 </motion.div>
 
-                {/* Process Timeline */}
-                <div className="max-w-6xl mx-auto">
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 relative">
-                        {/* Connection Line - Desktop */}
-                        <div className="hidden lg:block absolute top-24 left-0 right-0 h-1 bg-gradient-to-r from-[#00d4ff] via-[#6a5acd] to-[#00d4ff] opacity-20"></div>
+                {/* Vertical Timeline */}
+                <div className="max-w-4xl mx-auto">
+                    <div className="relative">
+                        {/* Vertical Line */}
+                        <div className="absolute left-8 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#00d4ff] via-[#6a5acd] to-[#00d4ff] opacity-30 hidden md:block" />
 
-                        {processSteps.map((step, index) => {
-                            const IconComponent = step.icon;
-                            return (
-                                <motion.div
-                                    key={index}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.5, delay: index * 0.15 }}
-                                    className="relative"
-                                >
-                                    {/* Card */}
-                                    <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-white/30 transition-all duration-300 group hover:-translate-y-2">
-                                        {/* Number Badge */}
-                                        <div className="absolute -top-4 -right-4 w-12 h-12 bg-gradient-to-br from-[#00d4ff] to-[#6a5acd] rounded-full flex items-center justify-center shadow-lg shadow-[#00d4ff]/30">
-                                            <span className="text-white font-bold text-lg">{step.number}</span>
-                                        </div>
-
-                                        {/* Icon */}
-                                        <div className="mb-6">
-                                            <div className={`w-16 h-16 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
-                                                <IconComponent className="w-8 h-8 text-white" />
-                                            </div>
-                                        </div>
-
-                                        {/* Content */}
-                                        <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-xl mb-3">
-                                            {step.title}
-                                        </h3>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-400 text-sm leading-relaxed">
-                                            {step.description}
-                                        </p>
-
-                                        {/* Hover glow */}
-                                        <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-10 rounded-2xl transition-opacity duration-300 -z-10`}></div>
-                                    </div>
-
-                                    {/* Connecting Arrow - Desktop */}
-                                    {index < processSteps.length - 1 && (
-                                        <div className="hidden lg:block absolute top-24 -right-4 w-8 h-8 z-20">
+                        {/* Process Steps */}
+                        <div className="space-y-12">
+                            {processSteps.map((step, index) => {
+                                const IconComponent = step.icon;
+                                return (
+                                    <motion.div
+                                        key={index}
+                                        initial={{ opacity: 0, x: -30 }}
+                                        whileInView={{ opacity: 1, x: 0 }}
+                                        viewport={{ once: true }}
+                                        transition={{ duration: 0.6, delay: index * 0.2 }}
+                                        className="relative flex items-start gap-8"
+                                    >
+                                        {/* Number Circle on Timeline */}
+                                        <div className="relative flex-shrink-0 hidden md:block">
                                             <motion.div
-                                                initial={{ opacity: 0, x: -10 }}
-                                                whileInView={{ opacity: 1, x: 0 }}
+                                                initial={{ scale: 0 }}
+                                                whileInView={{ scale: 1 }}
                                                 viewport={{ once: true }}
-                                                transition={{ duration: 0.5, delay: index * 0.15 + 0.3 }}
+                                                transition={{ duration: 0.5, delay: index * 0.2 + 0.3 }}
+                                                className="w-16 h-16 bg-gradient-to-br from-[#00d4ff] to-[#6a5acd] rounded-full flex items-center justify-center shadow-lg shadow-[#00d4ff]/30 border-4 border-[#1a1f3a]"
                                             >
-                                                <svg className="w-8 h-8 text-[#00d4ff]" fill="currentColor" viewBox="0 0 20 20">
-                                                    <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
-                                                </svg>
+                                                <span className="text-white font-bold text-xl">{step.number}</span>
                                             </motion.div>
                                         </div>
-                                    )}
-                                </motion.div>
-                            );
-                        })}
+
+                                        {/* Card */}
+                                        <div className="flex-1">
+                                            <div className="relative bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-white/30 transition-all duration-300 group hover:-translate-y-1">
+                                                {/* Mobile Number Badge */}
+                                                <div className="md:hidden absolute -top-3 -left-3 w-12 h-12 bg-gradient-to-br from-[#00d4ff] to-[#6a5acd] rounded-full flex items-center justify-center shadow-lg shadow-[#00d4ff]/30">
+                                                    <span className="text-white font-bold text-lg">{step.number}</span>
+                                                </div>
+
+                                                <div className="flex items-start gap-6">
+                                                    {/* Icon */}
+                                                    <div className="flex-shrink-0">
+                                                        <div className={`w-20 h-20 rounded-xl bg-gradient-to-br ${step.color} flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                                                            <IconComponent className="w-10 h-10 text-white" />
+                                                        </div>
+                                                    </div>
+
+                                                    {/* Content */}
+                                                    <div className="flex-1 pt-2">
+                                                        <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-2xl mb-3">
+                                                            {step.title}
+                                                        </h3>
+                                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-400 text-base leading-relaxed">
+                                                            {step.description}
+                                                        </p>
+                                                    </div>
+                                                </div>
+
+                                                {/* Hover glow */}
+                                                <div className={`absolute inset-0 bg-gradient-to-br ${step.color} opacity-0 group-hover:opacity-10 rounded-2xl transition-opacity duration-300 -z-10`}></div>
+                                            </div>
+                                        </div>
+                                    </motion.div>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
             </div>

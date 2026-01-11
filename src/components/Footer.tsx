@@ -37,11 +37,16 @@ export const Footer = (): JSX.Element => {
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-16 mb-12">
                     <div>
-                        <img
-                            className="w-[197px] h-[83px] object-cover mb-8"
-                            alt="Logo"
-                            src="/logo-2.png"
-                        />
+                        <div className="mb-8">
+                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-4xl mb-2">
+                                <span className="bg-gradient-to-r from-[#00d4ff] to-[#6a5acd] bg-clip-text text-transparent">
+                                    SoFast Tech
+                                </span>
+                            </h2>
+                            <p className="text-white/60 text-sm tracking-widest uppercase">
+                                Tech Solutions
+                            </p>
+                        </div>
 
                         <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] mb-8">
                             Expertly trained, battle-tested, elite software developers on
