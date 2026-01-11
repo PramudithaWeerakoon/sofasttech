@@ -2,7 +2,7 @@ import { PlayIcon } from "lucide-react";
 
 export const EnhancedHero = () => {
     return (
-        <section className="relative pt-[92px] lg:pt-0 min-h-[85vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40">
+        <section className="relative pt-[92px] lg:pt-0 min-h-[85vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40 z-[1]">
             {/* Wave pattern at bottom */}
             <div className="absolute bottom-0 left-0 right-0 h-32 opacity-40">
                 <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
@@ -20,7 +20,7 @@ export const EnhancedHero = () => {
             {/* Dotted pattern overlay */}
             <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
 
-            <div className="relative z-10 px-8 lg:px-16 xl:px-24 2xl:px-32 w-full py-16">
+            <div className="relative z-[5] px-8 lg:px-16 xl:px-24 2xl:px-32 w-full py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
                     {/* Left content */}
                     <div className="text-left">

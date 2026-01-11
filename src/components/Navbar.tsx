@@ -177,7 +177,7 @@ export const Navbar = () => {
                     {/* Mobile Menu Button */}
                     <button
                         onClick={() => setIsOpen(!isOpen)}
-                        className="md:hidden flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#00d4ff] text-white hover:bg-[#00b4d8] transition-all duration-300 shadow-lg z-[101]"
+                        className="md:hidden flex items-center gap-2 px-4 py-2.5 rounded-lg bg-[#00d4ff] text-white hover:bg-[#00b4d8] transition-all duration-300 shadow-lg relative z-[250]"
                     >
                         {isOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
                         <span className="font-semibold">MENU</span>
@@ -195,7 +195,7 @@ export const Navbar = () => {
                             animate={{ opacity: 1 }}
                             exit={{ opacity: 0 }}
                             onClick={() => setIsOpen(false)}
-                            className="fixed inset-0 bg-black/50 z-[98] top-[92px]"
+                            className="fixed inset-0 bg-black/50 z-[150] top-[92px]"
                         />
 
                         {/* Dropdown Menu */}
@@ -204,7 +204,7 @@ export const Navbar = () => {
                             animate={{ opacity: 1, y: 0 }}
                             exit={{ opacity: 0, y: -20 }}
                             transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                            className="fixed top-[92px] left-0 right-0 z-[99] bg-white border-b border-gray-200 shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto"
+                            className="fixed top-[92px] left-0 right-0 z-[200] bg-white border-b border-gray-200 shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto"
                         >
                             <div className="container mx-auto px-8 lg:px-16 xl:px-24 2xl:px-32 py-12">
                                 <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
