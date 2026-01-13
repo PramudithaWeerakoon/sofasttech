@@ -1,8 +1,8 @@
 export const TechTrendsSection = () => {
     const technologies = [
-        { name: "MOBILE DEVELOPMENT", percentage: 70 },
-        { name: "WEB DEVELOPMENT", percentage: 90 },
-        { name: "UI/UX DESIGN", percentage: 60 }
+        { name: "MOBILE DEVELOPMENT", percentage: 100 },
+        { name: "WEB DEVELOPMENT", percentage: 100 },
+        { name: "UI/UX DESIGN", percentage: 100 }
     ];
 
     const cards = [
@@ -58,22 +58,22 @@ export const TechTrendsSection = () => {
                         {cards.map((card, index) => (
                             <div
                                 key={index}
-                                className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[4/5] cursor-pointer"
+                                className={`group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[4/5] cursor-pointer ${index % 2 === 0 ? 'mt-0' : 'mt-8'}`}
                             >
                                 {/* Background Image */}
                                 <div className="absolute inset-0">
                                     <img
                                         src={card.image}
                                         alt={card.title}
-                                        className="w-full h-full object-cover"
+                                        className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-all duration-500"
                                     />
                                 </div>
 
-                                {/* Gradient overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-[#00b4d8]/80 to-[#0096c7]/90 group-hover:from-[#00b4d8]/70 group-hover:to-[#0096c7]/80 transition-all duration-300"></div>
+                                {/* Teal/Blue Duotone Overlay */}
+                                <div className="absolute inset-0 bg-gradient-to-br from-[#2c5f6f]/70 to-[#1a3a47]/80 group-hover:opacity-0 transition-all duration-500 mix-blend-overlay"></div>
 
                                 {/* Diagonal accent */}
-                                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#00d4ff] to-transparent rounded-bl-full"></div>
+                                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#00d4ff]/80 to-transparent rounded-bl-full"></div>
 
                                 {/* Content */}
                                 <div className="absolute inset-0 flex items-center justify-center p-6">

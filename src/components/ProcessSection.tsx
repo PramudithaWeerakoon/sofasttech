@@ -34,15 +34,23 @@ const processSteps = [
 
 export const ProcessSection = () => {
     return (
-        <section className="relative py-20 lg:py-28 bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] overflow-hidden">
+        <section className="relative py-20 lg:py-28 overflow-hidden">
+            {/* Background Map Image */}
+            <div className="absolute inset-0">
+                <img
+                    src="/bg-map-dark.jpg"
+                    alt=""
+                    className="w-full h-full object-cover"
+                />
+            </div>
+
             {/* Background effects */}
             <div className="absolute inset-0 opacity-10">
                 <div className="absolute top-20 left-20 w-96 h-96 bg-[#00d4ff] rounded-full blur-3xl animate-pulse"></div>
                 <div className="absolute bottom-20 right-20 w-96 h-96 bg-[#6a5acd] rounded-full blur-3xl animate-pulse"></div>
             </div>
 
-            {/* Grid pattern overlay */}
-            <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'linear-gradient(#ffffff 1px, transparent 1px), linear-gradient(90deg, #ffffff 1px, transparent 1px)', backgroundSize: '50px 50px' }} />
+
 
             <div className="relative z-10 px-8 lg:px-16 xl:px-24 2xl:px-32">
                 {/* Section Header - Left Aligned */}

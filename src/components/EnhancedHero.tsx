@@ -12,22 +12,9 @@ export const EnhancedHero = () => {
                 />
             </div>
 
-            {/* Wave pattern at bottom */}
-            <div className="absolute bottom-0 left-0 right-0 h-32 opacity-40">
-                <svg viewBox="0 0 1440 120" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
-                    <path d="M0 0C240 40 480 80 720 80C960 80 1200 40 1440 0V120H0V0Z" fill="url(#wave-gradient)" />
-                    <defs>
-                        <linearGradient id="wave-gradient" x1="0" y1="0" x2="1440" y2="0">
-                            <stop offset="0%" stopColor="#4a5568" />
-                            <stop offset="50%" stopColor="#5a67d8" />
-                            <stop offset="100%" stopColor="#4a5568" />
-                        </linearGradient>
-                    </defs>
-                </svg>
-            </div>
 
-            {/* Dotted pattern overlay */}
-            <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'radial-gradient(circle, #ffffff 1px, transparent 1px)', backgroundSize: '30px 30px' }} />
+
+
 
             <div className="relative z-[5] px-8 lg:px-16 xl:px-24 2xl:px-32 w-full py-16">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">

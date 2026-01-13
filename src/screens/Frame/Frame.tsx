@@ -11,11 +11,10 @@ import {
   ServicesSection,
   WhatWeDoSection,
   SecuritySection,
-  TestimonialsSection,
   NewsSection,
   StatsCardsSection,
-  TechLogosSection,
   WhyChooseUsSection,
+  ClientLogosSection,
   ProcessSection,
   CTASection,
   LoadingScreen
@@ -39,11 +38,11 @@ export const Frame = (): JSX.Element => {
           {/* Hero Section */}
           <EnhancedHero />
 
-          {/* Technology Logos Section */}
-          <TechLogosSection />
-
           {/* Why Choose Us Section */}
           <WhyChooseUsSection />
+
+          {/* Client Logos Section */}
+          <ClientLogosSection />
 
           {/* What We Do Section */}
           <WhatWeDoSection />
@@ -61,8 +60,7 @@ export const Frame = (): JSX.Element => {
           {/* Security Section */}
           <SecuritySection />
 
-          {/* Testimonials Section */}
-          <TestimonialsSection />
+
 
           {/* News Section */}
           <NewsSection />
