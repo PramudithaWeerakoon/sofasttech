@@ -34,7 +34,7 @@ const processSteps = [
 
 export const ProcessSection = () => {
     return (
-        <section className="relative py-20 lg:py-28 overflow-hidden">
+        <section className="relative py-32 lg:py-48 min-h-[800px] overflow-hidden">
             {/* Background Map Image */}
             <div className="absolute inset-0">
                 <img

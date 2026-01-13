@@ -17,6 +17,7 @@ import {
   ClientLogosSection,
   ProcessSection,
   CTASection,
+
   LoadingScreen
 } from "../../components";
 
@@ -67,6 +68,7 @@ export const Frame = (): JSX.Element => {
 
           {/* CTA Section */}
           <CTASection />
+
         </main>
 
         <Footer />
