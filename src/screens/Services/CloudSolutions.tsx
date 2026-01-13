@@ -1,6 +1,6 @@
 import { PageSection } from "../../components/shared/PageSection";
 import { Button } from "../../components/ui/button";
-import { ArrowRightIcon, Cloud, Server, Database, Shield, Zap, TrendingUp, CheckCircle, Layers, Boxes, Container, Network, Lock, Activity, LayoutGrid } from "lucide-react";
+import { ArrowRightIcon, Cloud, Server, Database, Shield, Zap, TrendingUp, CheckCircle, Layers, Boxes, Container, Network, Lock, Activity } from "lucide-react";
 import { motion } from "motion/react";
 
 const cloudTypes = [
@@ -105,7 +105,7 @@ export const CloudSolutions = () => {
                             opacity: [0.15, 0.25, 0.15]
                         }}
                         transition={{ duration: 8, repeat: Infinity }}
-                        className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-full blur-3xl z-0"
+                        className="absolute top-0 right-0 w-96 h-96 bg-gradient-to-br from-[#6a5acd] to-[#00d4ff] rounded-full blur-3xl z-0"
                     />
                     <motion.div
                         animate={{
@@ -113,7 +113,7 @@ export const CloudSolutions = () => {
                             opacity: [0.1, 0.2, 0.1]
                         }}
                         transition={{ duration: 10, repeat: Infinity, delay: 1 }}
-                        className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-full blur-3xl z-0"
+                        className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-br from-[#00d4ff] to-[#6a5acd] rounded-full blur-3xl z-0"
                     />
 
                     <div className="max-w-5xl mx-auto text-center relative z-10">
@@ -123,8 +123,8 @@ export const CloudSolutions = () => {
                             transition={{ duration: 0.6 }}
                             className="inline-block mb-6"
                         >
-                            <div className="px-6 py-2 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-full border border-blue-500/30">
-                                <span className="[font-family:'Poppins',Helvetica] text-cyan-400 font-semibold text-sm flex items-center gap-2">
+                            <div className="px-6 py-2 bg-gradient-to-r from-[#6a5acd]/20 to-[#00d4ff]/20 rounded-full border border-[#6a5acd]/30">
+                                <span className="[font-family:'Poppins',Helvetica] text-[#00d4ff] font-semibold text-sm flex items-center gap-2">
                                     ☁️ Cloud Solutions
                                 </span>
                             </div>
@@ -135,7 +135,7 @@ export const CloudSolutions = () => {
                             transition={{ duration: 0.6, delay: 0.2 }}
                             className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-7xl mb-6"
                         >
-                            Scale with <span className="bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">Cloud Infrastructure</span>
+                            Scale with <span className="bg-gradient-to-r from-[#00d4ff] to-[#6a5acd] bg-clip-text text-transparent">Cloud Infrastructure</span>
                         </motion.h1>
                         <motion.p
                             initial={{ opacity: 0, y: 20 }}
@@ -339,10 +339,10 @@ export const CloudSolutions = () => {
                             className="bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10 relative"
                         >
                             <div className="flex items-center gap-4 mb-4">
-                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-cyan-500 to-blue-600 flex items-center justify-center text-white font-bold text-lg">
+                                <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#00d4ff] to-[#6a5acd] flex items-center justify-center text-white font-bold text-lg">
                                     {proc.step}
                                 </div>
-                                <proc.icon className="w-8 h-8 text-cyan-400" />
+                                <proc.icon className="w-8 h-8 text-[#00d4ff]" />
                             </div>
                             <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg mb-2">{proc.title}</h3>
                             <p className="[font-family:'Poppins',Helvetica] text-white/70 text-sm">{proc.desc}</p>
@@ -411,7 +411,7 @@ export const CloudSolutions = () => {
                                 className="flex items-center gap-3 bg-white/5 backdrop-blur-sm p-4 rounded-lg border border-white/10"
                             >
                                 <motion.div whileHover={{ scale: 1.3, rotate: 360 }} transition={{ duration: 0.4 }}>
-                                    <CheckCircle className="w-6 h-6 text-cyan-400" />
+                                    <CheckCircle className="w-6 h-6 text-[#00d4ff]" />
                                 </motion.div>
                                 <p className="text-white/90 text-lg">{b}</p>
                             </motion.div>
@@ -430,7 +430,7 @@ export const CloudSolutions = () => {
                             opacity: [0.1, 0.3, 0.1]
                         }}
                         transition={{ duration: 10, repeat: Infinity }}
-                        className="absolute -top-20 -left-20 w-40 h-40 bg-cyan-500/30 rounded-full blur-2xl"
+                        className="absolute -top-20 -left-20 w-40 h-40 bg-[#00d4ff]/30 rounded-full blur-2xl"
                     />
                     <motion.h2
                         initial={{ opacity: 0, scale: 0.9 }}
@@ -450,7 +450,7 @@ export const CloudSolutions = () => {
                         Transform your infrastructure with our cloud expertise
                     </motion.p>
                     <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-                        <Button className="rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-600 hover:to-blue-700 text-white [font-family:'Poppins',Helvetica] font-bold text-lg px-12 py-6 shadow-2xl transition-all relative z-10">
+                        <Button className="rounded-xl bg-gradient-to-r from-[#00d4ff] to-[#6a5acd] hover:from-[#00b4d8] hover:to-[#5a4abd] text-white [font-family:'Poppins',Helvetica] font-bold text-lg px-12 py-6 shadow-2xl transition-all relative z-10">
                             Get Started <ArrowRightIcon className="ml-2" />
                         </Button>
                     </motion.div>
