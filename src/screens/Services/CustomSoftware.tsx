@@ -1,11 +1,13 @@
 import { Button } from "../../components/ui/button";
-import { Check, Users, Cloud, Server } from "lucide-react";
+import { Check } from "lucide-react";
 import { motion } from "motion/react";
+import { ProcessSection, CTASection, WhyChooseModern } from "../../components";
+import { TechStackCards } from "../../components/TechStackCards";
 
 export const CustomSoftware = () => {
     return (
         <main className="pt-[96px] lg:pt-0 overflow-x-hidden">
-            {/* Hero Section */}
+            {/* Hero Section - Preserved */}
             <section className="relative min-h-[800px] flex items-center bg-[#1a1f3a] overflow-hidden">
                 {/* Background Image */}
                 <div className="absolute inset-0">
@@ -52,66 +54,12 @@ export const CustomSoftware = () => {
                 </div>
             </section>
 
-            {/* Experience / Features Section */}
-            <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <span className="text-[#00d4ff] font-bold uppercase tracking-wider text-sm mb-2 block">// Experience</span>
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-4xl lg:text-5xl">
-                            Manage Pure SQL <br /> Database Content
-                        </h2>
-                    </div>
+            {/* Features Section - Refactored */}
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {/* Feature 1 */}
-                        <div className="group p-10 bg-white rounded-lg border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] transition-all duration-300">
-                            <div className="w-16 h-16 bg-[#00d4ff]/10 rounded-full flex items-center justify-center text-[#00d4ff] mb-6 group-hover:bg-[#00d4ff] group-hover:text-white transition-colors">
-                                <Users className="w-8 h-8" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-[#1a1f3a] mb-4 group-hover:text-[#00d4ff] transition-colors">Open-Source Platform</h3>
-                            <p className="text-gray-500 leading-relaxed mb-6">
-                                The most popular open-source platform for communities.
-                            </p>
-                            <ul className="space-y-2 text-gray-500 font-medium">
-                                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#00d4ff]" /> 3M+ Installs</li>
-                                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#00d4ff]" /> 3k+ Community Members</li>
-                            </ul>
-                        </div>
+            {/* Features Section - Refactored with Modern Component */}
+            <WhyChooseModern />
 
-                        {/* Feature 2 */}
-                        <div className="group p-10 bg-white rounded-lg border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] transition-all duration-300">
-                            <div className="w-16 h-16 bg-[#00d4ff]/10 rounded-full flex items-center justify-center text-[#00d4ff] mb-6 group-hover:bg-[#00d4ff] group-hover:text-white transition-colors">
-                                <Cloud className="w-8 h-8" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-[#1a1f3a] mb-4 group-hover:text-[#00d4ff] transition-colors">On-Demand Cloud</h3>
-                            <p className="text-gray-500 leading-relaxed mb-6">
-                                Fully managed infrastructure for your project.
-                            </p>
-                            <ul className="space-y-2 text-gray-500 font-medium">
-                                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#00d4ff]" /> 8k+ Active Users</li>
-                                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#00d4ff]" /> Self-Service Dashboard</li>
-                            </ul>
-                        </div>
-
-                        {/* Feature 3 */}
-                        <div className="group p-10 bg-white rounded-lg border border-gray-100 shadow-[0_10px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_60px_rgba(0,0,0,0.08)] transition-all duration-300">
-                            <div className="w-16 h-16 bg-[#00d4ff]/10 rounded-full flex items-center justify-center text-[#00d4ff] mb-6 group-hover:bg-[#00d4ff] group-hover:text-white transition-colors">
-                                <Server className="w-8 h-8" />
-                            </div>
-                            <h3 className="text-2xl font-bold text-[#1a1f3a] mb-4 group-hover:text-[#00d4ff] transition-colors">Enterprise Cloud</h3>
-                            <p className="text-gray-500 leading-relaxed mb-6">
-                                Advanced security and performance for large scale.
-                            </p>
-                            <ul className="space-y-2 text-gray-500 font-medium">
-                                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#00d4ff]" /> Serverless API Pipeline</li>
-                                <li className="flex items-center gap-2"><Check className="w-4 h-4 text-[#00d4ff]" /> Code-Free Exploration</li>
-                            </ul>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Strategic Feature Section */}
+            {/* Strategic Feature Section - Refactored */}
             <section className="py-24 bg-[#f8f9fc]">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -121,13 +69,13 @@ export const CustomSoftware = () => {
                         <div>
                             <span className="text-[#00d4ff] font-bold uppercase tracking-wider text-sm mb-2 block">// STRATEGY</span>
                             <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-4xl lg:text-5xl mb-6">
-                                Single View of the <br /> Customer
+                                Digital Transformation <br /> Strategy
                             </h2>
                             <p className="text-gray-500 text-lg mb-8 leading-relaxed">
-                                Break down departmental data silos and provide every team with the data they need to better serve your customers.
+                                We help you identify opportunities for innovation and efficiency, creating a comprehensive roadmap to digitize your operations and drive business growth.
                             </p>
                             <ul className="space-y-4">
-                                {["Data Unity", "Real-time Insights", "Customer 360", "Omnichannel Support"].map((item, i) => (
+                                {["Workflow Automation", "Legacy Modernization", "Cloud Migration", "Data-Driven Insights"].map((item, i) => (
                                     <li key={i} className="flex items-center gap-4">
                                         <div className="w-6 h-6 rounded-full bg-[#00d4ff]/10 flex items-center justify-center text-[#00d4ff]">
                                             <Check className="w-4 h-4" />
@@ -141,45 +89,29 @@ export const CustomSoftware = () => {
                 </div>
             </section>
 
-            {/* Proven Process Section */}
-            <section className="py-24 bg-[#1a1f3a] text-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <span className="text-[#00d4ff] font-bold uppercase tracking-wider text-sm mb-2 block">// HOW WE WORK</span>
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl">
-                            Our Proven Process
-                        </h2>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-                        {[
-                            { step: "01", title: "Get a Number", desc: "Start with an initial integration and setup phase." },
-                            { step: "02", title: "Build Your IVR", desc: "Develop the core logic and architecture." },
-                            { step: "03", title: "Track ROI", desc: "Monitor performance and optimize." },
-                            { step: "04", title: "Scale Growth", desc: "Achieve significant growth and results." }
-                        ].map((item, i) => (
-                            <div key={i} className="text-center relative">
-                                <div className="text-6xl font-bold text-white/5 mb-4 select-none absolute -top-8 left-1/2 -translate-x-1/2 w-full">{item.step}</div>
-                                <div className="w-16 h-16 mx-auto bg-[#00d4ff] rounded-full flex items-center justify-center font-bold text-2xl mb-6 relative z-10">
-                                    {item.step}
-                                </div>
-                                <h3 className="text-xl font-bold mb-3">{item.title}</h3>
-                                <p className="text-white/60">{item.desc}</p>
-                            </div>
-                        ))}
-                    </div>
+            {/* Tech Stack Section - New */}
+            <section className="py-24 bg-white border-t border-gray-100">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12 text-center">
+                    <span className="text-[#00d4ff] font-bold uppercase tracking-wider text-sm mb-2 block">// TECHNOLOGIES</span>
+                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-4xl lg:text-5xl">
+                        Our Tech Stack
+                    </h2>
                 </div>
+                <TechStackCards />
             </section>
 
-            {/* Stats Section */}
+            {/* Process Section - Reused */}
+            <ProcessSection />
+
+            {/* Stats Section - Updated */}
             <section className="py-24 bg-[#00d4ff] relative overflow-hidden">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="grid grid-cols-1 md:grid-cols-4 gap-8 text-center text-white">
                         {[
-                            { value: "$2M+", label: "Managed Ad Spend" },
-                            { value: "3k+", label: "Ecommerce Designs" },
-                            { value: "+81%", label: "Traffic Increase" },
-                            { value: "3M+", label: "Installs" }
+                            { value: "$50M+", label: "Value Delivered" },
+                            { value: "100+", label: "Enterprise Projects" },
+                            { value: "98%", label: "Client Retention" },
+                            { value: "24/7", label: "Support" }
                         ].map((stat, i) => (
                             <div key={i} className="p-4">
                                 <div className="text-5xl font-bold mb-2">{stat.value}</div>
@@ -189,6 +121,9 @@ export const CustomSoftware = () => {
                     </div>
                 </div>
             </section>
+
+            {/* CTA Section - New */}
+            <CTASection />
         </main>
     );
 };
