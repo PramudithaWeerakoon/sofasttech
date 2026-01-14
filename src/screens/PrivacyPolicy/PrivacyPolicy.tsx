@@ -84,41 +84,31 @@ export const PrivacyPolicy = () => {
     return (
         <main className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] overflow-x-hidden">
             {/* Hero Section */}
-            <section className="relative pt-[96px] lg:pt-6 pb-12 lg:pb-16 flex items-center justify-center overflow-hidden">
-                {/* Animated background elements */}
-                <div className="absolute inset-0 overflow-hidden z-0">
-                    <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-pulse" />
-                    <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-700" />
+            {/* Hero Section */}
+            <section className="relative h-[300px] flex items-center overflow-hidden">
+                {/* Background Pattern */}
+                <div className="absolute inset-0">
+                    <img src="/bg-pheader.jpg" alt="Background Pattern" className="w-full h-full object-cover" />
                 </div>
 
-                <div className="relative z-20 text-center px-8 max-w-5xl mx-auto">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-block mb-6"
-                    >
-                        <div className="px-6 py-2 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full border border-cyan-500/30">
-                            <span className="[font-family:'Poppins',Helvetica] text-cyan-400 font-semibold text-sm">🔒 Legal</span>
-                        </div>
-                    </motion.div>
-
+                <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col md:flex-row justify-between items-center h-full">
                     <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-6xl mb-6 leading-tight"
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="text-white text-4xl md:text-5xl font-bold tracking-wide"
                     >
                         Privacy Policy
                     </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed"
+                    <motion.div
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="flex items-center gap-2 text-sm font-semibold tracking-wider mt-4 md:mt-0"
                     >
-                        Your privacy is important to us. This policy outlines how we collect, use, and protect your personal information. Last updated: January 11, 2026.
-                    </motion.p>
+                        <span className="text-white hover:text-cyan-400 cursor-pointer uppercase transition-colors">Home</span>
+                        <span className="text-cyan-400">▶</span>
+                        <span className="text-white uppercase">Privacy Policy</span>
+                    </motion.div>
                 </div>
             </section>
 

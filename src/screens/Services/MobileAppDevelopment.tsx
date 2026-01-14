@@ -35,12 +35,12 @@ export const MobileAppDevelopment = () => {
                                 />
                             </div>
                             {/* Floating elements behind */}
-                            <motion.div 
+                            <motion.div
                                 animate={{ y: [0, -20, 0] }}
                                 transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
                                 className="absolute top-20 right-10 w-24 h-24 bg-gradient-to-br from-yellow-200 to-orange-200 rounded-2xl rotate-12 blur-sm opacity-80"
                             />
-                            <motion.div 
+                            <motion.div
                                 animate={{ y: [0, 30, 0] }}
                                 transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 1 }}
                                 className="absolute bottom-20 left-10 w-32 h-32 bg-gradient-to-tr from-blue-200 to-purple-200 rounded-full blur-md opacity-70"
@@ -55,8 +55,8 @@ export const MobileAppDevelopment = () => {
                             className="space-y-8 text-left"
                         >
                             <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-6xl xl:text-7xl leading-[1.1] tracking-tight">
-                                Leading Mobile <br/>
-                                App Development <br/>
+                                Leading Mobile <br />
+                                App Development <br />
                                 <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00d4ff] to-[#6a5acd]">Studio</span>
                             </h1>
                             <p className="[font-family:'Poppins',Helvetica] text-white/80 text-lg lg:text-xl leading-relaxed max-w-lg">
@@ -77,9 +77,9 @@ export const MobileAppDevelopment = () => {
 
             {/* Partners Section - Floating Circular Cards */}
             <section className="relative py-20 overflow-hidden bg-white">
-                 <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#f5f5f5] to-white opacity-50" />
-                 
-                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="absolute top-0 left-0 w-full h-32 bg-gradient-to-b from-[#f5f5f5] to-white opacity-50" />
+
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
                         {/* Left: Text */}
                         <motion.div
@@ -89,7 +89,7 @@ export const MobileAppDevelopment = () => {
                             className="space-y-6"
                         >
                             <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-4xl lg:text-5xl leading-tight">
-                                The Collect Companies Already Working Engitech
+                                The Collect Companies Already Working Sofast Tech
                             </h2>
                             <p className="[font-family:'Poppins',Helvetica] text-gray-500 text-lg leading-relaxed">
                                 We partner with companies of all sizes, from startups to enterprises, to create bespoke digital products that solve problems.
@@ -124,7 +124,7 @@ export const MobileAppDevelopment = () => {
                             ))}
                         </div>
                     </div>
-                 </div>
+                </div>
             </section>
 
             {/* Development Process Section */}
@@ -136,7 +136,7 @@ export const MobileAppDevelopment = () => {
                         viewport={{ once: true }}
                         className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-5xl mb-4"
                     >
-                        How Engitech Develops
+                        How Sofast Tech Develops
                         <br />
                         Top-Notch Apps
                     </motion.h2>
@@ -382,7 +382,7 @@ export const MobileAppDevelopment = () => {
                             </div>
                         </motion.div>
 
-                         {/* Case 3 */}
+                        {/* Case 3 */}
                         <motion.div
                             initial={{ opacity: 0, y: 30 }}
                             whileInView={{ opacity: 1, y: 0 }}
@@ -412,21 +412,21 @@ export const MobileAppDevelopment = () => {
                     </div>
 
                     <div className="text-center mt-12">
-                         <Button className="rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white [font-family:'Poppins',Helvetica] font-semibold text-base px-12 py-6 shadow-lg shadow-purple-200">
-                             More Cases
-                         </Button>
+                        <Button className="rounded-lg bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-700 hover:to-indigo-700 text-white [font-family:'Poppins',Helvetica] font-semibold text-base px-12 py-6 shadow-lg shadow-purple-200">
+                            More Cases
+                        </Button>
                     </div>
                 </div>
             </section>
 
-             {/* Testimonials Section */}
+            {/* Testimonials Section */}
             <section className="py-24 bg-gradient-to-b from-[#f8f9fc] to-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                     <div className="flex flex-col lg:flex-row gap-16">
-                         <div className="lg:w-1/3">
+                    <div className="flex flex-col lg:flex-row gap-16">
+                        <div className="lg:w-1/3">
                             <span className="block text-indigo-600 font-semibold mb-2 tracking-wide uppercase text-sm">Testimonials</span>
                             <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-4xl mb-6">
-                                What Our <br/> Clients Say
+                                What Our <br /> Clients Say
                             </h2>
                             <div className="flex gap-4 mt-8">
                                 <button className="w-12 h-12 rounded-full border border-gray-200 flex items-center justify-center hover:bg-indigo-600 hover:border-indigo-600 hover:text-white transition-all">
@@ -439,38 +439,38 @@ export const MobileAppDevelopment = () => {
                             <div className="mt-8 text-gray-400 font-mono">
                                 01 <span className="mx-2">/</span> 03
                             </div>
-                         </div>
-                         
-                         <div className="lg:w-2/3 bg-white p-10 lg:p-14 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] relative">
-                             <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-purple-500 to-indigo-600 rounded-l-3xl" />
-                             <div className="text-6xl text-purple-200 font-serif leading-none absolute top-10 left-10 opacity-50">"</div>
-                             <p className="[font-family:'Poppins',Helvetica] text-gray-700 text-xl lg:text-2xl leading-relaxed relative z-10 pl-8 pt-4">
+                        </div>
+
+                        <div className="lg:w-2/3 bg-white p-10 lg:p-14 rounded-3xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] relative">
+                            <div className="absolute top-0 left-0 w-2 h-full bg-gradient-to-b from-purple-500 to-indigo-600 rounded-l-3xl" />
+                            <div className="text-6xl text-purple-200 font-serif leading-none absolute top-10 left-10 opacity-50">"</div>
+                            <p className="[font-family:'Poppins',Helvetica] text-gray-700 text-xl lg:text-2xl leading-relaxed relative z-10 pl-8 pt-4">
                                 "The mobile app developed by this team exceeded our expectations. The attention to detail, smooth user experience, and robust architecture have helped us increase our user engagement by 300% since launch. Highly recommended!"
-                             </p>
-                             <div className="mt-8 pl-8">
-                                 <h4 className="font-bold text-gray-900 text-lg">Sarah Johnson</h4>
-                                 <p className="text-gray-500">CEO, TechStart Inc.</p>
-                             </div>
-                         </div>
-                     </div>
+                            </p>
+                            <div className="mt-8 pl-8">
+                                <h4 className="font-bold text-gray-900 text-lg">Sarah Johnson</h4>
+                                <p className="text-gray-500">CEO, TechStart Inc.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </section>
 
             {/* World Map Stats Section */}
             <section className="py-24 bg-[#f8f9fa] relative overflow-hidden">
                 {/* Simple CSS World Map representation or Placeholder */}
-                 <div className="absolute inset-0 opacity-10 pointer-events-none">
-                     <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gray-500 to-transparent" />
-                     {/* Horizontal Lines simulating map grid */}
-                     <div className="absolute top-1/4 left-0 w-full h-[1px] bg-gray-300" />
-                     <div className="absolute top-2/4 left-0 w-full h-[1px] bg-gray-300" />
-                     <div className="absolute top-3/4 left-0 w-full h-[1px] bg-gray-300" />
-                     {/* Vertical Lines */}
-                     <div className="absolute top-0 left-1/4 h-full w-[1px] bg-gray-300" />
-                     <div className="absolute top-0 left-2/4 h-full w-[1px] bg-gray-300" />
-                     <div className="absolute top-0 left-3/4 h-full w-[1px] bg-gray-300" />
-                 </div>
-                 
+                <div className="absolute inset-0 opacity-10 pointer-events-none">
+                    <div className="w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-gray-500 to-transparent" />
+                    {/* Horizontal Lines simulating map grid */}
+                    <div className="absolute top-1/4 left-0 w-full h-[1px] bg-gray-300" />
+                    <div className="absolute top-2/4 left-0 w-full h-[1px] bg-gray-300" />
+                    <div className="absolute top-3/4 left-0 w-full h-[1px] bg-gray-300" />
+                    {/* Vertical Lines */}
+                    <div className="absolute top-0 left-1/4 h-full w-[1px] bg-gray-300" />
+                    <div className="absolute top-0 left-2/4 h-full w-[1px] bg-gray-300" />
+                    <div className="absolute top-0 left-3/4 h-full w-[1px] bg-gray-300" />
+                </div>
+
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
                     <div className="relative h-[400px] mb-20 hidden lg:block">
                         {/* Map avatars positioned absolutely */}
@@ -481,7 +481,7 @@ export const MobileAppDevelopment = () => {
                             { img: "/developer_collaboration.png", top: "60%", left: "30%" },
                             { img: "/developer_workspace_1.png", top: "40%", left: "85%" },
                         ].map((avatar, idx) => (
-                             <motion.div
+                            <motion.div
                                 key={idx}
                                 initial={{ scale: 0, opacity: 0 }}
                                 whileInView={{ scale: 1, opacity: 1 }}
@@ -493,21 +493,21 @@ export const MobileAppDevelopment = () => {
                                 <img src={avatar.img} alt="User" className="w-full h-full object-cover" />
                             </motion.div>
                         ))}
-                         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
-                             <span className="block text-9xl font-bold text-gray-100 select-none">WORLD</span>
-                         </div>
+                        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-center">
+                            <span className="block text-9xl font-bold text-gray-100 select-none">WORLD</span>
+                        </div>
                     </div>
 
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-12 text-center">
-                         {[
+                        {[
                             { number: "1M+", label: "Users downloaded & installation" },
                             { number: "620k", label: "Transactions Everyday" },
                             { number: "10k", label: "Happy client satisfied on worldwide" }
                         ].map((stat, idx) => (
-                             <div key={idx}>
-                                 <h3 className="text-5xl lg:text-6xl font-bold text-indigo-600 mb-2">{stat.number}</h3>
-                                 <p className="text-gray-500 text-lg">{stat.label}</p>
-                             </div>
+                            <div key={idx}>
+                                <h3 className="text-5xl lg:text-6xl font-bold text-indigo-600 mb-2">{stat.number}</h3>
+                                <p className="text-gray-500 text-lg">{stat.label}</p>
+                            </div>
                         ))}
                     </div>
                 </div>
@@ -522,40 +522,40 @@ export const MobileAppDevelopment = () => {
                         <div className="space-y-10">
                             <div>
                                 <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-4xl lg:text-5xl mb-6">
-                                    Got a project or <br/> idea in mind?
+                                    Got a project or <br /> idea in mind?
                                 </h2>
                                 <p className="text-gray-500 text-lg">
                                     Let's create an amazing mobile experience for your users. Our team is ready to help you every step of the way.
                                 </p>
                             </div>
-                            
+
                             <div className="space-y-6">
                                 <div className="flex items-start gap-4">
-                                     <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-indigo-600 mt-1">
+                                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-indigo-600 mt-1">
                                         <Mail className="w-5 h-5" />
-                                     </div>
-                                     <div>
-                                         <p className="text-sm text-gray-400 font-semibold uppercase tracking-wider">Project Inquiries</p>
-                                         <p className="text-lg font-medium text-gray-900">hello@engitech.com</p>
-                                     </div>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-400 font-semibold uppercase tracking-wider">Project Inquiries</p>
+                                        <p className="text-lg font-medium text-gray-900">hello@Sofast Tech.com</p>
+                                    </div>
                                 </div>
                                 <div className="flex items-start gap-4">
-                                     <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-indigo-600 mt-1">
+                                    <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-indigo-600 mt-1">
                                         <MapPin className="w-5 h-5" />
-                                     </div>
-                                     <div>
-                                         <p className="text-sm text-gray-400 font-semibold uppercase tracking-wider">Our Offices</p>
-                                         <div className="flex gap-8 mt-1">
-                                             <div>
-                                                 <p className="font-bold text-gray-900">USA Office</p>
-                                                 <p className="text-gray-500 text-sm">198 West 21th Street, New York</p>
-                                             </div>
-                                              <div>
-                                                 <p className="font-bold text-gray-900">Germany Office</p>
-                                                 <p className="text-gray-500 text-sm">Bergmannstraße 5, Berlin</p>
-                                             </div>
-                                         </div>
-                                     </div>
+                                    </div>
+                                    <div>
+                                        <p className="text-sm text-gray-400 font-semibold uppercase tracking-wider">Our Offices</p>
+                                        <div className="flex gap-8 mt-1">
+                                            <div>
+                                                <p className="font-bold text-gray-900">USA Office</p>
+                                                <p className="text-gray-500 text-sm">198 West 21th Street, New York</p>
+                                            </div>
+                                            <div>
+                                                <p className="font-bold text-gray-900">Germany Office</p>
+                                                <p className="text-gray-500 text-sm">Bergmannstraße 5, Berlin</p>
+                                            </div>
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
