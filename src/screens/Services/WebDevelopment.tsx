@@ -1,5 +1,5 @@
 import { Button } from "../../components/ui/button";
-import { ArrowRightIcon, Monitor, ShoppingCart, Globe, Phone, Tablet, Laptop, Tv, Search } from "lucide-react";
+import { ArrowRightIcon } from "lucide-react";
 import { motion } from "motion/react";
 
 export const WebDevelopment = () => {
@@ -12,14 +12,13 @@ export const WebDevelopment = () => {
                     <img
                         src="/slide3-home4.jpg"
                         alt="Team Working"
-                        style={{ objectPosition: "center right" }}
+                        className="w-full h-full object-cover object-[50%_35%] md:object-right"
                     />
+                    <div className="absolute inset-0 bg-black/40" />
                 </div>
 
-
-
                 {/* Content */}
-                <div className="relative z-20 max-w-7xl mx-auto px-8 w-full h-full flex flex-col justify-center">
+                <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-8 w-full h-full flex flex-col justify-center">
                     <motion.div
                         initial={{ opacity: 0, x: -50 }}
                         animate={{ opacity: 1, x: 0 }}
@@ -29,7 +28,7 @@ export const WebDevelopment = () => {
                         <span className="inline-block text-white/90 font-semibold tracking-[0.15em] uppercase mb-4 text-sm border-l-4 border-[#00d4ff] pl-3">
                             // End-to-end Application Services
                         </span>
-                        <h1 className="[font-family:'Poppins',Helvetica] font-extrabold text-white text-5xl md:text-6xl lg:text-7xl mb-6 leading-[1.1] uppercase drop-shadow-lg">
+                        <h1 className="[font-family:'Poppins',Helvetica] font-extrabold text-white text-4xl md:text-6xl lg:text-7xl mb-6 leading-[1.1] uppercase drop-shadow-lg">
                             Custom App <br /> Development
                         </h1>
                         <p className="text-white/90 text-lg lg:text-xl leading-relaxed mb-10 max-w-lg font-medium drop-shadow-md">
@@ -192,111 +191,98 @@ export const WebDevelopment = () => {
                 </div>
             </section>
 
-            {/* Portfolio */}
-            <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="flex flex-col md:flex-row justify-between items-end mb-12">
-                        <div>
-                            <span className="text-[#00d4ff] font-bold tracking-widest uppercase text-sm mb-2 block">
-                                 // Latest Cases
-                            </span>
-                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-4xl lg:text-5xl">
-                                Introduce Our Projects
-                            </h2>
-                        </div>
-                        <div className="flex gap-6 text-[#1a1f3a] font-bold text-sm uppercase tracking-wide mt-6 md:mt-0">
-                            <a href="#" className="text-[#00d4ff]">All</a>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">Design</a>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">Development</a>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">Technology</a>
-                        </div>
+            {/* Production Process Section */}
+            <section className="flex flex-col lg:flex-row">
+                {/* Left Content - Dark */}
+                <div className="w-full lg:w-1/2 bg-[#1a1f3a] p-16 lg:p-24 flex flex-col justify-center text-white">
+                    <span className="text-[#6a5acd] font-bold tracking-widest uppercase text-sm mb-2 block">
+                        // TECHNOLOGY INDEX
+                    </span>
+                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-4xl lg:text-5xl mb-10 leading-tight">
+                        We Organize Our <br /> Production Process
+                    </h2>
+
+                    <div className="flex flex-wrap gap-4 mb-8">
+                        <button className="bg-[#00d4ff] text-white px-8 py-3 font-bold text-sm tracking-wide uppercase hover:bg-white hover:text-[#1a1f3a] transition-colors">
+                            Analysis
+                        </button>
+                        <button className="bg-white text-[#1a1f3a] px-8 py-3 font-bold text-sm tracking-wide uppercase hover:bg-[#00d4ff] hover:text-white transition-colors">
+                            Design
+                        </button>
+                        <button className="bg-white text-[#1a1f3a] px-8 py-3 font-bold text-sm tracking-wide uppercase hover:bg-[#00d4ff] hover:text-white transition-colors">
+                            Testing
+                        </button>
                     </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {[
-                            { img: "/modern-city-with-skyscrapers.jpg", title: "Smart City Dashboard", tag: "Development" },
-                            { img: "/bg-cta-home2.jpg", title: "Modern E-Shop", tag: "Design" },
-                            { img: "/hero_images/global.png", title: "Finance App", tag: "Technology" }
-                        ].map((item, i) => (
-                            <div key={i} className="group relative overflow-hidden rounded-md aspect-[4/3] cursor-pointer">
-                                <div className="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" style={{ backgroundImage: `url(${item.img})` }} />
-                                <div className="absolute inset-0 bg-[#1a1f3a]/80 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-center p-8 text-center">
-                                    <span className="text-[#00d4ff] uppercase tracking-widest text-xs font-bold mb-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">{item.tag}</span>
-                                    <h3 className="text-white font-bold text-2xl translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">{item.title}</h3>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
+                    <p className="text-gray-400 text-lg leading-relaxed mb-10">
+                        Engitech is the partner of choice for many of the world’s leading enterprises, SMEs and technology challengers. We help businesses elevate their value through custom software development, product design, QA and consultancy services. Our product design service lets you prototype, test and validate your ideas.
+                    </p>
+
+                    <a href="#" className="inline-flex items-center gap-2 font-bold text-[#00d4ff] uppercase tracking-wider text-sm hover:text-white transition-colors">
+                        <ArrowRightIcon className="w-4 h-4" /> Learn More
+                    </a>
+                </div>
+
+                {/* Right Image */}
+                <div className="w-full lg:w-1/2 relative min-h-[500px]">
+                    <img
+                        src="/bg1-service1.jpg"
+                        alt="Production Process"
+                        className="absolute inset-0 w-full h-full object-cover"
+                    />
                 </div>
             </section>
 
             {/* Tech Index */}
-            <section className="py-24 bg-[#1a1f3a] text-white relative">
+            <section className="py-24 bg-white text-[#1a1f3a] relative">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
-                        <div>
-                            <h3 className="text-3xl font-bold mb-8">We excel in technologies</h3>
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                        <div className="space-y-8">
+                            <div>
+                                <span className="text-[#00d4ff] font-bold tracking-widest uppercase text-sm mb-2 block">
+                                    // TECHNOLOGY
+                                </span>
+                                <h2 className="[font-family:'Poppins',Helvetica] font-bold text-4xl lg:text-5xl mb-6 leading-tight text-[#1a1f3a]">
+                                    We Excel In <br /> Technologies
+                                </h2>
+                                <p className="text-gray-500 text-lg leading-relaxed">
+                                    Our team of experts is proficient in the latest technologies and frameworks to deliver high-quality, scalable, and secure solutions.
+                                </p>
+                            </div>
+
                             <div className="grid grid-cols-2 gap-y-4 gap-x-8">
                                 {["Web Development", "Mobile App", "IOT", "Wearables", "TV Apps", "Enterprise"].map((item, i) => (
-                                    <div key={i} className="flex items-center gap-3">
-                                        <span className="text-[#00d4ff] text-xl">✓</span>
-                                        <span className="text-gray-300 font-medium">{item}</span>
+                                    <div key={i} className="flex items-center gap-3 group">
+                                        <div className="w-6 h-6 rounded-full bg-[#e6f7ff] flex items-center justify-center group-hover:bg-[#00d4ff] transition-colors">
+                                            <span className="text-[#00d4ff] text-sm font-bold group-hover:text-white transition-colors">✓</span>
+                                        </div>
+                                        <span className="text-gray-600 font-medium group-hover:text-[#00d4ff] transition-colors">{item}</span>
                                     </div>
                                 ))}
                             </div>
                         </div>
-                        <div className="grid grid-cols-3 gap-6">
+
+                        <div className="grid grid-cols-2 md:grid-cols-3 gap-6">
                             {[
-                                { icon: Globe, label: "WEB" },
-                                { icon: Phone, label: "ANDROID" },
-                                { icon: Laptop, label: "APPLE" },
-                                { icon: Tv, label: "TV" },
-                                { icon: Search, label: "IOT" },
-                                { icon: Monitor, label: "WEAR" }
+                                { img: "/angular-logo-icon-png-svg-1.png", label: "Angular" },
+                                { img: "/react-logo-wordmark-1.png", label: "React" },
+                                { img: "/php.png", label: "PHP" },
+                                { img: "/go-logo-black-1.png", label: "GoLang" },
+                                { img: "/wordpress-logo.png", label: "WordPress" },
+                                { img: "/database-1.png", label: "Database" }
                             ].map((tech, i) => (
-                                <div key={i} className="border border-white/10 rounded-lg p-6 flex flex-col items-center justify-center hover:border-[#00d4ff] transition-colors cursor-pointer group">
-                                    <tech.icon className="w-8 h-8 text-gray-400 mb-4 group-hover:text-[#00d4ff] transition-colors" />
-                                    <span className="text-sm font-bold tracking-wider text-gray-500 group-hover:text-white transition-colors">{tech.label}</span>
+                                <div key={i} className="bg-white border border-gray-100 rounded-lg p-8 flex flex-col items-center justify-center hover:border-[#00d4ff] transition-all duration-300 cursor-pointer group hover:-translate-y-2 shadow-sm hover:shadow-xl">
+                                    <div className="h-16 flex items-center justify-center mb-4">
+                                        <img
+                                            src={tech.img}
+                                            alt={tech.label}
+                                            className="max-h-full max-w-full object-contain grayscale group-hover:grayscale-0 transition-all duration-300"
+                                        />
+                                    </div>
+                                    <span className="text-sm font-bold tracking-wider text-gray-400 group-hover:text-[#1a1f3a] transition-colors">{tech.label}</span>
                                 </div>
                             ))}
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* Blog/News Section */}
-            <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-16">
-                        <span className="text-[#00d4ff] font-bold tracking-widest uppercase text-sm mb-2 block">
-                             // Our News
-                        </span>
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#1a1f3a] text-4xl lg:text-5xl">
-                            Latest News & Blog
-                        </h2>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                        {[1, 2, 3].map((_, i) => (
-                            <div key={i} className="group">
-                                <div className="aspect-video bg-gray-100 rounded-md overflow-hidden mb-6 relative">
-                                    <div className="absolute top-4 left-4 bg-[#00d4ff] text-white text-xs font-bold px-3 py-1 uppercase rounded-sm z-10">
-                                        Technology
-                                    </div>
-                                    <img src={`/bg-art-${i % 2 === 0 ? 5 : 6}.png`} alt="Blog" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" />
-                                </div>
-                                <div className="flex items-center gap-4 text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">
-                                    <span>By Admin</span>
-                                    <span>August 14, 2026</span>
-                                </div>
-                                <h3 className="font-bold text-[#1a1f3a] text-xl mb-4 group-hover:text-[#00d4ff] transition-colors">
-                                    Is it time to think differently about developing?
-                                </h3>
-                                <a href="#" className="inline-flex items-center gap-2 text-sm font-bold text-[#1a1f3a] uppercase hover:text-[#00d4ff] transition-colors">
-                                    Read More <ArrowRightIcon className="w-4 h-4" />
-                                </a>
-                            </div>
-                        ))}
                     </div>
                 </div>
             </section>
