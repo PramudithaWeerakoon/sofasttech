@@ -6,16 +6,13 @@ import { motion, AnimatePresence } from "motion/react";
 
 const companyLinks = [
     { label: "About Us", href: "/about" },
-    { label: "Success Stories", href: "/success-stories" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
-    { label: "Contact Us", href: "/contact" },
 ];
 
 const servicesLinks = [
     { label: "Web Development", href: "/services/web-development" },
     { label: "Mobile App Development", href: "/services/mobile-app-development" },
-    { label: "Cloud Solutions", href: "/services/cloud-solutions" },
     { label: "Custom Software Development", href: "/services/custom-software" },
 ];
 
@@ -28,7 +25,7 @@ const howToStartLinks = [
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
-    const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+
     const location = useLocation();
     const isHome = location.pathname === "/";
 
@@ -100,13 +97,13 @@ export const Navbar = () => {
                             <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
                                 Company <ChevronDown className="w-4 h-4" />
                             </button>
-                            <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999]">
+                            <div className="absolute top-full left-0 mt-0 w-60 bg-[#1a1f3a]/40 backdrop-blur-xl border-t-4 border-[#00d4ff] shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999] rounded-b-lg">
                                 <div className="py-2">
                                     {companyLinks.map((link) => (
                                         <Link
                                             key={link.label}
                                             to={link.href}
-                                            className="block px-6 py-3 text-[#1a1f3a] hover:bg-[#00d4ff]/10 hover:text-[#00d4ff] transition-colors"
+                                            className="block px-6 py-3 text-white/80 hover:text-[#00d4ff] hover:pl-8 transition-all duration-300 border-b border-white/5 last:border-0 font-medium text-sm"
                                         >
                                             {link.label}
                                         </Link>
@@ -119,13 +116,13 @@ export const Navbar = () => {
                             <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
                                 Services <ChevronDown className="w-4 h-4" />
                             </button>
-                            <div className="absolute top-full left-0 mt-2 w-64 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999]">
+                            <div className="absolute top-full left-0 mt-0 w-72 bg-[#1a1f3a]/40 backdrop-blur-xl border-t-4 border-[#00d4ff] shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999] rounded-b-lg">
                                 <div className="py-2">
                                     {servicesLinks.map((link) => (
                                         <Link
                                             key={link.label}
                                             to={link.href}
-                                            className="block px-6 py-3 text-[#1a1f3a] hover:bg-[#00d4ff]/10 hover:text-[#00d4ff] transition-colors"
+                                            className="block px-6 py-3 text-white/80 hover:text-[#00d4ff] hover:pl-8 transition-all duration-300 border-b border-white/5 last:border-0 font-medium text-sm"
                                         >
                                             {link.label}
                                         </Link>
@@ -133,21 +130,16 @@ export const Navbar = () => {
                                 </div>
                             </div>
                         </div>
-
-                        <Link to="/projects" className="text-white hover:text-[#00d4ff] font-medium transition-colors relative group">
-                            Projects
-                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
-                        </Link>
-
                         <Link to="/blog" className="text-white hover:text-[#00d4ff] font-medium transition-colors relative group">
                             Blog
                             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
                         </Link>
 
                         <Link to="/contact" className="text-white hover:text-[#00d4ff] font-medium transition-colors relative group">
-                            Contacts
+                            Contact
                             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
                         </Link>
+
                     </nav>
 
                     {/* Right Side - Cart, Search, Phone, CTA */}
@@ -163,7 +155,7 @@ export const Navbar = () => {
                             </a>
                         </div>
 
-                        <button className="bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-semibold px-6 py-3 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <button className="bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-semibold px-6 py-3 rounded-none transition-all duration-300 shadow-lg hover:shadow-xl">
                             FREE QUOTE
                         </button>
                     </div>

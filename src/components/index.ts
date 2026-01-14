@@ -19,5 +19,6 @@ export { WhyChooseUsSection } from "./WhyChooseUsSection";
 export { ProcessSection } from "./ProcessSection";
 export { CTASection } from "./CTASection";
 export { ClientLogosSection } from "./ClientLogosSection";
+export { WhyChooseModern } from "./WhyChooseModern";
 
 
