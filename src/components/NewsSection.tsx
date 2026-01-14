@@ -9,6 +9,7 @@ const newsArticles = [
         title: "Leveraging AI for Enterprise Software Development",
         excerpt: "Discover how artificial intelligence is transforming enterprise application development and deployment strategies.",
         icon: Code2,
+        image: "/hero_images/team.png",
         gradient: "from-[#00d4ff] to-[#0096c7]"
     },
     {
@@ -18,6 +19,7 @@ const newsArticles = [
         title: "Cloud-Native Security Best Practices in 2026",
         excerpt: "Essential security measures every organization should implement for cloud-native applications.",
         icon: Shield,
+        image: "/hero_images/global.png",
         gradient: "from-[#6a5acd] to-[#7b68ee]"
     },
     {
@@ -27,16 +29,17 @@ const newsArticles = [
         title: "Modern DevOps: Accelerating Digital Transformation",
         excerpt: "How modern DevOps practices are enabling businesses to deliver value faster and more reliably.",
         icon: Rocket,
+        image: "/hero_images/work.png",
         gradient: "from-[#00d4ff] to-[#6a5acd]"
     }
 ];
 
 export const NewsSection = () => {
     return (
-        <section className="py-20 lg:py-28 bg-gradient-to-br from-gray-50 via-white to-gray-50">
+        <section className="py-20 lg:py-28 bg-white">
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
                 {/* Section Header */}
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
@@ -68,41 +71,31 @@ export const NewsSection = () => {
                                 viewport={{ once: true }}
                                 transition={{ duration: 0.5, delay: index * 0.1 }}
                                 whileHover={{ y: -8 }}
-                                className="group bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border border-gray-100 hover:border-transparent"
+                                className="group bg-white rounded-none overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-pointer border border-gray-100 hover:border-transparent"
                             >
-                                {/* Gradient Header with Icon */}
-                                <div className={`relative h-48 bg-gradient-to-br ${article.gradient} overflow-hidden`}>
-                                    {/* Animated background pattern */}
-                                    <div className="absolute inset-0 opacity-10">
-                                        <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
-                                        <div className="absolute bottom-0 left-0 w-40 h-40 bg-white rounded-full blur-2xl"></div>
-                                    </div>
+                                {/* Image Header */}
+                                <div className="relative h-48 overflow-hidden">
+                                    <img
+                                        src={article.image}
+                                        alt={article.title}
+                                        className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                                    />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-60"></div>
 
                                     {/* Categories */}
                                     <div className="absolute top-4 left-4 flex gap-2 z-10">
                                         {article.categories.map((category, idx) => (
                                             <span
                                                 key={idx}
-                                                className="px-3 py-1 bg-white/20 backdrop-blur-sm text-white text-xs font-semibold rounded-full uppercase tracking-wider border border-white/30"
+                                                className="px-3 py-1 text-white text-xs font-semibold rounded-full uppercase tracking-wider border border-white/30"
                                             >
                                                 {category}
                                             </span>
                                         ))}
                                     </div>
 
-                                    {/* Large Icon */}
-                                    <div className="absolute inset-0 flex items-center justify-center">
-                                        <motion.div
-                                            whileHover={{ scale: 1.1, rotate: 5 }}
-                                            transition={{ duration: 0.3 }}
-                                            className="w-20 h-20 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/30"
-                                        >
-                                            <IconComponent className="w-10 h-10 text-white" />
-                                        </motion.div>
-                                    </div>
-
                                     {/* Overlay on hover */}
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                                    <div className="absolute inset-0 bg-[#00d4ff]/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300 mix-blend-overlay"></div>
                                 </div>
 
                                 {/* Content */}
@@ -144,7 +137,7 @@ export const NewsSection = () => {
                 </div>
 
                 {/* Mobile VIEW ALL button */}
-                <motion.div 
+                <motion.div
                     initial={{ opacity: 0 }}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true }}

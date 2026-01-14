@@ -1,406 +1,190 @@
-import { PageSection } from "../../components/shared/PageSection";
-import { Button } from "../../components/ui/button";
-import { Input } from "../../components/ui/input";
-import { Textarea } from "../../components/ui/textarea";
 import { motion } from "motion/react";
-import { Award, Users, TrendingUp, Globe, Target, Zap } from "lucide-react";
-
-const stats = [
-    { number: "500+", label: "Projects Completed", icon: Award },
-    { number: "200+", label: "Happy Clients", icon: Users },
-    { number: "50+", label: "Team Members", icon: TrendingUp },
-    { number: "15+", label: "Years Experience", icon: Globe }
-];
-
-const milestones = [
-    { year: "2009", title: "Company Founded", description: "Started our journey with a vision to transform businesses through technology" },
-    { year: "2012", title: "First 100 Clients", description: "Reached milestone of serving 100+ satisfied clients across multiple industries" },
-    { year: "2015", title: "Global Expansion", description: "Opened offices in San Francisco and London to serve international markets" },
-    { year: "2018", title: "500+ Projects", description: "Successfully delivered over 500 projects with 98% client satisfaction rate" },
-    { year: "2020", title: "Remote Team", description: "Adapted to remote-first culture, expanding our talent pool globally" },
-    { year: "2024", title: "Industry Leader", description: "Recognized as a leading software development company in the region" }
-];
-
-const technologies = [
-    "React", "Node.js", "Python", "AWS", "Azure", "GCP",
-    "TypeScript", "Next.js", "Vue.js", "Angular", "Flutter", "React Native"
-];
-
-const certifications = [
-    { name: "ISO 9001:2015", desc: "Quality Management" },
-    { name: "ISO 27001", desc: "Information Security" },
-    { name: "AWS Partner", desc: "Advanced Tier" },
-    { name: "Microsoft Gold", desc: "Cloud Platform" }
-];
+import { WhatWeDoSection } from "../../components/WhatWeDoSection";
 
 export const AboutUs = () => {
     return (
-        <main className="pt-[92px] bg-white">
-            {/* Hero Section with Background Image */}
-            <section className="relative h-[400px] flex items-center justify-center overflow-hidden">
-                <div className="absolute inset-0 bg-[#16205e]/80 z-10" />
-                <div
-                    className="absolute inset-0 bg-cover bg-center"
-                    style={{ backgroundImage: 'url(/api/placeholder/1920/400)' }}
-                />
-
-                <div className="relative z-20 text-center px-8">
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl mb-4"
+        <main className="w-full overflow-x-hidden font-['Poppins']">
+            {/* Header Section */}
+            <section className="relative h-[250px] flex items-center bg-[#361A79] overflow-hidden">
+                {/* Background Pattern */}
+                 <div className="absolute inset-0">
+                    <img src="/download.png" alt="Background Pattern" className="w-full h-full object-cover opacity-30" />
+                 </div>
+                
+                <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col md:flex-row justify-between items-center h-full">
+                    <motion.h1 
+                        initial={{ opacity: 0, x: -20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        className="text-white text-4xl md:text-5xl font-bold tracking-wide"
                     >
                         About Us
                     </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
+                    <motion.div 
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
                         transition={{ delay: 0.2 }}
-                        className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg max-w-2xl mx-auto"
+                        className="flex items-center gap-2 text-sm font-semibold tracking-wider mt-4 md:mt-0"
                     >
-                        Who are we? Let's build something great together!
-                    </motion.p>
+                        <span className="text-white hover:text-cyan-400 cursor-pointer uppercase transition-colors">Home</span>
+                        <span className="text-cyan-400">▶</span>
+                        <span className="text-white uppercase">About Us</span>
+                    </motion.div>
                 </div>
             </section>
 
-            {/* Main Content Section */}
-            <PageSection backgroundColor="bg-white">
-                <div className="max-w-6xl mx-auto">
-                    {/* Section Title */}
-                    <div className="mb-12">
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl lg:text-4xl mb-4">
-                            Our Company Profile
+            {/* Partner for Software Innovation Section */}
+            <section className="py-20 px-4 md:px-8 lg:px-16 bg-white">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+                    {/* Left Content */}
+                    <div className="flex flex-col justify-center">
+                        <span className="text-blue-600 font-bold uppercase tracking-wider text-sm mb-2">// What We Offer</span>
+                        <h2 className="text-4xl lg:text-5xl font-bold text-[#100C2A] mb-6 leading-tight">
+                            Your Partner for <br />
+                            Software Innovation
                         </h2>
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-base leading-relaxed max-w-3xl mb-4">
-                            Founded in 2009, Sofast Tech has been transforming businesses through innovative software solutions. We are a team of dedicated professionals committed to delivering excellence in every project we undertake.
+                        <p className="text-gray-600 text-lg mb-6 leading-relaxed">
+                            Engitech is the partner of choice for many of the world's leading enterprises, SMEs and technology challengers. We help businesses elevate their value through custom software development, product design, QA and consultancy services.
                         </p>
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-base leading-relaxed max-w-3xl">
-                            Our expertise spans across web development, mobile applications, cloud solutions, and custom software development. We partner with startups, SMEs, and enterprises to turn their digital visions into reality through cutting-edge technology and agile methodologies.
-                        </p>
+                        <blockquote className="text-gray-800 font-medium italic mb-8 border-l-4 border-blue-600 pl-4 py-1">
+                            We can help to maintain and modernize your IT infrastructure and solve various infrastructure-specific issues a business may face.
+                        </blockquote>
                     </div>
 
-                    {/* 2x2 Grid with Yellow Icons */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="flex gap-6"
-                        >
-                            <div className="w-16 h-16 rounded-lg bg-[#f2cb00] flex items-center justify-center flex-shrink-0">
-                                <Users className="w-8 h-8 text-[#16205e]" />
-                            </div>
-                            <div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-xl mb-2">
-                                    Expert Team
-                                </h3>
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-sm leading-relaxed">
-                                    Our team consists of 50+ highly skilled developers, designers, and consultants with extensive experience in cutting-edge technologies. Each member brings unique expertise, ensuring comprehensive solutions for complex challenges.
-                                </p>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.1 }}
-                            className="flex gap-6"
-                        >
-                            <div className="w-16 h-16 rounded-lg bg-[#f2cb00] flex items-center justify-center flex-shrink-0">
-                                <Award className="w-8 h-8 text-[#16205e]" />
-                            </div>
-                            <div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-xl mb-2">
-                                    Proven Track Record
-                                </h3>
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-sm leading-relaxed">
-                                    With over 500 successfully delivered projects and 200+ satisfied clients worldwide, we have established ourselves as a trusted partner in digital transformation across healthcare, finance, e-commerce, and more.
-                                </p>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.2 }}
-                            className="flex gap-6"
-                        >
-                            <div className="w-16 h-16 rounded-lg bg-[#f2cb00] flex items-center justify-center flex-shrink-0">
-                                <Zap className="w-8 h-8 text-[#16205e]" />
-                            </div>
-                            <div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-xl mb-2">
-                                    Agile Methodology
-                                </h3>
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-sm leading-relaxed">
-                                    We utilize agile development practices with 2-week sprints, continuous integration, and automated testing to ensure rapid delivery and flexibility. Our iterative approach allows for quick adaptations to changing requirements.
-                                </p>
-                            </div>
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.3 }}
-                            className="flex gap-6"
-                        >
-                            <div className="w-16 h-16 rounded-lg bg-[#f2cb00] flex items-center justify-center flex-shrink-0">
-                                <Globe className="w-8 h-8 text-[#16205e]" />
-                            </div>
-                            <div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-xl mb-2">
-                                    Global Presence
-                                </h3>
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-sm leading-relaxed">
-                                    Operating from offices in Colombo, San Francisco, and London, we serve clients across 30+ countries with round-the-clock support. Our distributed team enables us to provide seamless collaboration across time zones.
-                                </p>
-                            </div>
-                        </motion.div>
+                    {/* Right Content - Grid Images */}
+                    <div className="grid grid-cols-2 gap-4">
+                        <div className="space-y-4 pt-8">
+                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600" alt="Our Mission" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                    <h3 className="text-white font-bold text-xl">Our Mission</h3>
+                                </div>
+                             </div>
+                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
+                                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600" alt="Our Philosophy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                    <h3 className="text-white font-bold text-xl">Our Philosophy</h3>
+                                </div>
+                             </div>
+                        </div>
+                        <div className="space-y-4">
+                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
+                                <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=600" alt="Our Vision" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                    <h3 className="text-white font-bold text-xl">Our Vision</h3>
+                                </div>
+                             </div>
+                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
+                                <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=600" alt="Our Strategy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                    <h3 className="text-white font-bold text-xl">Our Strategy</h3>
+                                </div>
+                             </div>
+                        </div>
                     </div>
                 </div>
-            </PageSection>
+            </section>
 
-            {/* Statistics Section */}
-            <PageSection backgroundColor="bg-gradient-to-br from-[#16205e] to-[#001c83]">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-12">
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-4xl mb-4">
-                            Our Achievements
+            {/* Stats Section - Gradient Bar */}
+            <section className="bg-gradient-to-r from-cyan-400 to-blue-600 py-16">
+                <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16">
+                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 text-white text-center">
+                        <div className="space-y-2">
+                             <div className="font-bold text-5xl md:text-6xl">330+</div>
+                             <div className="flex items-center justify-center gap-2 uppercase tracking-wide text-sm font-semibold">
+                                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                Active Clients
+                             </div>
+                        </div>
+                        <div className="space-y-2">
+                             <div className="font-bold text-5xl md:text-6xl">850+</div>
+                             <div className="flex items-center justify-center gap-2 uppercase tracking-wide text-sm font-semibold">
+                                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                Projects Done
+                             </div>
+                        </div>
+                        <div className="space-y-2">
+                             <div className="font-bold text-5xl md:text-6xl">25+</div>
+                             <div className="flex items-center justify-center gap-2 uppercase tracking-wide text-sm font-semibold">
+                                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                Team Advisors
+                             </div>
+                        </div>
+                        <div className="space-y-2">
+                             <div className="font-bold text-5xl md:text-6xl">10+</div>
+                             <div className="flex items-center justify-center gap-2 uppercase tracking-wide text-sm font-semibold">
+                                <div className="w-1.5 h-1.5 bg-white rounded-full"></div>
+                                Glorious Years
+                             </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            {/* Technology Index Section */}
+            <section className="py-20 px-4 md:px-8 lg:px-16 bg-white overflow-hidden">
+                <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                    {/* Left Content - Progress Bars */}
+                    <div>
+                        <span className="text-blue-600 font-bold uppercase tracking-wider text-sm mb-2 block">// Technology Index</span>
+                        <h2 className="text-4xl lg:text-5xl font-bold text-[#100C2A] mb-6 leading-tight">
+                            Improve and Innovate <br />
+                            with the Tech Trends
                         </h2>
-                        <p className="[font-family:'Poppins',Helvetica] text-white/80 text-lg">
-                            Numbers that showcase our commitment to excellence
+                        <p className="text-gray-600 text-lg mb-10 leading-relaxed">
+                            We hire and build your own remote dedicated development teams tailored to your specific needs.
                         </p>
-                    </div>
-
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-8">
-                        {stats.map((stat, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, scale: 0.5 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="text-center bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20"
-                            >
-                                <stat.icon className="w-12 h-12 text-[#f2cb00] mx-auto mb-4" />
-                                <div className="text-5xl font-bold text-white mb-2">{stat.number}</div>
-                                <p className="[font-family:'Poppins',Helvetica] text-white/80 text-sm">{stat.label}</p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </PageSection>
-
-            {/* Company Timeline */}
-            <PageSection backgroundColor="bg-white">
-                <div className="max-w-6xl mx-auto">
-                    <div className="text-center mb-12">
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl lg:text-4xl mb-4">
-                            Our Journey
-                        </h2>
-                        <p className="[font-family:'Poppins',Helvetica] text-[#16205e]/70 text-lg">
-                            Milestones that shaped our success story
-                        </p>
-                    </div>
-
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                        {milestones.map((milestone, index) => (
-                            <motion.div
-                                key={index}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ delay: index * 0.1 }}
-                                className="relative pl-8 border-l-4 border-[#f2cb00]"
-                            >
-                                <div className="absolute -left-3 top-0 w-6 h-6 rounded-full bg-[#f2cb00] border-4 border-white shadow-lg" />
-                                <div className="text-[#ff9900] font-bold text-xl mb-2">{milestone.year}</div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-lg mb-2">
-                                    {milestone.title}
-                                </h3>
-                                <p className="[font-family:'Poppins',Helvetica] text-[#16205e]/70 text-sm">
-                                    {milestone.description}
-                                </p>
-                            </motion.div>
-                        ))}
-                    </div>
-                </div>
-            </PageSection>
-
-            {/* Technologies & Certifications */}
-            <PageSection backgroundColor="bg-gray-50">
-                <div className="max-w-6xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-                        {/* Technologies */}
-                        <div>
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-2xl mb-6">
-                                Technologies We Master
-                            </h3>
-                            <div className="flex flex-wrap gap-3">
-                                {technologies.map((tech, index) => (
-                                    <motion.span
-                                        key={index}
-                                        initial={{ opacity: 0, scale: 0 }}
-                                        whileInView={{ opacity: 1, scale: 1 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: index * 0.05 }}
-                                        className="px-4 py-2 bg-white border-2 border-gray-200 rounded-lg text-[#16205e] [font-family:'Poppins',Helvetica] font-medium text-sm hover:border-[#ff9900] hover:text-[#ff9900] transition-colors"
-                                    >
-                                        {tech}
-                                    </motion.span>
-                                ))}
-                            </div>
+                        
+                        <div className="space-y-8">
+                            {[
+                                { label: "MOBILE DEVELOPMENT", percent: 70 },
+                                { label: "WEB DEVELOPMENT", percent: 90 },
+                                { label: "UI/UX DESIGN", percent: 60 },
+                            ].map((item, index) => (
+                                <div key={index}>
+                                    <div className="flex justify-between mb-2">
+                                        <span className="font-bold text-[#100C2A] text-sm tracking-wider">{item.label}</span>
+                                        <span className="font-bold text-[#100C2A] text-sm">{item.percent}%</span>
+                                    </div>
+                                    <div className="h-1.5 bg-gray-100 w-full relative">
+                                        <div 
+                                            className="absolute top-0 left-0 h-full bg-blue-500" 
+                                            style={{ width: `${item.percent}%` }}
+                                        ></div>
+                                    </div>
+                                </div>
+                            ))}
                         </div>
+                    </div>
 
-                        {/* Certifications */}
-                        <div>
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-2xl mb-6">
-                                Certifications & Partnerships
-                            </h3>
-                            <div className="grid grid-cols-2 gap-4">
-                                {certifications.map((cert, index) => (
-                                    <motion.div
-                                        key={index}
-                                        initial={{ opacity: 0, y: 20 }}
-                                        whileInView={{ opacity: 1, y: 0 }}
-                                        viewport={{ once: true }}
-                                        transition={{ delay: index * 0.1 }}
-                                        className="bg-white p-4 rounded-lg border-2 border-gray-200"
-                                    >
-                                        <div className="w-10 h-10 rounded-lg bg-[#f2cb00] mb-3" />
-                                        <h4 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-sm mb-1">
-                                            {cert.name}
-                                        </h4>
-                                        <p className="[font-family:'Poppins',Helvetica] text-[#16205e]/60 text-xs">
-                                            {cert.desc}
-                                        </p>
-                                    </motion.div>
-                                ))}
-                            </div>
+                    {/* Right Content - Hex Visual */}
+                    <div className="relative h-[400px] flex items-center justify-center">
+                        {/* Placeholder for the complex 3D Hexagon graphic */}
+                        <div className="relative w-80 h-80">
+                             {/* Abstract Decorative Elements mimicking the screenshot */}
+                             <motion.div 
+                                animate={{ rotate: 360 }}
+                                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
+                                className="absolute inset-0 border-2 border-dashed border-gray-200 rounded-full"
+                             />
+                             {/* Center Hexagon */}
+                             <div className="absolute inset-0 flex items-center justify-center">
+                                <div className="w-64 h-64 bg-gradient-to-br from-blue-500 to-cyan-400 [clip-path:polygon(50%_0%,_100%_25%,_100%_75%,_50%_100%,_0%_75%,_0%_25%)] opacity-10 blur-xl absolute"></div>
+                                <div className="w-48 h-56 bg-white shadow-2xl [clip-path:polygon(50%_0%,_100%_25%,_100%_75%,_50%_100%,_0%_75%,_0%_25%)] flex items-center justify-center relative z-10">
+                                    <div className="w-32 h-40 bg-[#100C2A] [clip-path:polygon(50%_0%,_100%_25%,_100%_75%,_50%_100%,_0%_75%,_0%_25%)] flex items-center justify-center">
+                                       <span className="text-4xl text-white font-bold">E</span>
+                                    </div>
+                                </div>
+                                {/* Floating particles/dots around */}
+                                <div className="absolute top-10 right-0 w-12 h-12 bg-black text-white rounded-full flex items-center justify-center text-xs text-center p-1 font-mono text-[10px] leading-tight opacity-80">code</div>
+                                <div className="absolute bottom-10 left-0 w-12 h-12 bg-blue-500 text-white rounded-full flex items-center justify-center text-xs opacity-80">api</div>
+                             </div>
                         </div>
                     </div>
                 </div>
-            </PageSection>
+            </section>
 
-            {/* Contact Section */}
-            <PageSection backgroundColor="bg-white">
-                <div className="max-w-6xl mx-auto">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                        {/* Left Side - Image */}
-                        <div className="relative rounded-2xl overflow-hidden shadow-2xl h-[600px]">
-                            <div className="absolute inset-0 bg-[#16205e]/90 z-10" />
-                            <div
-                                className="absolute inset-0 bg-cover bg-center"
-                                style={{ backgroundImage: 'url(/api/placeholder/600/600)' }}
-                            />
-                            <div className="relative z-20 h-full flex items-center justify-center p-12">
-                                <div className="text-white text-center">
-                                    <Target className="w-20 h-20 mx-auto mb-6 text-[#f2cb00]" />
-                                    <h3 className="[font-family:'Poppins',Helvetica] font-bold text-3xl mb-4">
-                                        Let's Work Together
-                                    </h3>
-                                    <p className="[font-family:'Poppins',Helvetica] text-lg opacity-90 mb-6">
-                                        Join 200+ companies that trust us with their digital transformation
-                                    </p>
-                                    <div className="space-y-2 text-sm">
-                                        <p>✓ Free initial consultation</p>
-                                        <p>✓ Transparent pricing</p>
-                                        <p>✓ Dedicated project manager</p>
-                                        <p>✓ 24/7 support</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Right Side - Form */}
-                        <div className="bg-white rounded-2xl p-8 lg:p-10 shadow-lg border border-gray-100">
-                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl mb-3">
-                                Connect With Your
-                            </h2>
-                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl mb-6">
-                                Next Great Partner Today!
-                            </h2>
-
-                            <form className="space-y-6">
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="[font-family:'Poppins',Helvetica] text-[#16205e] text-sm font-medium mb-2 block">
-                                            Company
-                                        </label>
-                                        <Input
-                                            placeholder="Your Company Name"
-                                            className="bg-gray-50 border-gray-300 rounded-md h-12 [font-family:'Poppins',Helvetica]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="[font-family:'Poppins',Helvetica] text-[#16205e] text-sm font-medium mb-2 block">
-                                            Your Name
-                                        </label>
-                                        <Input
-                                            placeholder="Full Name"
-                                            className="bg-gray-50 border-gray-300 rounded-md h-12 [font-family:'Poppins',Helvetica]"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div className="grid grid-cols-2 gap-4">
-                                    <div>
-                                        <label className="[font-family:'Poppins',Helvetica] text-[#16205e] text-sm font-medium mb-2 block">
-                                            Work Number
-                                        </label>
-                                        <Input
-                                            placeholder="+1 (555) 123-4567"
-                                            className="bg-gray-50 border-gray-300 rounded-md h-12 [font-family:'Poppins',Helvetica]"
-                                        />
-                                    </div>
-                                    <div>
-                                        <label className="[font-family:'Poppins',Helvetica] text-[#16205e] text-sm font-medium mb-2 block">
-                                            Email
-                                        </label>
-                                        <Input
-                                            type="email"
-                                            placeholder="email@example.com"
-                                            className="bg-gray-50 border-gray-300 rounded-md h-12 [font-family:'Poppins',Helvetica]"
-                                        />
-                                    </div>
-                                </div>
-
-                                <div>
-                                    <label className="[font-family:'Poppins',Helvetica] text-[#16205e] text-sm font-medium mb-2 block">
-                                        Project Detail
-                                    </label>
-                                    <Textarea
-                                        placeholder="Tell us about your project requirements..."
-                                        className="bg-gray-50 border-gray-300 rounded-md min-h-[100px] [font-family:'Poppins',Helvetica]"
-                                    />
-                                </div>
-
-                                <div className="flex items-start gap-2">
-                                    <input
-                                        type="checkbox"
-                                        className="mt-1 w-4 h-4"
-                                        id="privacy"
-                                    />
-                                    <label
-                                        htmlFor="privacy"
-                                        className="[font-family:'Poppins',Helvetica] text-[#16205e]/70 text-xs leading-relaxed"
-                                    >
-                                        By submitting this, you confirm that you have read and understand the{" "}
-                                        <span className="text-[#ff9900] font-medium cursor-pointer hover:underline">Privacy Policy</span>
-                                    </label>
-                                </div>
-
-                                <Button className="w-full rounded-md bg-[#ff9900] hover:bg-[#ff9900]/90 text-white font-bold text-sm py-6 shadow-md uppercase tracking-wide">
-                                    Get Connected Now
-                                </Button>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </PageSection>
+            <WhatWeDoSection />
         </main>
     );
 };
+

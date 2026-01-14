@@ -80,7 +80,7 @@ export const WhyChooseUsSection = () => {
                                     },
                                     hover: { y: -5 }
                                 }}
-                                className="group relative bg-white rounded-none p-10 border border-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center overflow-hidden"
+                                className="group relative bg-white rounded-none p-10 border-2 border-gray-300 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col items-center text-center overflow-hidden"
                             >
                                 {/* Background Image Slide Animation */}
                                 <motion.div

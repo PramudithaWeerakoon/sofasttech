@@ -7,14 +7,14 @@ const stats = [
         title: "Countries Worldwide",
         description: "To succeed, every software solution must be deeply integrated into the existing tech environment...",
         color: "from-blue-600/70 via-blue-500/60 to-transparent",
-        image: "/hero_images/office.png"
+        image: "/fun-fact1.jpg"
     },
     {
         number: "23k",
         title: "Happy Customers",
         description: "To succeed, every software solution must be deeply integrated into the existing tech environment...",
         color: "from-purple-600/70 via-purple-400/60 to-transparent",
-        image: "/hero_images/work.png"
+        image: "/fun-fact2.jpg"
     }
 ];
 

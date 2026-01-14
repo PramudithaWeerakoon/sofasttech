@@ -1,91 +1,96 @@
+import { IconDeviceDesktop, IconBrandAndroid, IconBrandApple, IconWifi, IconDeviceWatch, IconDeviceTv, IconCheck } from "@tabler/icons-react";
+
 export const TechTrendsSection = () => {
-    const technologies = [
-        { name: "MOBILE DEVELOPMENT", percentage: 70 },
-        { name: "WEB DEVELOPMENT", percentage: 90 },
-        { name: "UI/UX DESIGN", percentage: 60 }
+    const services = [
+        "Application Development",
+        "BI Consulting and Implementation",
+        "Machine and Deep Learning",
+        "Data Quality Management"
     ];
 
-    const cards = [
-        { title: "Our Mission", image: "/hero_images/team.png" },
-        { title: "Our Vision", image: "/hero_images/office.png" },
-        { title: "Our Philosophy", image: "/hero_images/work.png" },
-        { title: "Our Strategy", image: "/hero_images/global.png" }
+    const techIcons = [
+        { name: "WEB", icon: IconDeviceDesktop },
+        { name: "ANDROID", icon: IconBrandAndroid },
+        { name: "IOS", icon: IconBrandApple },
+        { name: "IOT", icon: IconWifi },
+        { name: "WEARABLES", icon: IconDeviceWatch },
+        { name: "TV", icon: IconDeviceTv },
     ];
 
     return (
-        <section className="py-20 lg:py-28 bg-white relative overflow-hidden">
-            <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center max-w-7xl mx-auto">
-                    {/* Left - Tech Progress Bars */}
-                    <div>
-                        <p className="text-[#6a5acd] font-semibold text-sm tracking-wider uppercase mb-4">
-                            // TECHNOLOGY INDEX
+        <section className="relative py-20 lg:py-32 overflow-hidden">
+            {/* Main Background Image - Covers Entire Section */}
+            <div className="absolute inset-0 z-0">
+                <img
+                    src="/bg-s1-home4.jpg"
+                    alt="Background"
+                    className="w-full h-full object-cover"
+                />
+                {/* Gradient Overlay: Dark on Left, fading to transparent on Right */}
+
+            </div>
+
+            {/* Decorative Geometric Shapes on Left */}
+            <div className="absolute inset-y-0 left-0 w-1/2 z-0 pointer-events-none overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-[#00d4ff]/10 to-transparent skew-x-12 origin-top-left -ml-20"></div>
+                {/* Blue Triangle Accent */}
+                <div className="absolute bottom-0 left-0 w-96 h-96 bg-gradient-to-tr from-[#00d4ff]/20 to-transparent blur-3xl"></div>
+            </div>
+
+            <div className="relative z-10 max-w-7xl mx-auto px-8 lg:px-16 xl:px-24">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+
+                    {/* Left - Content */}
+                    <div className="flex flex-col justify-center">
+                        <p className="text-white/80 font-bold text-sm tracking-wider uppercase mb-4 pl-1 border-l-4 border-[#00d4ff]">
+                            TECHNOLOGY INDEX
                         </p>
-                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-6">
+                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-6">
                             Improve and Innovate
                             <br />
                             with the Tech Trends
                         </h2>
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base lg:text-lg mb-12">
-                            We hire and build your own remote dedicated development teams tailored to your specific needs.
+                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-300 text-base lg:text-lg mb-10 leading-relaxed max-w-lg">
+                            Our team can assist you in transforming your business through
+                            latest tech capabilities to stay ahead of the curve.
                         </p>
 
-                        {/* Progress Bars */}
-                        <div className="space-y-8">
-                            {technologies.map((tech, index) => (
-                                <div key={index}>
-                                    <div className="flex justify-between items-center mb-2">
-                                        <span className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-sm">
-                                            {tech.name}
-                                        </span>
-                                        <span className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-sm">
-                                            {tech.percentage}%
-                                        </span>
+                        <div className="space-y-4">
+                            {services.map((service, index) => (
+                                <div key={index} className="flex items-center gap-3">
+                                    <div className="flex-shrink-0">
+                                        <IconCheck size={20} className="text-[#00d4ff]" stroke={3} />
                                     </div>
-                                    <div className="w-full bg-gray-200 rounded-full h-2 overflow-hidden">
-                                        <div
-                                            className="h-full bg-gradient-to-r from-[#00d4ff] to-[#00b4d8] rounded-full transition-all duration-1000 ease-out"
-                                            style={{ width: `${tech.percentage}%` }}
-                                        />
-                                    </div>
+                                    <span className="text-gray-200 font-medium text-base lg:text-lg">
+                                        {service}
+                                    </span>
                                 </div>
                             ))}
                         </div>
                     </div>
 
-                    {/* Right - Cards Grid */}
-                    <div className="grid grid-cols-2 gap-4">
-                        {cards.map((card, index) => (
-                            <div
-                                key={index}
-                                className="group relative overflow-hidden rounded-lg shadow-lg hover:shadow-2xl transition-all duration-300 aspect-[4/5] cursor-pointer"
-                            >
-                                {/* Background Image */}
-                                <div className="absolute inset-0">
-                                    <img
-                                        src={card.image}
-                                        alt={card.title}
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-
-                                {/* Gradient overlay */}
-                                <div className="absolute inset-0 bg-gradient-to-br from-[#00b4d8]/80 to-[#0096c7]/90 group-hover:from-[#00b4d8]/70 group-hover:to-[#0096c7]/80 transition-all duration-300"></div>
-
-                                {/* Diagonal accent */}
-                                <div className="absolute top-0 right-0 w-20 h-20 bg-gradient-to-br from-[#00d4ff] to-transparent rounded-bl-full"></div>
-
-                                {/* Content */}
-                                <div className="absolute inset-0 flex items-center justify-center p-6">
-                                    <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-xl lg:text-2xl text-center group-hover:scale-110 transition-transform duration-300">
-                                        {card.title}
-                                    </h3>
-                                </div>
-
-                                {/* Hover effect overlay */}
-                                <div className="absolute inset-0 bg-white/0 group-hover:bg-white/10 transition-all duration-300"></div>
-                            </div>
-                        ))}
+                    {/* Right - Tech Grid */}
+                    <div className="w-full">
+                        <div className="grid grid-cols-3 border-t border-l border-white/20">
+                            {techIcons.map((item, index) => {
+                                const Icon = item.icon;
+                                return (
+                                    <div
+                                        key={index}
+                                        className="border-r border-b border-white/20 flex flex-col items-center justify-center p-8 aspect-square hover:bg-[#00d4ff]/30 transition-colors duration-300 group/item"
+                                    >
+                                        <Icon
+                                            size={40}
+                                            stroke={1.5}
+                                            className="text-[#00d4ff] mb-4 group-hover/item:scale-110 transition-transform duration-300"
+                                        />
+                                        <span className="text-white font-bold text-sm tracking-uppercase text-center">
+                                            {item.name}
+                                        </span>
+                                    </div>
+                                );
+                            })}
+                        </div>
                     </div>
                 </div>
             </div>

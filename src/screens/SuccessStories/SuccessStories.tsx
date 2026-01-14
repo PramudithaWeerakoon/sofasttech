@@ -1,7 +1,7 @@
-import { Hero } from "../../components/shared/Hero";
 import { PageSection } from "../../components/shared/PageSection";
 import { Button } from "../../components/ui/button";
-import { ArrowRightIcon, CheckCircle, TrendingUp, Users, Clock } from "lucide-react";
+import { motion } from "motion/react";
+import { ArrowRightIcon, CheckCircle, Users, Star, Award, Rocket } from "lucide-react";
 
 const caseStudies = [
     {
@@ -125,63 +125,124 @@ const testimonials = [
 
 export const SuccessStories = () => {
     return (
-        <main className="pt-[92px]">
-            <Hero
-                subtitle="Success Stories"
-                title="Real Results for Real Businesses"
-                description="Discover how we've helped companies across industries achieve their goals with innovative technology solutions."
-            />
+        <main className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] overflow-x-hidden">
+            {/* Hero Section */}
+            <section className="relative pt-[96px] lg:pt-6 pb-12 lg:pb-16 flex items-center justify-center overflow-hidden">
+                {/* Animated background elements */}
+                <div className="absolute inset-0 overflow-hidden z-0">
+                    <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-pulse" />
+                    <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-700" />
+                </div>
+
+                <div className="relative z-20 text-center px-8 max-w-5xl mx-auto">
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.5 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5 }}
+                        className="inline-block mb-6"
+                    >
+                        <div className="px-6 py-2 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full border border-cyan-500/30">
+                            <span className="[font-family:'Poppins',Helvetica] text-cyan-400 font-semibold text-sm">📊 Success Stories</span>
+                        </div>
+                    </motion.div>
+
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2 }}
+                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-6xl mb-6 leading-tight"
+                    >
+                        Real Results for
+                        <span className="block mt-2 bg-gradient-to-r from-cyan-400 to-purple-500 bg-clip-text text-transparent">
+                            Real Businesses
+                        </span>
+                    </motion.h1>
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3 }}
+                        className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed"
+                    >
+                        Discover how we've helped companies across industries achieve their goals with innovative technology solutions and digital transformation.
+                    </motion.p>
+                </div>
+            </section>
 
             {/* Stats Overview */}
-            <PageSection backgroundColor="bg-gradient-to-br from-[#16205e] to-[#001c83]">
-                <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-6xl mx-auto">
+            <PageSection backgroundColor="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
                     {[
-                        { icon: CheckCircle, number: "500+", label: "Successful Projects" },
-                        { icon: Users, number: "200+", label: "Happy Clients" },
-                        { icon: TrendingUp, number: "95%", label: "Client Retention" },
-                        { icon: Clock, number: "98%", label: "On-Time Delivery" }
+                        { icon: Award, number: "150+", label: "Successful Projects" },
+                        { icon: Users, number: "50+", label: "Happy Clients" },
+                        { icon: Star, number: "95%", label: "Client Satisfaction" },
+                        { icon: Rocket, number: "98%", label: "On-Time Delivery" }
                     ].map((stat, index) => (
-                        <div key={index} className="text-center">
-                            <div className="w-20 h-20 mx-auto rounded-full bg-white/10 backdrop-blur-lg flex items-center justify-center mb-4">
-                                <stat.icon className="w-10 h-10 text-[#f2cb00]" />
+                        <motion.div
+                            key={index}
+                            initial={{ opacity: 0, scale: 0.5 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1, type: "spring" }}
+                            className="group text-center bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 hover:border-cyan-500/50 transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/20"
+                        >
+                            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl" />
+                            <div className="relative z-10">
+                                <stat.icon className="w-12 h-12 text-cyan-400 mx-auto mb-4 group-hover:scale-110 transition-transform duration-300" />
+                                <div className="[font-family:'Poppins',Helvetica] text-5xl font-bold text-white mb-2 group-hover:text-cyan-400 transition-colors">
+                                    {stat.number}
+                                </div>
+                                <p className="[font-family:'Poppins',Helvetica] font-normal text-white/70 text-sm lg:text-base">
+                                    {stat.label}
+                                </p>
                             </div>
-                            <div className="text-5xl font-bold text-white mb-2">
-                                {stat.number}
-                            </div>
-                            <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-base">
-                                {stat.label}
-                            </p>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </PageSection>
 
             {/* Case Studies */}
-            <PageSection backgroundColor="bg-gray-50">
+            <PageSection backgroundColor="bg-white">
                 <div className="text-center mb-16">
-                    <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#ff9900] text-xl tracking-wide mb-4 uppercase">
-                        Case Studies
-                    </p>
-                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl lg:text-5xl mb-6">
-                        Featured Projects
-                    </h2>
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="inline-block mb-4"
+                    >
+                        <span className="text-cyan-500 font-semibold text-sm uppercase tracking-wider">Case Studies</span>
+                    </motion.div>
+                    <motion.h2
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.1 }}
+                        className="[font-family:'Poppins',Helvetica] font-bold text-4xl lg:text-5xl mb-4"
+                    >
+                        <span className="bg-gradient-to-r from-cyan-500 to-purple-600 bg-clip-text text-transparent">
+                            Featured Projects
+                        </span>
+                    </motion.h2>
                 </div>
 
-                <div className="space-y-16 max-w-7xl mx-auto">
+                <div className="space-y-20 max-w-7xl mx-auto">
                     {caseStudies.map((study, index) => (
-                        <div
+                        <motion.div
                             key={index}
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.2 }}
                             className={`grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center ${index % 2 === 0 ? "" : "lg:flex-row-reverse"
                                 }`}
                         >
                             {/* Image */}
                             <div className={`${index % 2 === 0 ? "" : "lg:order-2"}`}>
-                                <div className="relative rounded-2xl overflow-hidden shadow-2xl group">
-                                    <div className={`absolute inset-0 bg-gradient-to-br ${study.color} opacity-90`} />
+                                <div className="relative rounded-3xl overflow-hidden shadow-2xl group hover:shadow-cyan-500/20 transition-all duration-300">
+                                    <div className={`absolute inset-0 bg-gradient-to-br ${study.color} opacity-90 group-hover:opacity-100 transition-opacity`} />
                                     <div className="absolute inset-0 flex items-center justify-center">
-                                        <div className="text-center text-white p-8">
-                                            <h3 className="text-3xl font-bold mb-4">{study.client}</h3>
-                                            <p className="text-xl">{study.industry}</p>
+                                        <div className="text-center text-white p-8 group-hover:scale-105 transition-transform duration-300">
+                                            <h3 className="[font-family:'Poppins',Helvetica] text-3xl lg:text-4xl font-bold mb-4">{study.client}</h3>
+                                            <p className="[font-family:'Poppins',Helvetica] text-xl opacity-90">{study.industry}</p>
                                         </div>
                                     </div>
                                     <div className="aspect-video" />
@@ -190,45 +251,47 @@ export const SuccessStories = () => {
 
                             {/* Content */}
                             <div className={index % 2 === 0 ? "" : "lg:order-1"}>
-                                <div className="inline-block px-4 py-1 bg-[#ff9900]/10 rounded-full mb-4">
-                                    <span className="[font-family:'Poppins',Helvetica] font-semibold text-[#ff9900] text-sm">
+                                <div className="inline-block px-5 py-2 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 rounded-full mb-4 border border-cyan-500/20">
+                                    <span className="[font-family:'Poppins',Helvetica] font-semibold text-cyan-600 text-sm">
                                         {study.industry}
                                     </span>
                                 </div>
 
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-2xl lg:text-3xl mb-4">
+                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl mb-6">
                                     {study.title}
                                 </h3>
 
-                                <div className="space-y-4 mb-6">
+                                <div className="space-y-5 mb-6">
                                     <div>
-                                        <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-lg mb-2">
+                                        <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-lg mb-2 flex items-center gap-2">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-cyan-500" />
                                             Challenge
                                         </h4>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-base">
+                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
                                             {study.challenge}
                                         </p>
                                     </div>
 
                                     <div>
-                                        <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-lg mb-2">
+                                        <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-lg mb-2 flex items-center gap-2">
+                                            <span className="w-1.5 h-1.5 rounded-full bg-purple-500" />
                                             Solution
                                         </h4>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-base">
+                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
                                             {study.solution}
                                         </p>
                                     </div>
                                 </div>
 
                                 <div className="mb-6">
-                                    <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-lg mb-3">
-                                        Results
+                                    <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-lg mb-4">
+                                        Key Results
                                     </h4>
-                                    <div className="grid grid-cols-1 gap-2">
+                                    <div className="grid grid-cols-1 gap-3">
                                         {study.results.map((result, idx) => (
-                                            <div key={idx} className="flex items-start gap-2">
-                                                <CheckCircle className="w-5 h-5 text-[#ff9900] mt-0.5 flex-shrink-0" />
-                                                <span className="[font-family:'Poppins',Helvetica] font-normal text-[#16205e]/70 text-base">
+                                            <div key={idx} className="flex items-start gap-3 group">
+                                                <CheckCircle className="w-5 h-5 text-cyan-500 mt-0.5 flex-shrink-0 group-hover:scale-110 transition-transform" />
+                                                <span className="[font-family:'Poppins',Helvetica] font-medium text-gray-700 text-base">
                                                     {result}
                                                 </span>
                                             </div>
@@ -237,14 +300,14 @@ export const SuccessStories = () => {
                                 </div>
 
                                 <div>
-                                    <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-[#16205e] text-sm mb-3">
+                                    <h4 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-sm mb-3">
                                         Technologies Used
                                     </h4>
                                     <div className="flex flex-wrap gap-2">
                                         {study.technologies.map((tech, idx) => (
                                             <span
                                                 key={idx}
-                                                className="px-3 py-1 bg-gradient-to-r from-[#ff9900]/10 to-[#f2cb00]/10 rounded-full [font-family:'Poppins',Helvetica] font-medium text-[#16205e] text-sm"
+                                                className="px-4 py-1.5 bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 rounded-lg [font-family:'Poppins',Helvetica] font-medium text-gray-700 text-sm hover:border-cyan-500 hover:scale-105 transition-all cursor-pointer"
                                             >
                                                 {tech}
                                             </span>
@@ -252,71 +315,125 @@ export const SuccessStories = () => {
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </PageSection>
 
             {/* Testimonials */}
-            <PageSection backgroundColor="bg-white">
+            <PageSection backgroundColor="bg-gradient-to-b from-gray-50 to-white">
                 <div className="text-center mb-16">
-                    <p className="[font-family:'Poppins',Helvetica] font-semibold text-[#ff9900] text-xl tracking-wide mb-4 uppercase">
-                        Testimonials
-                    </p>
-                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#16205e] text-3xl lg:text-5xl mb-6">
-                        What Our Clients Say
-                    </h2>
+                    <motion.div
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        className="inline-block mb-4"
+                    >
+                        <span className="text-purple-500 font-semibold text-sm uppercase tracking-wider">Testimonials</span>
+                    </motion.div>
+                    <motion.h2
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ delay: 0.1 }}
+                        className="[font-family:'Poppins',Helvetica] font-bold text-4xl lg:text-5xl mb-4"
+                    >
+                        <span className="bg-gradient-to-r from-cyan-500 to-purple-600 bg-clip-text text-transparent">
+                            What Our Clients Say
+                        </span>
+                    </motion.h2>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-7xl mx-auto">
                     {testimonials.map((testimonial, index) => (
-                        <div
+                        <motion.div
                             key={index}
-                            className="bg-gradient-to-br from-[#16205e] to-[#001c83] rounded-2xl p-8 text-white shadow-xl"
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: index * 0.1 }}
+                            className="group relative bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] rounded-3xl p-8 text-white shadow-2xl hover:shadow-cyan-500/20 transition-all duration-300 border border-white/10 hover:border-cyan-500/50"
                         >
-                            <div className="flex gap-1 mb-6">
-                                {[...Array(testimonial.rating)].map((_, i) => (
-                                    <svg
-                                        key={i}
-                                        className="w-5 h-5 text-[#f2cb00]"
-                                        fill="currentColor"
-                                        viewBox="0 0 20 20"
-                                    >
-                                        <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                                    </svg>
-                                ))}
-                            </div>
+                            {/* Gradient overlay on hover */}
+                            <div className="absolute inset-0 bg-gradient-to-br from-cyan-500/5 to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-3xl" />
+                            
+                            <div className="relative z-10">
+                                <div className="flex gap-1 mb-6">
+                                    {[...Array(testimonial.rating)].map((_, i) => (
+                                        <Star
+                                            key={i}
+                                            className="w-5 h-5 text-cyan-400 fill-cyan-400"
+                                        />
+                                    ))}
+                                </div>
 
-                            <p className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg mb-6 italic">
-                                "{testimonial.quote}"
-                            </p>
+                                <p className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg mb-6 italic leading-relaxed">
+                                    "{testimonial.quote}"
+                                </p>
 
-                            <div className="border-t border-white/20 pt-4">
-                                <p className="[font-family:'Poppins',Helvetica] font-bold text-white text-base">
-                                    {testimonial.author}
-                                </p>
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-white/70 text-sm">
-                                    {testimonial.role}
-                                </p>
+                                <div className="border-t border-white/20 pt-4">
+                                    <p className="[font-family:'Poppins',Helvetica] font-bold text-white text-base">
+                                        {testimonial.author}
+                                    </p>
+                                    <p className="[font-family:'Poppins',Helvetica] font-normal text-white/70 text-sm">
+                                        {testimonial.role}
+                                    </p>
+                                </div>
                             </div>
-                        </div>
+                        </motion.div>
                     ))}
                 </div>
             </PageSection>
 
             {/* CTA */}
-            <PageSection backgroundColor="bg-gradient-to-br from-[#ff9900] to-[#f2cb00]">
-                <div className="max-w-4xl mx-auto text-center">
-                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-3xl lg:text-5xl mb-6">
-                        Ready to Create Your Success Story?
-                    </h2>
-                    <p className="[font-family:'Poppins',Helvetica] font-normal text-white/90 text-lg lg:text-xl mb-10">
-                        Let's work together to achieve exceptional results for your business.
-                    </p>
-                    <Button className="rounded-xl bg-white hover:bg-white/95 text-[#16205e] [font-family:'Poppins',Helvetica] font-bold text-lg px-12 py-6 shadow-2xl hover:scale-105 transition-all">
-                        Start Your Project
-                        <ArrowRightIcon className="ml-2 w-6 h-6" />
-                    </Button>
+            <PageSection backgroundColor="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a]">
+                <div className="relative max-w-4xl mx-auto text-center">
+                    {/* Animated background elements */}
+                    <div className="absolute inset-0 overflow-hidden">
+                        <div className="absolute top-10 left-10 w-64 h-64 bg-cyan-500/20 rounded-full blur-3xl animate-pulse" />
+                        <div className="absolute bottom-10 right-10 w-64 h-64 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-700" />
+                    </div>
+
+                    <div className="relative z-10">
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.8 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true }}
+                            className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center shadow-2xl"
+                        >
+                            <Rocket className="w-10 h-10 text-white" />
+                        </motion.div>
+
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl mb-6"
+                        >
+                            Ready to Create Your Success Story?
+                        </motion.h2>
+                        <motion.p
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.2 }}
+                            className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg lg:text-xl mb-10 leading-relaxed"
+                        >
+                            Let's work together to achieve exceptional results for your business with cutting-edge technology solutions.
+                        </motion.p>
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.3 }}
+                        >
+                            <Button className="rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 text-white [font-family:'Poppins',Helvetica] font-bold text-base lg:text-lg px-10 py-6 shadow-2xl hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-300 border-0">
+                                Start Your Project
+                                <ArrowRightIcon className="ml-2 w-5 h-5" />
+                            </Button>
+                        </motion.div>
+                    </div>
                 </div>
             </PageSection>
         </main>

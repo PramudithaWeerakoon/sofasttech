@@ -2,11 +2,19 @@ import { Code2, Settings, Shield, Smartphone } from "lucide-react";
 
 export const WhatWeDoSection = () => {
     return (
-        <section className="relative py-20 lg:py-28 bg-[#322B5D] overflow-hidden">
+        <section className="relative py-20 lg:py-28 bg-[rgb(33,31,59)] overflow-hidden">
             {/* Background effects */}
             <div className="absolute inset-0 opacity-5">
                 <div className="absolute top-0 left-0 w-96 h-96 bg-[#6a5acd] rounded-full blur-3xl" />
                 <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#00b4d8] rounded-full blur-3xl" />
+            </div>
+
+            {/* Background Art Images */}
+            <div className="absolute top-0 -left-20 w-[32rem] h-[32rem] opacity-100">
+                <img src="/bg-art-5.png" alt="" className="w-full h-full object-contain" />
+            </div>
+            <div className="absolute bottom-0 -right-14 w-[32rem] h-[32rem] opacity-100">
+                <img src="/bg-art-6.png" alt="" className="w-full h-full object-contain" />
             </div>
 
             {/* Dotted pattern on left side */}
@@ -59,7 +67,10 @@ export const WhatWeDoSection = () => {
 
                     {/* Right Side - Image */}
                     <div className="relative">
-                        <div className="relative rounded-none overflow-hidden shadow-2xl">
+                        {/* Decorative Gradient Square */}
+                        <div className="absolute -top-12 -right-12 w-full h-full bg-gradient-to-br from-[#00d4ff]/70 via-[#00b4d8]/60 to-transparent rounded-none z-0"></div>
+
+                        <div className="relative rounded-none overflow-hidden shadow-2xl z-10">
                             {/* Image */}
                             <img
                                 src="/hero_images/team.png"
