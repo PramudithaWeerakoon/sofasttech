@@ -7,6 +7,7 @@ import { SuccessStories } from "./screens/SuccessStories/SuccessStories";
 import { PrivacyPolicy } from "./screens/PrivacyPolicy/PrivacyPolicy";
 import { Terms } from "./screens/Terms/Terms";
 import { ContactUs } from "./screens/ContactUs/ContactUs";
+import { Blog } from "./screens/Blog/Blog";
 import { Projects } from "./screens/Projects/Projects";
 import { WebDevelopment } from "./screens/Services/WebDevelopment";
 import { MobileAppDevelopment } from "./screens/Services/MobileAppDevelopment";
@@ -25,6 +26,7 @@ export const App = () => {
                 <Route path="/terms" element={<><Navbar /><Terms /><Footer /></>} />
                 <Route path="/contact" element={<><Navbar /><ContactUs /><Footer /></>} />
                 <Route path="/projects" element={<><Navbar /><Projects /><Footer /></>} />
+                <Route path="/blog" element={<><Navbar /><Blog /><Footer /></>} />
                 <Route path="/services/web-development" element={<><Navbar /><WebDevelopment /><Footer /></>} />
                 <Route path="/services/mobile-app-development" element={<><Navbar /><MobileAppDevelopment /><Footer /></>} />
                 <Route path="/services/cloud-solutions" element={<><Navbar /><CloudSolutions /><Footer /></>} />
