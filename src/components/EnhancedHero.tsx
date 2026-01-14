@@ -2,11 +2,11 @@ import { PlayIcon } from "lucide-react";
 
 export const EnhancedHero = () => {
     return (
-        <section className="relative pt-[92px] lg:pt-0 min-h-[85vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40">
+        <section className="relative pt-[92px] lg:pt-0 min-h-[100vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40">
             {/* Background Image */}
             <div className="absolute inset-0 opacity-100">
                 <img
-                    src="/download.png"
+                    src="/home9-bg-1.png"
                     alt="Background"
                     className="w-full h-full object-cover"
                 />
@@ -17,7 +17,7 @@ export const EnhancedHero = () => {
 
 
             <div className="relative z-[5] px-8 lg:px-16 xl:px-24 2xl:px-32 w-full py-16">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto mt-32">
                     {/* Left content */}
                     <div className="text-left">
                         <p className="text-white/60 text-sm lg:text-base mb-4 tracking-wider">
@@ -25,7 +25,7 @@ export const EnhancedHero = () => {
                         </p>
 
                         <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl xl:text-6xl tracking-tight leading-tight mb-6">
-                            Enterprise Apps
+                            Custom Software
                             <br />
                             <span className="text-white">
                                 Development
@@ -50,70 +50,19 @@ export const EnhancedHero = () => {
                         </button>
                     </div>
 
-                    {/* Right content - Laptop mockup */}
-                    <div className="relative">
-                        <div className="relative">
-                            {/* Laptop frame */}
-                            <div className="relative bg-gradient-to-br from-gray-200 to-white rounded-t-2xl p-3 shadow-2xl">
-                                {/* Screen */}
-                                <div className="bg-gradient-to-br from-[#1a1f3a] to-[#2d3561] rounded-lg aspect-video overflow-hidden flex items-center justify-center">
-                                    <img
-                                        src="/hero_images/work.png"
-                                        alt="Professional Workspace"
-                                        className="w-full h-full object-cover"
-                                    />
-                                </div>
-                            </div>
-                            {/* Laptop base */}
-                            <div className="h-3 bg-gradient-to-b from-gray-300 to-gray-400 rounded-b-xl"></div>
-                            <div className="h-2 bg-gray-500 mx-auto w-2/3 rounded-b-lg"></div>
-                        </div>
+
+                    {/* Right content */}
+                    <div className="relative flex justify-center lg:justify-end">
+                        <img
+                            src="/home16-image1.png"
+                            alt="Hero Image"
+                            className="w-full max-w-8xl scale-125 h-auto object-contain"
+                        />
                     </div>
                 </div>
 
                 {/* Service Cards at bottom */}
-                <div className="absolute bottom-0 left-0 right-0 px-8 lg:px-16 xl:px-24 2xl:px-32 transform translate-y-1/2 z-20">
-                    <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6">
-                        <div className="group bg-gradient-to-br from-[#6a5acd] to-[#7b68ee] rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                                    </svg>
-                                </div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
-                                    Custom Softwar e<br />Development
-                                </h3>
-                            </div>
-                        </div>
 
-                        <div className="group bg-gradient-to-br from-[#00b4d8] to-[#0096c7] rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
-                                    </svg>
-                                </div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
-                                    Outsourcin g<br />Development
-                                </h3>
-                            </div>
-                        </div>
-
-                        <div className="group bg-gradient-to-br from-[#00d4ff] to-[#00b8e6] rounded-lg p-6 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2 cursor-pointer">
-                            <div className="flex items-center gap-4">
-                                <div className="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-                                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-                                    </svg>
-                                </div>
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-lg">
-                                    Software Produc t<br />Development
-                                </h3>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </section>
     );

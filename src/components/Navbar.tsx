@@ -1,7 +1,7 @@
 "use client";
 import { useState } from "react";
-import { Menu, X, ChevronDown, Search, ShoppingCart, Phone, Mail, Clock, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Menu, X, ChevronDown, Mail, Clock, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 
 const companyLinks = [
@@ -29,11 +29,14 @@ const howToStartLinks = [
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
     const [openDropdown, setOpenDropdown] = useState<string | null>(null);
+    const location = useLocation();
+    const isHome = location.pathname === "/";
 
     return (
-        <>
+        <div className={isHome ? "absolute top-0 left-0 right-0 z-[100]" : ""}>
             {/* Top Bar */}
-            <div className="hidden lg:block bg-[#1a1f3a] text-white py-2">
+            <div className={`hidden lg:block py-2 text-white transition-colors duration-300 ${isHome ? 'bg-transparent' : 'bg-[#1a1f3a]'
+                }`}>
                 <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 flex items-center justify-between">
                     {/* Left - Contact Info */}
                     <div className="flex items-center gap-6 text-sm">
@@ -46,7 +49,7 @@ export const Navbar = () => {
                             <span>Mon - Sat: 8.00 am - 7.00 pm</span>
                         </div>
                     </div>
-                    
+
                     {/* Right - Social & CTA */}
                     <div className="flex items-center gap-4">
                         <span className="text-sm">We are creative, ambitious and ready for challenges!</span>
@@ -72,18 +75,18 @@ export const Navbar = () => {
             </div>
 
             {/* Main Header */}
-            <header className="fixed top-0 left-0 right-0 z-[100] bg-[#1a1f3a] lg:relative lg:z-[100]">
+            <header className={`transition-colors duration-300 z-[100] ${isHome
+                ? 'bg-transparent relative'
+                : 'bg-[#1a1f3a] fixed top-0 left-0 right-0 lg:relative'
+                }`}>
                 <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 h-[92px] lg:h-[80px] flex items-center justify-between">
                     {/* Logo */}
                     <Link to="/" className="flex-shrink-0 cursor-pointer flex items-center gap-2">
-                        <div className="flex items-center gap-2">
-                            <div className="w-10 h-10 bg-gradient-to-br from-[#00b4d8] to-[#00d4ff] rounded-lg flex items-center justify-center">
-                                <span className="text-white font-bold text-xl">e</span>
-                            </div>
-                            <span className="text-2xl font-bold font-['Poppins'] text-white">
-                                SoFast Tech
-                            </span>
-                        </div>
+                        <img
+                            src="/Sofat Tech logo.png"
+                            alt="SoFast Tech"
+                            className="h-12 w-auto object-contain"
+                        />
                     </Link>
 
                     {/* Desktop Navigation */}
@@ -92,12 +95,12 @@ export const Navbar = () => {
                             Home
                             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
                         </Link>
-                        
+
                         <div className="relative group">
                             <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
                                 Company <ChevronDown className="w-4 h-4" />
                             </button>
-                            <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999]">  
+                            <div className="absolute top-full left-0 mt-2 w-56 bg-white rounded-lg shadow-xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999]">
                                 <div className="py-2">
                                     {companyLinks.map((link) => (
                                         <Link
@@ -149,16 +152,7 @@ export const Navbar = () => {
 
                     {/* Right Side - Cart, Search, Phone, CTA */}
                     <div className="hidden md:flex items-center gap-4 lg:gap-6">
-                        <button className="relative text-white hover:text-[#00d4ff] transition-colors">
-                            <ShoppingCart className="w-5 h-5" />
-                            <span className="absolute -top-2 -right-2 w-5 h-5 bg-[#00d4ff] rounded-full flex items-center justify-center text-xs font-bold">
-                                0
-                            </span>
-                        </button>
-                        
-                        <button className="text-white hover:text-[#00d4ff] transition-colors">
-                            <Search className="w-5 h-5" />
-                        </button>
+
 
                         <div className="h-8 w-px bg-white/20"></div>
 
@@ -276,6 +270,6 @@ export const Navbar = () => {
                     </>
                 )}
             </AnimatePresence>
-        </>
+        </div>
     );
 };

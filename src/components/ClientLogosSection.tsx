@@ -1,12 +1,12 @@
 import { motion } from "motion/react";
 
 const clients = [
-    { name: "Atomic SEO", icon: "⚛️" },
-    { name: "Boosterio", icon: "🎯" },
-    { name: "SEO Mind", icon: "🧠" },
-    { name: "IBM Media", icon: "📊" },
-    { name: "GREEN HOST", icon: "💚" },
-    { name: "Yodgy", icon: "🐾" },
+    { name: "React", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/react/react-original.svg" },
+    { name: "Angular", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/angular/angular-original.svg" },
+    { name: "PHP", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/php/php-original.svg" },
+    { name: "Java", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/java/java-original.svg" },
+    { name: "C#", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/csharp/csharp-original.svg" },
+    { name: "Flutter", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/flutter/flutter-original.svg" },
 ];
 
 export const ClientLogosSection = () => {
@@ -23,9 +23,13 @@ export const ClientLogosSection = () => {
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1, duration: 0.4 }}
                                 whileHover={{ scale: 1.05 }}
-                                className="flex items-center gap-2 text-gray-500 hover:text-gray-800 transition-colors duration-300 cursor-pointer"
+                                className="flex flex-col items-center gap-3 text-gray-500 hover:text-gray-800 transition-colors duration-300 cursor-pointer group"
                             >
-                                <span className="text-2xl">{client.icon}</span>
+                                <img
+                                    src={client.icon}
+                                    alt={client.name}
+                                    className="w-20 h-20 object-contain transition-all duration-300"
+                                />
                                 <span className="[font-family:'Poppins',Helvetica] font-medium text-sm whitespace-nowrap">
                                     {client.name}
                                 </span>
@@ -37,3 +41,4 @@ export const ClientLogosSection = () => {
         </section>
     );
 };
+
