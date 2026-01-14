@@ -58,22 +58,18 @@ export const MobileAppDevelopment = () => {
                                 The Collect Companies Already Working Sofast Tech
                             </h2>
                             <p className="[font-family:'Poppins',Helvetica] text-gray-500 text-lg leading-relaxed max-w-xl">
-                                We partner with companies of all sizes, from startups to enterprises, to create bespoke digital products that solve problems.
+                                We collaborate with a diverse range of organizations, from ambitious startups to Fortune 500 enterprises, delivering custom digital solutions that drive innovation and growth.
                             </p>
                             <a href="#" className="inline-flex items-center gap-2 text-indigo-600 font-semibold hover:gap-4 transition-all group">
                                 View More Partners <ArrowRightIcon className="w-4 h-4 group-hover:translate-x-1" />
                             </a>
                         </div>
                         {/* Right: Client Logos */}
-                        <div className="relative w-full flex justify-end lg:-mt-60">
-                            <motion.img
-                                src="/client-logos.png"
-                                alt="Client Logos"
-                                initial={{ opacity: 0, scale: 0.9 }}
-                                whileInView={{ opacity: 1, scale: 1 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.8 }}
-                                className="h-auto w-full object-contain max-w-lg"
+                        <div className="relative w-full lg:-mt-20">
+                            <img
+                                src="/business-partners.jpg"
+                                alt="Business Partners"
+                                className="w-full h-auto object-cover rounded-xl shadow-2xl skew-y-3 hover:skew-y-0 transition-all duration-700"
                             />
                         </div>
                     </div>

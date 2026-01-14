@@ -13,7 +13,6 @@ const companyLinks = [
 const servicesLinks = [
     { label: "Web Development", href: "/services/web-development" },
     { label: "Mobile App Development", href: "/services/mobile-app-development" },
-    { label: "Cloud Solutions", href: "/services/cloud-solutions" },
     { label: "Custom Software Development", href: "/services/custom-software" },
 ];
 

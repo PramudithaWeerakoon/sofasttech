@@ -11,7 +11,7 @@ import { Blog } from "./screens/Blog/Blog";
 import { Projects } from "./screens/Projects/Projects";
 import { WebDevelopment } from "./screens/Services/WebDevelopment";
 import { MobileAppDevelopment } from "./screens/Services/MobileAppDevelopment";
-import { CloudSolutions } from "./screens/Services/CloudSolutions";
+
 import { CustomSoftware } from "./screens/Services/CustomSoftware";
 import { HowToStart } from "./screens/HowToStart/HowToStart";
 
@@ -29,7 +29,7 @@ export const App = () => {
                 <Route path="/blog" element={<><Navbar /><Blog /><Footer /></>} />
                 <Route path="/services/web-development" element={<><Navbar /><WebDevelopment /><Footer /></>} />
                 <Route path="/services/mobile-app-development" element={<><Navbar /><MobileAppDevelopment /><Footer /></>} />
-                <Route path="/services/cloud-solutions" element={<><Navbar /><CloudSolutions /><Footer /></>} />
+
                 <Route path="/services/custom-software" element={<><Navbar /><CustomSoftware /><Footer /></>} />
                 <Route path="/how-to-start" element={<><Navbar /><HowToStart /><Footer /></>} />
             </Routes>
