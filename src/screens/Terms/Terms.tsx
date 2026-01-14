@@ -1,6 +1,6 @@
-import { PageSection } from "../../components/shared/PageSection";
+
 import { motion } from "motion/react";
-import { Shield, FileText, Users, CreditCard, Lock, Scale, AlertCircle, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
+import { Shield, FileText, Users, CreditCard, Lock, Scale, AlertCircle, CheckCircle } from "lucide-react";
 
 const sections = [
     {
@@ -82,156 +82,175 @@ const sections = [
 
 export const Terms = () => {
     return (
-        <main className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] overflow-x-hidden">
+        <main className="bg-[#1a1f3a] overflow-x-hidden">
             {/* Hero Section */}
-            <section className="relative pt-[96px] lg:pt-6 pb-12 lg:pb-16 flex items-center justify-center overflow-hidden">
-                {/* Animated background elements */}
-                <div className="absolute inset-0 overflow-hidden z-0">
-                    <div className="absolute top-20 left-10 w-72 h-72 bg-cyan-500/20 rounded-full blur-3xl animate-pulse" />
-                    <div className="absolute bottom-20 right-10 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl animate-pulse delay-700" />
+            <section className="relative pt-[120px] pb-20 lg:pt-32 lg:pb-24 overflow-hidden">
+                {/* Dynamic Background */}
+                <div className="absolute inset-0 pointer-events-none">
+                     <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[100px] animate-pulse" />
+                     <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[100px] animate-pulse delay-1000" />
+                     <div className="absolute top-[20%] right-[10%] w-72 h-72 bg-pink-500/10 rounded-full blur-[80px]" />
                 </div>
 
-                <div className="relative z-20 text-center px-8 max-w-5xl mx-auto">
+                <div className="relative z-10 container mx-auto px-6 text-center">
                     <motion.div
-                        initial={{ opacity: 0, scale: 0.5 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        transition={{ duration: 0.5 }}
-                        className="inline-block mb-6"
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
                     >
-                        <div className="px-6 py-2 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-full border border-cyan-500/30">
-                            <span className="[font-family:'Poppins',Helvetica] text-cyan-400 font-semibold text-sm">📋 Legal</span>
-                        </div>
+                        <Shield className="w-4 h-4 text-cyan-400" />
+                        <span className="text-sm font-medium text-cyan-400 tracking-wide uppercase">Legal Documentation</span>
                     </motion.div>
 
                     <motion.h1
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-6xl mb-6 leading-tight"
+                        transition={{ delay: 0.2, duration: 0.6 }}
+                        className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 tracking-tight"
                     >
-                        Terms & Conditions
+                        Terms & <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Conditions</span>
                     </motion.h1>
+
                     <motion.p
                         initial={{ opacity: 0, y: 20 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ delay: 0.3 }}
-                        className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg lg:text-xl max-w-3xl mx-auto leading-relaxed"
+                        transition={{ delay: 0.3, duration: 0.6 }}
+                        className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed"
                     >
-                        Please read these terms and conditions carefully before using our services. Last updated: January 11, 2026.
+                        Please read these terms carefully before using our services. They define the rules and regulations for the use of Sofast Tech's Website and Services.
+                        <br/>
+                        <span className="text-sm text-gray-400 block mt-4">Last updated: January 11, 2026</span>
                     </motion.p>
                 </div>
             </section>
 
-            {/* Introduction */}
-            <PageSection backgroundColor="bg-white">
-                <div className="max-w-4xl mx-auto">
+            {/* Main Content */}
+            <div className="relative z-10 bg-white rounded-t-[40px] lg:rounded-t-[60px] px-6 py-16 lg:py-24 shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.3)]">
+                <div className="container mx-auto max-w-6xl">
+                    
+                    {/* Intro Card */}
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="bg-gradient-to-br from-cyan-50 to-purple-50 rounded-3xl p-8 lg:p-10 border border-cyan-500/20 mb-12"
+                        className="bg-gradient-to-r from-cyan-50 to-purple-50 rounded-3xl p-8 lg:p-12 mb-16 text-center border border-cyan-100"
                     >
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-700 text-lg leading-relaxed">
-                            These Terms and Conditions ("Terms") govern your use of Sofast Tech's services and website. By accessing or using our services, you agree to be bound by these Terms. If you disagree with any part of these Terms, you may not access our services.
+                        <p className="text-lg md:text-xl text-gray-700 leading-relaxed font-medium">
+                            &quot;By accessing or using our services, you agree to be bound by these Terms. If you disagree with any part of these Terms, you may not access our services.&quot;
                         </p>
                     </motion.div>
 
-                    {/* Sections */}
-                    <div className="space-y-12">
+                    {/* Fun Grid Layout */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
                         {sections.map((section, index) => (
                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group"
+                                className={`group relative bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:border-cyan-200 transition-all duration-300 ${section.subsections ? 'md:col-span-2' : ''}`}
                             >
-                                <div className="flex items-start gap-4 mb-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                                        <section.icon className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl">
+                                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                                    <section.icon className="w-24 h-24" />
+                                </div>
+
+                                <div className="flex flex-col h-full">
+                                    <div className="flex items-center gap-4 mb-6">
+                                        <div className="w-14 h-14 rounded-2xl bg-cyan-50 group-hover:bg-cyan-100 flex items-center justify-center flex-shrink-0 transition-colors duration-300">
+                                            <section.icon className="w-7 h-7 text-cyan-600 group-hover:text-cyan-700 transition-colors" />
+                                        </div>
+                                        <h2 className="text-2xl font-bold text-gray-900 group-hover:text-cyan-900 transition-colors">
                                             {index + 1}. {section.title}
                                         </h2>
                                     </div>
-                                </div>
 
-                                <div className="ml-16 space-y-4">
-                                    {section.content && (
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                            {section.content}
-                                        </p>
-                                    )}
+                                    <div className="space-y-4 flex-grow">
+                                        {section.content && (
+                                            <p className="text-gray-600 leading-relaxed">
+                                                {section.content}
+                                            </p>
+                                        )}
 
-                                    {section.points && (
-                                        <ul className="space-y-3">
-                                            {section.points.map((point, idx) => (
-                                                <li key={idx} className="flex items-start gap-3 group/item">
-                                                    <CheckCircle className="w-5 h-5 text-cyan-500 mt-0.5 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                                                    <span className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                                        {point}
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
+                                        {section.points && (
+                                            <ul className="space-y-3 mt-4">
+                                                {section.points.map((point, idx) => (
+                                                    <li key={idx} className="flex items-start gap-3">
+                                                        <div className="mt-1 w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center flex-shrink-0 text-xs">✓</div>
+                                                        <span className="text-gray-600 font-medium">{point}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
 
-                                    {section.subsections && (
-                                        <div className="space-y-6 mt-6">
-                                            {section.subsections.map((sub, idx) => (
-                                                <div key={idx} className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border border-gray-200">
-                                                    <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-xl mb-3">
-                                                        {sub.title}
-                                                    </h3>
-                                                    <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                                        {sub.content}
-                                                    </p>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    )}
+                                        {section.subsections && (
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                                                {section.subsections.map((sub, idx) => (
+                                                    <div key={idx} className="bg-gray-50 rounded-2xl p-6 border border-gray-100 group-hover:bg-white/80 transition-colors">
+                                                        <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                                                            {sub.title}
+                                                        </h3>
+                                                        <p className="text-gray-600 text-sm leading-relaxed">
+                                                            {sub.content}
+                                                        </p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </motion.div>
                         ))}
+                    </div>
 
-                        {/* Additional Sections */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="border-t border-gray-200 pt-12"
-                        >
-                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl mb-6">
-                                8. Termination
+                    {/* Termination Section - Full Width Feature */}
+                     <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        className="bg-[#1a1f3a] rounded-3xl p-8 lg:p-12 mb-16 text-white relative overflow-hidden"
+                    >
+                         <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl" />
+                         <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
+
+                         <div className="relative z-10">
+                            <h2 className="text-3xl font-bold mb-8 flex items-center gap-3">
+                                <span className="text-cyan-400">8.</span> Termination
                             </h2>
-                            <div className="ml-0 lg:ml-6 space-y-4">
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                    Either party may terminate services under the following conditions:
-                                </p>
-                                <ul className="space-y-3">
-                                    {[
-                                        "For convenience with written notice as specified in the service agreement",
-                                        "For cause if the other party breaches material terms and fails to cure within 30 days",
-                                        "Immediately if the other party becomes insolvent or files for bankruptcy"
-                                    ].map((point, idx) => (
-                                        <li key={idx} className="flex items-start gap-3">
-                                            <CheckCircle className="w-5 h-5 text-cyan-500 mt-0.5 flex-shrink-0" />
-                                            <span className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                                {point}
-                                            </span>
-                                        </li>
-                                    ))}
-                                </ul>
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed mt-4">
-                                    Upon termination, you must pay for all services rendered up to the termination date.
-                                </p>
+                            
+                            <div className="grid md:grid-cols-2 gap-8 items-center">
+                                <div>
+                                    <p className="text-gray-300 mb-6 text-lg">
+                                        Either party may terminate services under the following conditions:
+                                    </p>
+                                    <ul className="space-y-4">
+                                        {[
+                                            "For convenience with written notice as specified in the service agreement",
+                                            "For cause if the other party breaches material terms and fails to cure within 30 days",
+                                            "Immediately if the other party becomes insolvent or files for bankruptcy"
+                                        ].map((point, idx) => (
+                                            <li key={idx} className="flex items-start gap-3">
+                                                <CheckCircle className="w-6 h-6 text-cyan-400 flex-shrink-0" />
+                                                <span className="text-gray-200">{point}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                                <div className="bg-white/5 rounded-2xl p-6 border border-white/10 backdrop-blur-sm">
+                                    <AlertCircle className="w-10 h-10 text-yellow-400 mb-4" />
+                                    <p className="text-white font-medium">Important Note</p>
+                                    <p className="text-gray-400 text-sm mt-2">
+                                        Upon termination, you must pay for all services rendered up to the termination date. We believe in fair and transparent exit processes.
+                                    </p>
+                                </div>
                             </div>
-                        </motion.div>
+                         </div>
+                    </motion.div>
 
-                        {/* Dispute Resolution & Governing Law */}
-                        {[
+                    {/* Legal Columns: Dispute, Governing, Changes */}
+                    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-20">
+                         {[
                             {
                                 num: 9,
                                 title: "Dispute Resolution",
@@ -248,68 +267,27 @@ export const Terms = () => {
                                 content: "We reserve the right to modify these Terms at any time. We will notify you of any changes by posting the new Terms on this page and updating the \"Last updated\" date. Your continued use of services after such modifications constitutes acceptance of the updated Terms."
                             }
                         ].map((section, index) => (
-                            <motion.div
+                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
-                                className="border-t border-gray-200 pt-12"
+                                transition={{ delay: index * 0.1 }}
+                                className="bg-gray-50 rounded-3xl p-8 border border-gray-100 hover:bg-white hover:shadow-lg transition-all duration-300"
                             >
-                                <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl mb-4">
-                                    {section.num}. {section.title}
-                                </h2>
-                                <p className="ml-0 lg:ml-6 [font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
+                                <span className="text-4xl font-bold text-gray-200 mb-4 block">{section.num}</span>
+                                <h3 className="text-xl font-bold text-gray-900 mb-4">{section.title}</h3>
+                                <p className="text-gray-600 text-sm leading-relaxed">
                                     {section.content}
                                 </p>
                             </motion.div>
                         ))}
-
-                        {/* Contact Information */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="border-t border-gray-200 pt-12"
-                        >
-                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl mb-6">
-                                12. Contact Information
-                            </h2>
-                            <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed mb-6">
-                                For questions about these Terms, please contact us:
-                            </p>
-                            <div className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] rounded-3xl p-8 text-white space-y-4 shadow-2xl border border-cyan-500/20">
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                                        <Mail className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-sm">Email</p>
-                                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg">legal@sofasttech.com</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center flex-shrink-0">
-                                        <Phone className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-sm">Phone</p>
-                                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg">+94 713249222</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                                        <MapPin className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-sm">Address</p>
-                                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg">Level 35, World Trade Center, Colombo 01, Sri Lanka</p>
-                                    </div>
-                                </div>
-                            </div>
-                        </motion.div>
                     </div>
+
+
+
                 </div>
-            </PageSection>
+            </div>
         </main>
     );
 };
