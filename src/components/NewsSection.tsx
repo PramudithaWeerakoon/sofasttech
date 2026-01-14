@@ -54,7 +54,7 @@ export const NewsSection = () => {
                             Expert Tech Insights & Updates
                         </h2>
                     </div>
-                    <button className="hidden lg:block bg-gradient-to-r from-[#00d4ff] to-[#0096c7] hover:from-[#00b4d8] hover:to-[#0077a8] text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
+                    <button className="hidden lg:block bg-gradient-to-r from-[#00d4ff] to-[#0096c7] hover:from-[#00b4d8] hover:to-[#0077a8] text-white font-semibold px-8 py-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
                         VIEW ALL INSIGHTS
                     </button>
                 </motion.div>
@@ -144,7 +144,7 @@ export const NewsSection = () => {
                     transition={{ duration: 0.6, delay: 0.4 }}
                     className="lg:hidden text-center mt-8"
                 >
-                    <button className="bg-gradient-to-r from-[#00d4ff] to-[#0096c7] hover:from-[#00b4d8] hover:to-[#0077a8] text-white font-semibold px-8 py-3 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
+                    <button className="bg-gradient-to-r from-[#00d4ff] to-[#0096c7] hover:from-[#00b4d8] hover:to-[#0077a8] text-white font-semibold px-8 py-3 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105">
                         VIEW ALL INSIGHTS
                     </button>
                 </motion.div>

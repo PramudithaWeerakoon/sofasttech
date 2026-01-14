@@ -55,7 +55,7 @@ export const WhatWeDoSection = () => {
                             PHP Website Development Services
                         </h3>
                         <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-base lg:text-lg leading-relaxed mb-8">
-                            Engitech is the partner of choice for many of the world's leading enterprises, SMEs and technology challengers. We help businesses elevate their value through custom software development, product design, QA and consultancy services.
+                            Sofast Tech is the partner of choice for many of the world's leading enterprises, SMEs and technology challengers. We help businesses elevate their value through custom software development, product design, QA and consultancy services.
                         </p>
                         <button className="flex items-center gap-2 text-[#00d4ff] font-semibold hover:gap-3 transition-all duration-300">
                             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
