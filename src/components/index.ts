@@ -20,6 +20,5 @@ export { ProcessSection } from "./ProcessSection";
 export { CTASection } from "./CTASection";
 export { ClientLogosSection } from "./ClientLogosSection";
 export { WhyChooseModern } from "./WhyChooseModern";
-export { MacbookScrollDemo } from "./MacbookScrollDemo";
 
 
