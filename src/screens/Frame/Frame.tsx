@@ -1,9 +1,4 @@
-import { ArrowRightIcon, ChevronRightIcon } from "lucide-react";
-import { Button } from "../../components/ui/button";
-import { Checkbox } from "../../components/ui/checkbox";
-import { Input } from "../../components/ui/input";
-import { Label } from "../../components/ui/label";
-import { Textarea } from "../../components/ui/textarea";
+
 import {
   Footer,
   EnhancedHero,
@@ -13,7 +8,7 @@ import {
   SecuritySection,
   NewsSection,
   StatsCardsSection,
-  WhyChooseUsSection,
+  // WhyChooseUsSection,
   ClientLogosSection,
   ProcessSection,
   CTASection,
@@ -39,11 +34,14 @@ export const Frame = (): JSX.Element => {
           {/* Hero Section */}
           <EnhancedHero />
 
-          {/* Why Choose Us Section */}
-          <WhyChooseUsSection />
+          {/* Why Choose Us Section - Removed to reduce space */}
+          {/* <WhyChooseUsSection /> */}
 
           {/* Client Logos Section */}
           <ClientLogosSection />
+
+          {/* Services Section */}
+          <ServicesSection />
 
           {/* What We Do Section */}
           <WhatWeDoSection />

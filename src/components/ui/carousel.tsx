@@ -1,93 +1,298 @@
-"use client";
-import React, { useRef } from "react";
-import { motion } from "motion/react";
-import { ArrowRight, ArrowLeft } from "lucide-react";
+"use client"
 
-interface Slide {
-    title: string;
-    button: string;
-    src: string;
-    description?: string;
+import { IconArrowNarrowLeft, IconArrowNarrowRight, IconX } from "@tabler/icons-react"
+import { AnimatePresence, motion } from "motion/react"
+import React, { createContext, useContext, useEffect, useRef, useState } from "react"
+import { cn } from "@/lib/utils"
+// import { useOnClickOutside } from "~/packages/hooks" // Changing this import to the local project path
+import { useOnClickOutside } from "@/hooks/use-on-click-outside"
+
+export interface CarouselProps {
+    items: JSX.Element[]
+    initialScroll?: number
 }
 
-interface CarouselProps {
-    slides: Slide[];
+export interface Card {
+    src: string
+    title: string
+    category: string
+    content: React.ReactNode
 }
 
-export default function Carousel({ slides }: CarouselProps) {
-    const scrollRef = useRef<HTMLDivElement>(null);
+export const CarouselContext = createContext<{
+    onCardClose: (index: number) => void
+    currentIndex: number
+}>({
+    onCardClose: () => {
+        /* default context value */
+    },
+    currentIndex: 0,
+})
 
-    const scroll = (direction: "left" | "right") => {
-        if (scrollRef.current) {
-            const { current } = scrollRef;
-            const scrollAmount = current.clientWidth * 0.8; // Scroll 80% of view width
-            if (direction === "left") {
-                current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-            } else {
-                current.scrollBy({ left: scrollAmount, behavior: "smooth" });
-            }
+export const Carousel = ({ items, initialScroll = 0 }: CarouselProps) => {
+    const carouselRef = React.useRef<HTMLDivElement>(null)
+    const [canScrollLeft, setCanScrollLeft] = React.useState(false)
+    const [canScrollRight, setCanScrollRight] = React.useState(true)
+    const [currentIndex, setCurrentIndex] = useState(0)
+
+    useEffect(() => {
+        if (carouselRef.current) {
+            carouselRef.current.scrollLeft = initialScroll
+            checkScrollability()
         }
-    };
+    }, [initialScroll])
+
+    const checkScrollability = () => {
+        if (carouselRef.current) {
+            const { scrollLeft, scrollWidth, clientWidth } = carouselRef.current
+            setCanScrollLeft(scrollLeft > 0)
+            setCanScrollRight(scrollLeft < scrollWidth - clientWidth)
+        }
+    }
+
+    const scrollLeft = () => {
+        if (carouselRef.current) {
+            carouselRef.current.scrollBy({ left: -300, behavior: "smooth" })
+        }
+    }
+
+    const scrollRight = () => {
+        if (carouselRef.current) {
+            carouselRef.current.scrollBy({ left: 300, behavior: "smooth" })
+        }
+    }
+
+    const handleCardClose = (index: number) => {
+        if (carouselRef.current) {
+            const cardWidth = isMobile() ? 160 : 224 // (w-40 = 160px, md:w-56 = 224px)
+            const gap = isMobile() ? 4 : 8
+            const scrollPosition = (cardWidth + gap) * (index + 1)
+            carouselRef.current.scrollTo({
+                left: scrollPosition,
+                behavior: "smooth",
+            })
+            setCurrentIndex(index)
+        }
+    }
+
+    const isMobile = () => {
+        return window && window.innerWidth < 768
+    }
 
     return (
-        <div className="w-full relative group">
-            {/* Left Arrow */}
-            <button
-                onClick={() => scroll("left")}
-                className="absolute left-2 lg:-left-12 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-[#f2cb00] hover:text-black transition-all opacity-0 group-hover:opacity-100 disabled:cursor-not-allowed"
-                aria-label="Scroll left"
-            >
-                <ArrowLeft className="w-6 h-6" />
-            </button>
+        <CarouselContext.Provider value={{ onCardClose: handleCardClose, currentIndex }}>
+            <div className="relative w-full">
+                <div
+                    className="flex w-full overflow-x-scroll overscroll-x-auto scroll-smooth py-6 [scrollbar-width:none] md:py-10"
+                    onScroll={checkScrollability}
+                    ref={carouselRef}
+                >
+                    <div
+                        className={cn(
+                            "absolute right-0 z-[1000] h-auto w-[5%] overflow-hidden bg-gradient-to-l",
+                        )}
+                    />
 
-            {/* Right Arrow */}
-            <button
-                onClick={() => scroll("right")}
-                className="absolute right-2 lg:-right-12 top-1/2 -translate-y-1/2 z-30 p-3 rounded-full bg-black/50 backdrop-blur-md border border-white/20 text-white hover:bg-[#f2cb00] hover:text-black transition-all opacity-0 group-hover:opacity-100"
-                aria-label="Scroll right"
-            >
-                <ArrowRight className="w-6 h-6" />
-            </button>
-
-            <div
-                ref={scrollRef}
-                className="flex overflow-x-auto gap-6 pb-8 snap-x snap-mandatory scrollbar-hide px-4 lg:px-0 scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-            >
-                {slides.map((slide, index) => (
-                    <motion.div
-                        key={index}
-                        initial={{ opacity: 0, y: 20 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ delay: index * 0.1, duration: 0.5 }}
-                        className="min-w-[280px] sm:min-w-[320px] md:min-w-[350px] lg:min-w-[380px] h-[450px] relative rounded-3xl overflow-hidden snap-center group/card shadow-lg cursor-pointer flex-shrink-0"
+                    <div
+                        className={cn(
+                            "flex flex-row justify-start gap-4 pl-4",
+                            "mx-auto max-w-7xl", // remove max-w-4xl if you want the carousel to span the full width of its container
+                        )}
                     >
-                        <img
-                            src={slide.src}
-                            alt={slide.title}
-                            className="w-full h-full object-cover transition-transform duration-700 group-hover/card:scale-110"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-b from-transparent via-black/20 to-black/90" />
-
-                        <div className="absolute bottom-0 left-0 p-8 w-full">
-                            <span className="inline-block px-3 py-1 bg-[#16205e] text-white text-xs font-bold rounded-full mb-3 shadow-lg border border-white/10">
-                                {slide.title}
-                            </span>
-
-                            {slide.description && (
-                                <h3 className="text-white font-bold text-xl md:text-2xl mb-4 font-['Poppins'] leading-snug group-hover/card:text-[#f2cb00] transition-colors">
-                                    {slide.description}
-                                </h3>
-                            )}
-
-                            <div className="flex items-center text-white/80 text-sm font-semibold group-hover/card:text-white transition-colors">
-                                {slide.button}
-                                <ArrowRight className="ml-2 w-4 h-4 group-hover/card:translate-x-1 transition-transform" />
-                            </div>
-                        </div>
-                    </motion.div>
-                ))}
+                        {items.map((item, index) => (
+                            <motion.div
+                                animate={{
+                                    opacity: 1,
+                                    y: 0,
+                                    transition: {
+                                        duration: 0.5,
+                                        delay: 0.2 * index,
+                                        ease: "easeOut",
+                                        once: true,
+                                    },
+                                }}
+                                className="rounded-3xl last:pr-[5%] md:last:pr-[33%]"
+                                initial={{
+                                    opacity: 0,
+                                    y: 20,
+                                }}
+                                key={`card${index}`}
+                            >
+                                {item}
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+                <div className="mr-10 flex justify-end gap-2">
+                    <button
+                        type="button"
+                        className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
+                        disabled={!canScrollLeft}
+                        onClick={scrollLeft}
+                    >
+                        <IconArrowNarrowLeft className="h-6 w-6 text-gray-500" />
+                    </button>
+                    <button
+                        type="button"
+                        className="relative z-40 flex h-10 w-10 items-center justify-center rounded-full bg-gray-100 disabled:opacity-50"
+                        disabled={!canScrollRight}
+                        onClick={scrollRight}
+                    >
+                        <IconArrowNarrowRight className="h-6 w-6 text-gray-500" />
+                    </button>
+                </div>
             </div>
-        </div>
-    );
+        </CarouselContext.Provider>
+    )
+}
+
+export interface CardProps {
+    card: Card
+    index: number
+    layout?: boolean
+}
+
+export const Card = ({ card, index, layout = false }: CardProps) => {
+    const [open, setOpen] = useState(false)
+    const containerRef = useRef<HTMLDivElement>(null)
+    const { onCardClose, currentIndex: _currentIndex } = useContext(CarouselContext)
+
+    useEffect(() => {
+        function onKeyDown(event: KeyboardEvent) {
+            if (event.key === "Escape") {
+                handleClose()
+            }
+        }
+
+        if (open) {
+            document.body.style.overflow = "hidden"
+        } else {
+            document.body.style.overflow = "auto"
+        }
+
+        window.addEventListener("keydown", onKeyDown)
+        return () => window.removeEventListener("keydown", onKeyDown)
+    }, [open])
+
+    useOnClickOutside(containerRef as React.RefObject<HTMLElement>, () => handleClose())
+
+    const handleOpen = () => {
+        setOpen(true)
+    }
+
+    const handleClose = () => {
+        setOpen(false)
+        onCardClose(index)
+    }
+
+    return (
+        <>
+            <AnimatePresence>
+                {open && (
+                    <div className="fixed inset-0 z-50 h-screen overflow-auto">
+                        <motion.div
+                            animate={{ opacity: 1 }}
+                            className="fixed inset-0 h-full w-full bg-black/80 backdrop-blur-lg"
+                            exit={{ opacity: 0 }}
+                            initial={{ opacity: 0 }}
+                        />
+                        <motion.div
+                            animate={{ opacity: 1 }}
+                            className="relative z-[60] mx-auto my-10 h-fit max-w-5xl rounded-3xl bg-white p-4 font-sans md:p-10 dark:bg-neutral-900"
+                            exit={{ opacity: 0 }}
+                            initial={{ opacity: 0 }}
+                            layoutId={layout ? `card-${card.title}` : undefined}
+                            ref={containerRef}
+                        >
+                            <button
+                                type="button"
+                                className="sticky top-4 right-0 ml-auto flex h-8 w-8 items-center justify-center rounded-full bg-black dark:bg-white"
+                                onClick={handleClose}
+                            >
+                                <IconX className="h-6 w-6 text-neutral-100 dark:text-neutral-900" />
+                            </button>
+                            <motion.p
+                                className="text-base font-medium text-black dark:text-white"
+                                layoutId={layout ? `category-${card.title}` : undefined}
+                            >
+                                {card.category}
+                            </motion.p>
+                            <motion.p
+                                className="mt-4 text-2xl font-semibold text-neutral-700 md:text-5xl dark:text-white"
+                                layoutId={layout ? `title-${card.title}` : undefined}
+                            >
+                                {card.title}
+                            </motion.p>
+                            <div className="py-10">{card.content}</div>
+                        </motion.div>
+                    </div>
+                )}
+            </AnimatePresence>
+            <motion.button
+                className="relative z-10 flex h-48 w-40 flex-col items-start justify-start overflow-hidden rounded-3xl bg-gray-100 md:h-64 md:w-56 dark:bg-neutral-900"
+                layoutId={layout ? `card-${card.title}` : undefined}
+                onClick={handleOpen}
+            >
+                <div className="pointer-events-none absolute inset-x-0 top-0 z-30 h-full bg-gradient-to-b from-black/50 via-transparent to-transparent" />
+                <div className="relative z-40 p-4 md:p-6">
+                    <motion.p
+                        className="text-left font-sans text-xs font-medium text-white md:text-sm"
+                        layoutId={layout ? `category-${card.category}` : undefined}
+                    >
+                        {card.category}
+                    </motion.p>
+                    <motion.p
+                        className="mt-1 max-w-xs text-left font-sans text-sm font-semibold [text-wrap:balance] text-white md:text-lg"
+                        layoutId={layout ? `title-${card.title}` : undefined}
+                    >
+                        {card.title}
+                    </motion.p>
+                </div>
+                <BlurImage
+                    alt={card.title}
+                    className="absolute inset-0 z-10 object-cover"
+                    fill
+                    src={card.src}
+                />
+            </motion.button>
+        </>
+    )
+}
+
+export interface BlurImageProps {
+    src: string
+    alt?: string
+    className?: string
+    fill?: boolean
+    width?: number
+    height?: number
+}
+
+export const BlurImage = ({
+    height,
+    width,
+    src,
+    className,
+    alt,
+    fill,
+    ...rest
+}: BlurImageProps) => {
+    const [isLoading, setLoading] = useState(true)
+    return (
+        <img
+            alt={alt ? alt : "Background of a beautiful view"}
+            className={cn(
+                "h-full w-full transition duration-300",
+                isLoading ? "blur-sm" : "blur-0",
+                className,
+            )}
+            decoding="async"
+            height={height}
+            loading="lazy"
+            onLoad={() => setLoading(false)}
+            src={src}
+            width={width}
+            {...rest}
+        />
+    )
 }

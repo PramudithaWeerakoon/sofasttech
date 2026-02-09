@@ -32,7 +32,7 @@ export const Navbar = () => {
     return (
         <div className={isHome ? "absolute top-0 left-0 right-0 z-[100]" : ""}>
             {/* Top Bar */}
-            <div className={`hidden lg:block py-2 text-white transition-colors duration-300 ${isHome ? 'bg-transparent' : 'bg-[#1a1f3a]'
+            <div className={`hidden lg:block py-2 transition-colors duration-300 ${isHome ? 'bg-transparent text-white' : 'bg-[#1a1f3a] text-white'
                 }`}>
                 <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 flex items-center justify-between">
                     {/* Left - Contact Info */}
@@ -50,10 +50,10 @@ export const Navbar = () => {
                     {/* Right - Social & CTA */}
                     <div className="flex items-center gap-4">
                         <span className="text-sm">We are creative, ambitious and ready for challenges!</span>
-                        <a href="#" className="text-[#00d4ff] hover:text-white transition-colors text-sm font-semibold">
+                        <a href="#" className={`text-[#00d4ff] transition-colors text-sm font-semibold ${isHome ? 'hover:text-[#0056D2]' : 'hover:text-white'}`}>
                             Hire Us
                         </a>
-                        <div className="flex items-center gap-3 ml-4 border-l border-white/20 pl-4">
+                        <div className={`flex items-center gap-3 ml-4 border-l pl-4 ${isHome ? 'border-white/20' : 'border-white/20'}`}>
                             <a href="#" className="hover:text-[#00d4ff] transition-colors">
                                 <Facebook className="w-4 h-4" />
                             </a>
@@ -88,13 +88,13 @@ export const Navbar = () => {
 
                     {/* Desktop Navigation */}
                     <nav className="hidden md:flex items-center gap-6 lg:gap-8">
-                        <Link to="/" className="text-white hover:text-[#00d4ff] font-medium transition-colors relative group">
+                        <Link to="/" className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors relative group`}>
                             Home
                             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
                         </Link>
 
                         <div className="relative group">
-                            <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
+                            <button className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1`}>
                                 Company <ChevronDown className="w-4 h-4" />
                             </button>
                             <div className="absolute top-full left-0 mt-0 w-60 bg-[#1a1f3a]/40 backdrop-blur-xl border-t-4 border-[#00d4ff] shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999] rounded-b-lg">
@@ -113,7 +113,7 @@ export const Navbar = () => {
                         </div>
 
                         <div className="relative group">
-                            <button className="text-white hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1">
+                            <button className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors flex items-center gap-1`}>
                                 Services <ChevronDown className="w-4 h-4" />
                             </button>
                             <div className="absolute top-full left-0 mt-0 w-72 bg-[#1a1f3a]/40 backdrop-blur-xl border-t-4 border-[#00d4ff] shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-[9999] rounded-b-lg">
@@ -130,12 +130,12 @@ export const Navbar = () => {
                                 </div>
                             </div>
                         </div>
-                        <Link to="/blog" className="text-white hover:text-[#00d4ff] font-medium transition-colors relative group">
+                        <Link to="/blog" className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors relative group`}>
                             Blog
                             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
                         </Link>
 
-                        <Link to="/contact" className="text-white hover:text-[#00d4ff] font-medium transition-colors relative group">
+                        <Link to="/contact" className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors relative group`}>
                             Contact
                             <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
                         </Link>
@@ -146,16 +146,16 @@ export const Navbar = () => {
                     <div className="hidden md:flex items-center gap-4 lg:gap-6">
 
 
-                        <div className="h-8 w-px bg-white/20"></div>
+                        <div className={`h-8 w-px ${isHome ? 'bg-white/20' : 'bg-white/20'}`}></div>
 
                         <div className="flex flex-col">
-                            <span className="text-white/60 text-xs">Have Any Questions?</span>
-                            <a href="tel:+18004564923" className="text-white font-semibold hover:text-[#00d4ff] transition-colors">
+                            <span className={`${isHome ? 'text-white/60' : 'text-white/60'} text-xs`}>Have Any Questions?</span>
+                            <a href="tel:+18004564923" className={`${isHome ? 'text-white' : 'text-white'} font-semibold hover:text-[#00d4ff] transition-colors`}>
                                 +1-800-456-4923
                             </a>
                         </div>
 
-                        <button className="bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-semibold px-6 py-3 rounded-none transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <button className="bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
                             FREE QUOTE
                         </button>
                     </div>

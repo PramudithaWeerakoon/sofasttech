@@ -1,8 +1,20 @@
 import { Code2, Settings, Shield, Smartphone } from "lucide-react";
+import { Terminal, TypingAnimation, AnimatedSpan } from "@/components/ui/terminal";
+
+import { useState, useEffect } from "react";
 
 export const WhatWeDoSection = () => {
+    const [key, setKey] = useState(0);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setKey((prev) => prev + 1);
+        }, 8000);
+        return () => clearInterval(interval);
+    }, []);
+
     return (
-        <section className="relative py-20 lg:py-28 bg-[rgb(33,31,59)] overflow-hidden">
+        <section className="relative py-20 lg:py-28 bg-[rgb(33,31,59)] overflow-hidden rounded-[2.5rem] mx-4 lg:mx-8 my-8">
             {/* Background effects */}
             <div className="absolute inset-0 opacity-5">
                 <div className="absolute top-0 left-0 w-96 h-96 bg-[#6a5acd] rounded-full blur-3xl" />
@@ -65,19 +77,39 @@ export const WhatWeDoSection = () => {
                         </button>
                     </div>
 
-                    {/* Right Side - Image */}
-                    <div className="relative">
-                        {/* Decorative Gradient Square */}
-                        <div className="absolute -top-12 -right-12 w-full h-full bg-gradient-to-br from-[#00d4ff]/70 via-[#00b4d8]/60 to-transparent rounded-none z-0"></div>
-
-                        <div className="relative rounded-none overflow-hidden shadow-2xl z-10">
-                            {/* Image */}
-                            <img
-                                src="/hero_images/team.png"
-                                alt="Team collaboration"
-                                className="w-full h-auto object-cover"
-                            />
-                        </div>
+                    {/* Right Side - Terminal Effect */}
+                    <div className="relative flex items-center justify-center w-full">
+                        <Terminal
+                            key={key}
+                            className="bg-zinc-950 text-zinc-100 border-zinc-800 shadow-2xl w-full max-w-2xl h-[500px] max-h-[600px]"
+                        >
+                            <TypingAnimation delay={0} className="text-lg">$ npm create next-app@latest</TypingAnimation>
+                            <AnimatedSpan delay={1500} className="text-zinc-400 text-lg">
+                                Creating a new Next.js app...
+                            </AnimatedSpan>
+                            <AnimatedSpan delay={2000} className="text-zinc-400 text-lg">
+                                Installing dependencies:
+                            </AnimatedSpan>
+                            <AnimatedSpan delay={2500} className="text-lg">
+                                <span className="text-green-400">✓</span> react
+                            </AnimatedSpan>
+                            <AnimatedSpan delay={2800} className="text-lg">
+                                <span className="text-green-400">✓</span> react-dom
+                            </AnimatedSpan>
+                            <AnimatedSpan delay={3100} className="text-lg">
+                                <span className="text-green-400">✓</span> next
+                            </AnimatedSpan>
+                            <AnimatedSpan delay={3400} className="text-lg">
+                                <span className="text-green-400">✓</span> typescript
+                            </AnimatedSpan>
+                            <AnimatedSpan delay={4000} className="text-green-400 text-lg">
+                                Success! Created my-app
+                            </AnimatedSpan>
+                            <TypingAnimation delay={4500} className="text-lg">$ cd my-app && npm run dev</TypingAnimation>
+                            <AnimatedSpan delay={5500} className="text-blue-400 text-lg">
+                                ▲ Next.js 14.0.0
+                            </AnimatedSpan>
+                        </Terminal>
                     </div>
                 </div>
             </div>

@@ -1,69 +1,55 @@
-import { PlayIcon } from "lucide-react";
+
+
+import { StarfieldBackground } from "./ui/starfield-background";
 
 export const EnhancedHero = () => {
     return (
-        <section className="relative pt-[92px] lg:pt-0 min-h-[100vh] flex items-center bg-[#1a1f3a] overflow-visible pb-32 md:pb-40">
-            {/* Background Image */}
-            <div className="absolute inset-0 opacity-100">
-                <img
-                    src="/home9-bg-1.png"
-                    alt="Background"
-                    className="w-full h-full object-cover"
-                />
-            </div>
+        <StarfieldBackground className="relative pt-[92px] lg:pt-32 min-h-[90vh] flex items-center overflow-visible pb-20">
+            <div className="container mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
 
+                    {/* Left content - Image */}
+                    <div className="relative flex justify-center lg:justify-start order-2 lg:order-1">
+                        <div className="relative w-full max-w-[600px] aspect-square">
+                            {/* Abstract Shape/Mask placeholder - using rounded-full for now to mimic the circle */}
+                            <div className="absolute inset-0 bg-blue-500/20 rounded-full opacity-0 transform -translate-x-10 scale-95"></div>
+                            {/* Main Image */}
+                            <div className="relative rounded-full overflow-hidden border-8 border-white/10 shadow-2xl w-full h-full">
+                                <img
+                                    src="/hero.jpg"
+                                    alt="Sofat Tech Team"
+                                    className="w-full h-full object-cover"
+                                />
+                            </div>
+                        </div>
+                    </div>
 
-
-
-
-            <div className="relative z-[5] px-8 lg:px-16 xl:px-24 2xl:px-32 w-full py-16">
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center max-w-7xl mx-auto mt-32">
-                    {/* Left content */}
-                    <div className="text-left">
-                        <p className="text-white/60 text-sm lg:text-base mb-4 tracking-wider">
-                            // FOR OVER 15 YEARS. FOR MILLIONS OF USERS
-                        </p>
-
-                        <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl xl:text-6xl tracking-tight leading-tight mb-6">
-                            Custom Software
+                    {/* Right content - Text */}
+                    <div className="text-left order-1 lg:order-2">
+                        <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-7xl tracking-tight leading-[1.1] mb-6">
+                            Sofat Tech
                             <br />
-                            <span className="text-white">
-                                Development
+                            <span className="text-blue-400">
+                                built for global business
                             </span>
                         </h1>
 
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-base lg:text-lg leading-relaxed mb-8 max-w-xl">
-                            We are 100+ professional software engineers with more than 10 years of experience in delivering superior products.
+                        <p className="[font-family:'Poppins',Helvetica] font-normal text-slate-300 text-lg lg:text-xl leading-relaxed mb-10 max-w-xl">
+                            Powerful automation, deep expertise, and continuous compliance are built into every solution to keep you aligned, adaptive, and audit ready.
                         </p>
 
-                        {/* Video Showcase Button */}
-                        <button className="group flex items-center gap-4 transition-all duration-300 hover:gap-6">
-                            <div className="relative">
-                                <div className="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-lg group-hover:shadow-2xl transition-all duration-300">
-                                    <PlayIcon className="w-6 h-6 text-[#1a1f3a] ml-1" fill="currentColor" />
-                                </div>
-                                <div className="absolute inset-0 rounded-full bg-white animate-ping opacity-20"></div>
-                            </div>
-                            <span className="[font-family:'Poppins',Helvetica] font-semibold text-white text-base uppercase tracking-wider">
-                                Video Showcase
-                            </span>
-                        </button>
+                        <div className="flex flex-col sm:flex-row gap-4">
+                            <button className="px-8 py-4 bg-[#0056D2] hover:bg-[#0044A8] text-white rounded-full font-semibold text-base transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                                Start your journey now
+                            </button>
+                            <button className="px-8 py-4 bg-transparent border-2 border-white/20 text-white hover:bg-white hover:text-[#0056D2] rounded-full font-semibold text-base transition-all duration-300">
+                                Book a demo
+                            </button>
+                        </div>
                     </div>
 
-
-                    {/* Right content */}
-                    <div className="relative flex justify-center lg:justify-end">
-                        <img
-                            src="/home16-image1.png"
-                            alt="Hero Image"
-                            className="w-full max-w-8xl scale-125 h-auto object-contain"
-                        />
-                    </div>
                 </div>
-
-                {/* Service Cards at bottom */}
-
             </div>
-        </section>
+        </StarfieldBackground>
     );
 };
