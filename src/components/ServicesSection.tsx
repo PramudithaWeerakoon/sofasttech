@@ -117,22 +117,28 @@ export const ServicesSection = () => {
                 </div>
 
                 {/* Technology Partners Section */}
-                <div className="mt-10 pt-8 relative">
-                    {/* Gradient Background */}
-                    <div className="absolute inset-0 bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] rounded-3xl -mx-4 lg:-mx-8 px-8"></div>
-
-                    {/* Animated background elements */}
-                    <div className="absolute inset-0 opacity-10 rounded-3xl overflow-hidden">
-                        <div className="absolute top-10 left-20 w-64 h-64 bg-[#00d4ff] rounded-full blur-3xl animate-pulse"></div>
-                        <div className="absolute bottom-10 right-20 w-80 h-80 bg-[#6a5acd] rounded-full blur-3xl animate-pulse delay-1000"></div>
+                <div className="mt-20 pt-16 pb-10 relative rounded-[3rem] overflow-hidden">
+                    {/* Background Pattern */}
+                    <div className="absolute inset-0 bg-[#f8f9fa]">
+                        <div className="absolute inset-0 opacity-[0.03]" style={{
+                            backgroundImage: `radial-gradient(#6a5acd 1px, transparent 1px)`,
+                            backgroundSize: '32px 32px'
+                        }}></div>
                     </div>
 
-                    <div className="relative z-10 py-6">
-                        <div className="text-center mb-12">
-                            <h3 className="[font-family:'Poppins',Helvetica] font-bold text-white text-2xl lg:text-3xl mb-3">
+                    {/* Decorative Elements */}
+                    <div className="absolute top-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#6a5acd]/20 to-transparent"></div>
+                    <div className="absolute bottom-0 left-0 w-full h-px bg-gradient-to-r from-transparent via-[#6a5acd]/20 to-transparent"></div>
+
+                    <div className="relative z-10">
+                        <div className="text-center mb-16">
+                            <p className="text-[#6a5acd] font-semibold text-sm tracking-wider uppercase mb-4">
+                                // OUR STACK
+                            </p>
+                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#0B1B35] text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-6">
                                 Technology Partners
-                            </h3>
-                            <p className="text-gray-400 text-sm">
+                            </h2>
+                            <p className="text-slate-600 font-medium text-lg leading-relaxed max-w-2xl mx-auto">
                                 Powered by industry-leading platforms and tools
                             </p>
                         </div>
@@ -142,9 +148,9 @@ export const ServicesSection = () => {
                                 return (
                                     <div
                                         key={index}
-                                        className="group relative w-64 h-64 flex-shrink-0"
+                                        className="group relative w-64 h-64 flex-shrink-0 px-4"
                                     >
-                                        <div className="relative bg-white rounded-[2rem] p-6 border-2 border-gray-100 hover:border-gray-200 hover:shadow-xl transition-all duration-300 cursor-pointer overflow-hidden h-full flex flex-col justify-center items-center">
+                                        <div className="relative bg-white rounded-[2rem] p-6 border-2 border-[#6a5acd]/10 hover:border-[#6a5acd] shadow-sm hover:shadow-2xl hover:shadow-[#6a5acd]/20 transition-all duration-500 ease-out hover:-translate-y-2 cursor-pointer overflow-hidden h-full flex flex-col justify-center items-center">
                                             {/* Gradient glow always visible */}
                                             <div className={`absolute inset-0 bg-gradient-to-br ${partner.color} opacity-5 group-hover:opacity-15 transition-opacity duration-300`}></div>
 

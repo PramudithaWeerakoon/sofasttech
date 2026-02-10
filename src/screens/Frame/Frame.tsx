@@ -2,7 +2,6 @@
 import {
   Footer,
   EnhancedHero,
-  TechTrendsSection,
   ServicesSection,
   WhatWeDoSection,
   SecuritySection,
@@ -51,10 +50,9 @@ export const Frame = (): JSX.Element => {
 
 
           {/* Process Section */}
-          <ProcessSection />
 
-          {/* Tech Trends Section */}
-          <TechTrendsSection />
+          {/* Process Section */}
+          <ProcessSection />
 
           {/* Security Section */}
           <SecuritySection />

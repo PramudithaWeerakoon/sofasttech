@@ -10,15 +10,13 @@ export const EnhancedHero = () => {
 
                     {/* Left content - Image */}
                     <div className="relative flex justify-center lg:justify-start order-2 lg:order-1">
-                        <div className="relative w-full max-w-[600px] aspect-square">
-                            {/* Abstract Shape/Mask placeholder - using rounded-full for now to mimic the circle */}
-                            <div className="absolute inset-0 bg-blue-500/20 rounded-full opacity-0 transform -translate-x-10 scale-95"></div>
+                        <div className="relative w-full max-w-[400px] lg:max-w-[450px] flex justify-center items-center -mt-12 lg:-mt-20">
                             {/* Main Image */}
-                            <div className="relative rounded-full overflow-hidden border-8 border-white/10 shadow-2xl w-full h-full">
+                            <div className="relative w-full">
                                 <img
-                                    src="/hero.jpg"
-                                    alt="Sofat Tech Team"
-                                    className="w-full h-full object-cover"
+                                    src="/mascotbg.png"
+                                    alt="Sofast Tech Mascot"
+                                    className="w-full h-auto object-contain drop-shadow-2xl"
                                 />
                             </div>
                         </div>
@@ -27,7 +25,7 @@ export const EnhancedHero = () => {
                     {/* Right content - Text */}
                     <div className="text-left order-1 lg:order-2">
                         <h1 className="[font-family:'Poppins',Helvetica] font-bold text-white text-5xl lg:text-7xl tracking-tight leading-[1.1] mb-6">
-                            Sofat Tech
+                            Sofast Tech
                             <br />
                             <span className="text-blue-400">
                                 built for global business
