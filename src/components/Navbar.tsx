@@ -130,10 +130,6 @@ export const Navbar = () => {
                                 </div>
                             </div>
                         </div>
-                        <Link to="/blog" className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors relative group`}>
-                            Blog
-                            <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-[#00d4ff] group-hover:w-full transition-all duration-300"></span>
-                        </Link>
 
                         <Link to="/contact" className={`${isHome ? 'text-white' : 'text-white'} hover:text-[#00d4ff] font-medium transition-colors relative group`}>
                             Contact
