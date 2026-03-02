@@ -12,10 +12,10 @@ export const ContactUs = () => {
     return (
         <main className="overflow-x-hidden">
             {/* Header Section */}
-            <section className="relative h-[300px] flex items-center overflow-hidden bg-gray-900">
+            <section className="relative h-[300px] flex items-center overflow-hidden bg-slate-900">
                 {/* Background Pattern */}
-                <div className="absolute inset-0">
-                    <img src="/contact-hero-bg.png" alt="Contact Us" className="w-full h-full object-cover opacity-60" />
+                <div className="absolute inset-0 overflow-hidden flex items-center justify-center">
+                    <div className="w-[800px] h-[800px] bg-gradient-to-tr from-indigo-500/20 to-cyan-500/20 blur-[100px] rounded-full absolute" />
                 </div>
 
                 <div className="relative z-10 w-full px-8 lg:px-16 xl:px-24 2xl:px-32 flex flex-col md:flex-row justify-between items-center h-full">
@@ -47,19 +47,19 @@ export const ContactUs = () => {
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start max-w-7xl mx-auto">
                         {/* Left: Info */}
                         <div>
-                            <span className="text-[#1ab3e4] font-bold tracking-widest uppercase text-sm mb-3 block [font-family:'Poppins',Helvetica]">
-                                     // Why Choose Us
+                            <span className="text-indigo-600 font-bold tracking-widest uppercase text-sm mb-3 block [font-family:'Poppins',Helvetica]">
+                                     // Let's Connect
                             </span>
-                            <h2 className="[font-family:'Poppins',Helvetica] font-extrabold text-[#0e1b36] text-3xl lg:text-5xl tracking-tight leading-tight mb-6">
+                            <h2 className="[font-family:'Poppins',Helvetica] font-black text-slate-900 text-4xl lg:text-6xl tracking-tighter leading-tight mb-6">
                                 Let's Start a <br /> Conversation
                             </h2>
-                            <p className="text-gray-500 text-lg leading-relaxed mb-8 [font-family:'Poppins',Helvetica]">
+                            <p className="text-slate-500 text-lg leading-relaxed mb-8 [font-family:'Poppins',Helvetica] font-medium max-w-lg">
                                 Sofast Tech is the partner of choice for many of the world’s leading enterprises, SMEs and technology challengers. We help businesses elevate their value.
                             </p>
 
                             <div className="space-y-8 mt-12">
-                                <div className="flex items-start gap-6 group">
-                                    <div className="flex-shrink-0 w-14 h-14 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[#1a1f3a] group-hover:border-[#00d4ff] group-hover:text-[#00d4ff] transition-colors shadow-sm">
+                                <div className="flex items-start gap-6 group p-6 rounded-3xl border border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-indigo-100 transition-all">
+                                    <div className="flex-shrink-0 w-14 h-14 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-slate-700 group-hover:bg-indigo-500 group-hover:text-white group-hover:border-indigo-500 transition-colors shadow-sm">
                                         <Phone className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -69,8 +69,8 @@ export const ContactUs = () => {
                                     </div>
                                 </div>
 
-                                <div className="flex items-start gap-6 group">
-                                    <div className="flex-shrink-0 w-14 h-14 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[#1a1f3a] group-hover:border-[#00d4ff] group-hover:text-[#00d4ff] transition-colors shadow-sm">
+                                <div className="flex items-start gap-6 group p-6 rounded-3xl border border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-indigo-100 transition-all">
+                                    <div className="flex-shrink-0 w-14 h-14 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-slate-700 group-hover:bg-indigo-500 group-hover:text-white group-hover:border-indigo-500 transition-colors shadow-sm">
                                         <Mail className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -80,8 +80,8 @@ export const ContactUs = () => {
                                     </div>
                                 </div>
 
-                                <div className="flex items-start gap-6 group">
-                                    <div className="flex-shrink-0 w-14 h-14 bg-white border border-gray-200 rounded-full flex items-center justify-center text-[#1a1f3a] group-hover:border-[#00d4ff] group-hover:text-[#00d4ff] transition-colors shadow-sm">
+                                <div className="flex items-start gap-6 group p-6 rounded-3xl border border-slate-100 bg-white shadow-sm hover:shadow-md hover:border-indigo-100 transition-all">
+                                    <div className="flex-shrink-0 w-14 h-14 bg-slate-50 border border-slate-100 rounded-2xl flex items-center justify-center text-slate-700 group-hover:bg-indigo-500 group-hover:text-white group-hover:border-indigo-500 transition-colors shadow-sm">
                                         <MapPin className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -93,33 +93,34 @@ export const ContactUs = () => {
                         </div>
 
                         {/* Right: Form */}
-                        <div className="bg-white p-10 lg:p-12 shadow-xl rounded-sm border-t-4 border-[#00d4ff]">
-                            <form className="space-y-6">
+                        <div className="bg-white p-10 lg:p-12 shadow-[0_20px_50px_-20px_rgba(0,0,0,0.1)] rounded-[2rem] border border-slate-100 relative overflow-hidden">
+                            <div className="absolute top-0 right-0 w-32 h-32 bg-indigo-500/5 blur-3xl rounded-full" />
+                            <form className="relative z-10 space-y-6">
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <Label className="text-gray-700 font-semibold uppercase text-xs tracking-wider [font-family:'Poppins',Helvetica]">First Name *</Label>
-                                        <Input placeholder="John" className="bg-gray-50 border-gray-200 focus:ring-[#00d4ff] focus:border-[#00d4ff] h-12 [font-family:'Poppins',Helvetica]" />
+                                        <Input placeholder="John" className="bg-slate-50 border-slate-200 focus:ring-indigo-500 focus:border-indigo-500 rounded-xl h-12 [font-family:'Poppins',Helvetica]" />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="text-gray-700 font-semibold uppercase text-xs tracking-wider [font-family:'Poppins',Helvetica]">Last Name *</Label>
-                                        <Input placeholder="Doe" className="bg-gray-50 border-gray-200 focus:ring-[#00d4ff] focus:border-[#00d4ff] h-12 [font-family:'Poppins',Helvetica]" />
+                                        <Input placeholder="Doe" className="bg-slate-50 border-slate-200 focus:ring-indigo-500 focus:border-indigo-500 rounded-xl h-12 [font-family:'Poppins',Helvetica]" />
                                     </div>
                                 </div>
 
                                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                     <div className="space-y-2">
                                         <Label className="text-gray-700 font-semibold uppercase text-xs tracking-wider [font-family:'Poppins',Helvetica]">Email *</Label>
-                                        <Input type="email" placeholder="john@example.com" className="bg-gray-50 border-gray-200 focus:ring-[#00d4ff] focus:border-[#00d4ff] h-12 [font-family:'Poppins',Helvetica]" />
+                                        <Input type="email" placeholder="john@example.com" className="bg-slate-50 border-slate-200 focus:ring-indigo-500 focus:border-indigo-500 rounded-xl h-12 [font-family:'Poppins',Helvetica]" />
                                     </div>
                                     <div className="space-y-2">
                                         <Label className="text-gray-700 font-semibold uppercase text-xs tracking-wider [font-family:'Poppins',Helvetica]">Phone</Label>
-                                        <Input placeholder="+1 (555) 123-4567" className="bg-gray-50 border-gray-200 focus:ring-[#00d4ff] focus:border-[#00d4ff] h-12 [font-family:'Poppins',Helvetica]" />
+                                        <Input placeholder="+1 (555) 123-4567" className="bg-slate-50 border-slate-200 focus:ring-indigo-500 focus:border-indigo-500 rounded-xl h-12 [font-family:'Poppins',Helvetica]" />
                                     </div>
                                 </div>
 
                                 <div className="space-y-2">
                                     <Label className="text-gray-700 font-semibold uppercase text-xs tracking-wider [font-family:'Poppins',Helvetica]">Message *</Label>
-                                    <Textarea placeholder="Tell us about your project..." className="bg-gray-50 border-gray-200 focus:ring-[#00d4ff] focus:border-[#00d4ff] min-h-[150px] [font-family:'Poppins',Helvetica]" />
+                                    <Textarea placeholder="Tell us about your project..." className="bg-slate-50 border-slate-200 focus:ring-indigo-500 focus:border-indigo-500 rounded-xl min-h-[150px] [font-family:'Poppins',Helvetica] resize-none" />
                                 </div>
 
                                 <div className="flex items-start gap-3">
@@ -129,7 +130,7 @@ export const ContactUs = () => {
                                     </Label>
                                 </div>
 
-                                <Button className="w-full bg-[#00d4ff] hover:bg-[#00b4d8] text-white py-6 text-sm font-bold uppercase tracking-widest rounded-none shadow-lg hover:shadow-xl transition-all [font-family:'Poppins',Helvetica]">
+                                <Button className="w-full bg-slate-900 hover:bg-slate-800 text-white py-6 text-sm font-bold uppercase tracking-widest rounded-full shadow-lg hover:shadow-xl transition-all [font-family:'Poppins',Helvetica]">
                                     Send Message <Send className="ml-2 w-4 h-4" />
                                 </Button>
                             </form>

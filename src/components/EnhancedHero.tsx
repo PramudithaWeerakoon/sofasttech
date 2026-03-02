@@ -37,10 +37,10 @@ export const EnhancedHero = () => {
                         </p>
 
                         <div className="flex flex-col sm:flex-row gap-4">
-                            <button className="px-8 py-4 bg-[#0056D2] hover:bg-[#0044A8] text-white rounded-full font-semibold text-base transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
+                            <button className="px-8 py-4 bg-[#00d4ff] hover:bg-[#00b8e6] text-[#0e1b36] rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300 shadow-lg hover:shadow-xl transform hover:-translate-y-1">
                                 Start your journey now
                             </button>
-                            <button className="px-8 py-4 bg-transparent border-2 border-white/20 text-white hover:bg-white hover:text-[#0056D2] rounded-full font-semibold text-base transition-all duration-300">
+                            <button className="px-8 py-4 bg-transparent border-2 border-white/20 text-white hover:bg-white hover:text-[#0e1b36] rounded-full font-bold text-sm tracking-widest uppercase transition-all duration-300">
                                 Book a demo
                             </button>
                         </div>

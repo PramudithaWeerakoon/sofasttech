@@ -5,7 +5,6 @@ import {
   ServicesSection,
   WhatWeDoSection,
   SecuritySection,
-  NewsSection,
   StatsCardsSection,
   // WhyChooseUsSection,
   ClientLogosSection,
@@ -58,9 +57,6 @@ export const Frame = (): JSX.Element => {
           <SecuritySection />
 
 
-
-          {/* News Section */}
-          <NewsSection />
 
           {/* CTA Section */}
           <CTASection />

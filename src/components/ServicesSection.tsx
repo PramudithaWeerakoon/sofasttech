@@ -44,7 +44,7 @@ const services = [
 ];
 
 
-import { Cloud, Database, Box, Boxes, Server, ArrowRightCircle } from "lucide-react";
+import { Cloud, Database, Box, Boxes, Server } from "lucide-react";
 import { Carousel } from "@/components/ui/carousel";
 
 const partners = [
@@ -62,10 +62,10 @@ export const ServicesSection = () => {
             <div className="container mx-auto px-4 sm:px-6 lg:px-8">
                 {/* Section Header */}
                 <div className="text-center mb-16">
-                    <p className="text-[#6a5acd] font-semibold text-sm tracking-wider uppercase mb-4">
+                    <p className="text-[#00d4ff] font-bold text-sm tracking-widest uppercase mb-3">
                         // OUR SERVICES
                     </p>
-                    <h2 className="[font-family:'Poppins',Helvetica] font-bold text-[#0B1B35] text-3xl lg:text-4xl xl:text-5xl tracking-tight leading-tight mb-4">
+                    <h2 className="[font-family:'Poppins',Helvetica] font-extrabold text-[#0e1b36] text-4xl lg:text-5xl leading-tight mb-4">
                         We Offer a Wide
                         <br />
                         Variety of IT Services
@@ -77,41 +77,31 @@ export const ServicesSection = () => {
                     {services.map((service, index) => (
                         <div
                             key={index}
-                            className="group flex flex-col justify-between bg-white rounded-[2rem] p-8 border-[3px] border-gray-200 hover:border-[#82C91E] transition-all duration-300 hover:shadow-xl cursor-pointer"
+                            className="group flex flex-col justify-between bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:border-[#00d4ff]/30 hover:shadow-xl transition-all duration-300 cursor-pointer relative overflow-hidden"
                         >
-                            <div>
+                            <div className="relative z-10">
                                 {/* Header: Icon + Label */}
                                 <div className="flex items-center gap-3 mb-6">
-                                    <span className="text-2xl">{service.icon}</span>
-                                    <span className="font-bold text-gray-500 text-sm tracking-wide uppercase">
+                                    <span className="text-3xl">{service.icon}</span>
+                                    <span className="font-bold text-gray-500 text-sm tracking-widest uppercase">
                                         {service.label}
                                     </span>
                                 </div>
 
                                 {/* Title */}
-                                <h3 className="[font-family:'Poppins',Helvetica] font-bold text-[#0B1B35] text-2xl lg:text-3xl mb-8 leading-tight">
+                                <h3 className="[font-family:'Poppins',Helvetica] font-extrabold text-[#0e1b36] text-2xl lg:text-3xl mb-6 leading-tight group-hover:text-[#00d4ff] transition-colors duration-300">
                                     {service.title}
                                 </h3>
 
-                                {/* Green Divider - Only Green on Hover */}
-                                <div className="h-1.5 w-full bg-gray-100 group-hover:bg-[#82C91E] rounded-full mb-8 transition-colors duration-300"></div>
+                                {/* Gradient Divider */}
+                                <div className="h-1.5 w-16 bg-gray-200 group-hover:bg-gradient-to-r group-hover:from-[#00d4ff] group-hover:to-[#6a5acd] group-hover:w-full rounded-full mb-8 transition-all duration-500 ease-out"></div>
 
                                 {/* Description */}
-                                <p className="[font-family:'Poppins',Helvetica] font-normal text-slate-600 text-base leading-relaxed mb-8">
+                                <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-500 text-base leading-relaxed">
                                     {service.description}
                                 </p>
                             </div>
 
-                            {/* Footer: Read More */}
-                            <div className="flex items-center justify-between mt-auto">
-                                <span className="font-medium text-slate-500 text-sm">
-                                    Read Time 3 Mins
-                                </span>
-                                <button className="flex items-center gap-2 font-bold text-[#0B1B35] group-hover:text-[#82C91E] transition-colors">
-                                    READ MORE
-                                    <ArrowRightCircle className="w-6 h-6 fill-[#0056D2] group-hover:fill-[#82C91E] text-white transition-colors duration-300" />
-                                </button>
-                            </div>
                         </div>
                     ))}
                 </div>

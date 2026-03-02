@@ -94,12 +94,12 @@ export const StatsCardsSection = () => {
                                 </div>
 
                                 {/* Title */}
-                                <h3 className="[font-family:'Poppins',Helvetica] text-2xl lg:text-3xl font-bold text-[#0B1B35] mb-4">
+                                <h3 className="[font-family:'Poppins',Helvetica] text-2xl lg:text-3xl font-extrabold text-[#0e1b36] mb-4 group-hover:text-[#00d4ff] transition-colors duration-300">
                                     {stat.title}
                                 </h3>
 
                                 {/* Description */}
-                                <p className="text-slate-600 text-lg leading-relaxed mb-8 flex-grow">
+                                <p className="text-gray-500 text-base leading-relaxed mb-8 flex-grow font-medium">
                                     {stat.description}
                                 </p>
 

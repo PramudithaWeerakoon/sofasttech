@@ -69,12 +69,15 @@ export const WhatWeDoSection = () => {
                         <p className="[font-family:'Poppins',Helvetica] font-normal text-white/80 text-base lg:text-lg leading-relaxed mb-8">
                             Sofast Tech is the partner of choice for many of the world's leading enterprises, SMEs and technology challengers. We help businesses elevate their value through custom software development, product design, QA and consultancy services.
                         </p>
-                        <button className="flex items-center gap-2 text-[#00d4ff] font-semibold hover:gap-3 transition-all duration-300">
-                            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <a
+                            href="/contact"
+                            className="inline-flex items-center gap-2 bg-[#0e1b36] text-white font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-full hover:bg-[#00d4ff] transition-all duration-300 shadow-lg hover:shadow-xl mt-4 w-fit group"
+                        >
+                            LEARN MORE
+                            <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                             </svg>
-                            LEARN MORE
-                        </button>
+                        </a>
                     </div>
 
                     {/* Right Side - Terminal Effect */}

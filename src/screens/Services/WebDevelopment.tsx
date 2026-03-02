@@ -92,7 +92,7 @@ const SERVICE_TABS = [
             "REST & GraphQL API integration",
             "CI/CD pipeline & cloud deployment",
         ],
-        image: "/developer_workspace_1.png",
+        image: "/web-apps.jpg",
     },
     {
         id: "ecommerce",
@@ -108,7 +108,7 @@ const SERVICE_TABS = [
             "Inventory & order management",
             "SEO-optimised product catalogue",
         ],
-        image: "/home16-image1.png",
+        image: "/ecom.jpg",
     },
     {
         id: "portals",
@@ -124,7 +124,7 @@ const SERVICE_TABS = [
             "Custom data visualisation & charts",
             "Integration with third-party APIs & CRMs",
         ],
-        image: "/image1-home4.png",
+        image: "/portal.png",
     },
     {
         id: "cms",
@@ -140,7 +140,7 @@ const SERVICE_TABS = [
             "Multi-language & localisation support",
             "SEO metadata & sitemap automation",
         ],
-        image: "/bg-s1-home4.jpg",
+        image: "/cms.webp",
     },
     {
         id: "security",
@@ -156,7 +156,7 @@ const SERVICE_TABS = [
             "DDoS protection & rate limiting",
             "GDPR-compliant data handling",
         ],
-        image: "/developer_collaboration.png",
+        image: "/sec.jpg",
     },
     {
         id: "maintenance",
@@ -172,7 +172,7 @@ const SERVICE_TABS = [
             "Feature enhancements via sprint retainers",
             "Dedicated account manager",
         ],
-        image: "/slide3-home4.jpg",
+        image: "/support.png",
     },
 ];
 
@@ -685,7 +685,7 @@ export const WebDevelopment = () => {
                             <div className="absolute -top-8 -left-8 w-72 h-72 bg-[#00d4ff]/10 rounded-full blur-3xl -z-10" />
                             <div className="absolute -bottom-8 -right-8 w-72 h-72 bg-[#6a5acd]/10 rounded-full blur-3xl -z-10" />
                             <img
-                                src="/image1-home4.png"
+                                src="/chooseus.png"
                                 alt="Web development partner"
                                 className="relative w-full max-w-xl mx-auto rounded-3xl object-cover hover:scale-[1.02] transition-transform duration-500 shadow-2xl"
                             />

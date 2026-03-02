@@ -1,573 +1,329 @@
-import { Button } from "../../components/ui/button";
 import {
     ArrowRightIcon,
-    CheckCircle2Icon,
     LayersIcon,
     CpuIcon,
     DatabaseIcon,
     ShieldCheckIcon,
-    BarChart3Icon,
     RefreshCwIcon,
     SparklesIcon,
+    Code2Icon,
 } from "lucide-react";
-import { motion, useInView } from "motion/react";
-import { useRef } from "react";
+import { motion } from "motion/react";
 
 // ─── Constants ────────────────────────────────────────────────────────────────
 const SERVICES = [
     {
         id: "enterprise",
         icon: LayersIcon,
-        accent: "#6a5acd",
-        label: "Enterprise Application Development",
-        tagline: "Built for Scale. Built to Last.",
-        description:
-            "We architect and build large-scale enterprise software — ERP, CRM, HRM, and custom portals — designed to handle thousands of concurrent users with 99.9% uptime SLAs.",
-        features: [
-            "Custom ERP & CRM systems",
-            "Role-based access control (RBAC)",
-            "Multi-tenant SaaS architecture",
-            "Integration with legacy systems",
-        ],
-        image: "/developer_workspace_1.png",
-        colSpan: 2,
-        rowSpan: 2,
-        gradient: "from-[#6a5acd] to-[#3d2f8f]",
-        textColor: "text-white",
+        title: "Enterprise Architecture",
+        description: "Robust, scalable ERP and CRM solutions engineered to automate operations and handle complex workflows effortlessly across your entire organization. We build platforms designed for uncompromising scale.",
+        tags: ["ERP & CRM", "Microservices", "High Load Architecture"],
+        gradient: "from-blue-600 to-indigo-600",
+        tagStyle: "text-indigo-700 bg-indigo-50 border-indigo-200",
     },
     {
         id: "automation",
         icon: RefreshCwIcon,
-        accent: "#00d4ff",
-        label: "Process Automation",
-        tagline: "Eliminate Manual Work",
-        description:
-            "Custom workflow automation engines that eliminate repetitive tasks, reduce errors, and free your team to focus on high-value work.",
-        features: ["BPA & RPA solutions", "API-driven workflows", "Event-driven pipelines"],
-        image: "/developer_collaboration.png",
-        colSpan: 1,
-        rowSpan: 1,
-        gradient: "from-[#0e1b36] to-[#1a3060]",
-        textColor: "text-white",
+        title: "Process Automation",
+        description: "Intelligent workflow engines that eliminate manual input. We reduce human error and free your team for strategic, high-value tasks by automating repetitive processes with absolute precision.",
+        tags: ["API Workflows", "BPA / RPA", "Event-Driven Logic"],
+        gradient: "from-cyan-500 to-blue-500",
+        tagStyle: "text-cyan-800 bg-cyan-50 border-cyan-200",
     },
     {
         id: "data",
         icon: DatabaseIcon,
-        accent: "#6a5acd",
-        label: "Data & Analytics",
-        tagline: "Decisions Backed by Data",
-        description:
-            "Real-time dashboards, data warehouses, and BI integrations that turn your raw data into actionable business intelligence.",
-        features: ["Custom dashboards", "Data warehouse design", "ETL pipelines"],
-        image: "/image1-home4.png",
-        colSpan: 1,
-        rowSpan: 1,
-        gradient: "from-[#ede9fe] to-[#c4b5fd]",
-        textColor: "text-[#0e1b36]",
+        title: "Data Intelligence",
+        description: "Unified data lakes and real-time BI dashboards that transform fragmented silos into actionable, precision decision-making frameworks. Always know the truth about your business.",
+        tags: ["Data Warehousing", "ETL Pipelines", "Business Intelligence"],
+        gradient: "from-rose-500 to-pink-600",
+        tagStyle: "text-rose-700 bg-rose-50 border-rose-200",
     },
     {
         id: "integration",
         icon: CpuIcon,
-        accent: "#00d4ff",
-        label: "System Integration & APIs",
-        tagline: "Connect Everything",
-        description:
-            "We build the connective tissue between your systems — REST & GraphQL APIs, middleware, event brokers, and third-party integrations across your entire tech stack.",
-        features: ["REST & GraphQL API design", "Microservices & event brokers", "Third-party API integrations", "Legacy system modernisation"],
-        image: "/bg-s1-home4.jpg",
-        colSpan: 3,
-        rowSpan: 1,
-        gradient: "from-[#00d4ff] to-[#0099bb]",
-        textColor: "text-white",
+        title: "System Integration",
+        description: "Flawless connectivity across your legacy software and modern cloud stack. We design secure REST and GraphQL APIs that act as the vital, unbreakable glue for your enterprise.",
+        tags: ["GraphQL / REST APIs", "Middleware Design", "Legacy Modernization"],
+        gradient: "from-purple-500 to-fuchsia-600",
+        tagStyle: "text-purple-700 bg-purple-50 border-purple-200",
     },
     {
         id: "security",
         icon: ShieldCheckIcon,
-        accent: "#6a5acd",
-        label: "Security & Compliance",
-        tagline: "Zero-Trust by Default",
-        description:
-            "Security-first software with penetration testing, GDPR/HIPAA compliance guidelines, and continuous vulnerability scanning baked into the development lifecycle.",
-        features: ["Penetration testing", "GDPR / HIPAA guidance", "Vulnerability scanning"],
-        image: "/developer_workspace_1.png",
-        colSpan: 1,
-        rowSpan: 1,
-        gradient: "from-[#f8fafc] to-[#cffafe]",
-        textColor: "text-[#0e1b36]",
-    },
-    {
-        id: "reporting",
-        icon: BarChart3Icon,
-        accent: "#00d4ff",
-        label: "Reporting & BI Portals",
-        tagline: "The Full Picture, Always",
-        description:
-            "Client-facing and internal reporting portals with real-time KPI tracking, exportable reports, and white-labelled dashboards.",
-        features: ["KPI dashboards", "White-label portals", "Scheduled report delivery"],
-        image: "/slide3-home4.jpg",
-        colSpan: 2,
-        rowSpan: 1,
-        gradient: "from-[#0e1b36] to-[#6a5acd]",
-        textColor: "text-white",
-    },
+        title: "Security & Compliance",
+        description: "Zero-trust architectures with continuous vulnerability scanning. We ensure GDPR, HIPAA, and SOC2 compliance out-of-the-box, making rigorous security an enabler, not a blocker.",
+        tags: ["GDPR / HIPAA", "Penstration Testing", "Zero Trust Design"],
+        gradient: "from-emerald-500 to-teal-500",
+        tagStyle: "text-emerald-800 bg-emerald-50 border-emerald-200",
+    }
 ];
 
 const PROCESS_STEPS = [
     {
-        step: "01",
-        icon: "🧩",
-        title: "Requirements & Architecture",
-        body: "We start with deep discovery sessions to map your business processes, define system boundaries, and architect a solution that can grow with you.",
-        color: "#6a5acd",
-        align: "left",
+        num: "01",
+        title: "Discovery & Blueprinting",
+        desc: "We decode your business logic, map out complex user flows, and draw up a scalable system blueprint before writing a single line of code. Clarity is our core foundation.",
     },
     {
-        step: "02",
-        icon: "🎨",
-        title: "UX & Prototype Review",
-        body: "Before any code is written, our UX team produces wireframes and interactive prototypes — signed off by you before development begins.",
-        color: "#00d4ff",
-        align: "right",
+        num: "02",
+        title: "UX Design & Prototyping",
+        desc: "High-fidelity, interactive prototypes ensure we nail the user experience intuitively and align on hard requirements early.",
     },
     {
-        step: "03",
-        icon: "⚙️",
-        title: "Iterative Development",
-        body: "Two-week agile sprints with demo sessions, automated testing, and CI/CD pipelines. You see progress every fortnight.",
-        color: "#6a5acd",
-        align: "left",
+        num: "03",
+        title: "Agile Engineering",
+        desc: "Two-week development sprints packed with continuous integration, strict automated testing, and frequent, highly transparent demo sessions.",
     },
     {
-        step: "04",
-        icon: "🚀",
-        title: "Deployment & Handover",
-        body: "Zero-downtime deployment, staff training, full documentation, and an SLA-backed support package to keep your system running smoothly.",
-        color: "#00d4ff",
-        align: "right",
+        num: "04",
+        title: "Deployment & Scale",
+        desc: "Zero-downtime production launches, comprehensive hand-over documentation, and an SLA-backed support agreement for guaranteed long-term stability and iteration.",
     },
 ];
 
 const TECH_ITEMS = [
-    "React", "TypeScript", "Node.js", "Python", "Java",
-    "PostgreSQL", "MongoDB", "Redis", "Docker", "Kubernetes",
-    "AWS", "Azure", "GCP", "GraphQL", "REST APIs",
-    "Microservices", "Kafka", "Terraform",
+    "AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Terraform",
+    "React", "Node.js", "Python", "TypeScript", "GraphQL", "PostgreSQL",
+    "Redis", "Kafka", "Elasticsearch", "Microservices", "CI/CD"
 ];
 
-const STATS = [
-    { value: "$50M+", label: "Value Delivered" },
-    { value: "100+", label: "Enterprise Projects" },
-    { value: "98%", label: "Client Retention" },
-    { value: "24/7", label: "SLA Support" },
-];
 
-const WHY_ITEMS = [
-    "End-to-end ownership — from discovery to deployment",
-    "Domain expertise across finance, health, logistics & more",
-    "Agile delivery with bi-weekly demos and full transparency",
-    "Scalable cloud-native architectures (AWS, Azure, GCP)",
-    "Security-first development and code reviews",
-    "Post-launch SLA support & dedicated account managers",
-];
-
-// ─── Bento Card ──────────────────────────────────────────────────────────────
-function BentoCard({ card, index }: { card: typeof SERVICES[number]; index: number }) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: "-60px" });
-    const isWide = card.colSpan === 3;
-
-    return (
-        <motion.div
-            ref={ref}
-            initial={{ opacity: 0, scale: 0.93, y: 28 }}
-            animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.07, ease: "easeOut" }}
-            className="relative rounded-3xl overflow-hidden group cursor-pointer"
-            style={{
-                gridColumn: `span ${card.colSpan}`,
-                gridRow: `span ${card.rowSpan}`,
-                minHeight: card.rowSpan === 2 ? 460 : isWide ? 200 : 270,
-            }}
-        >
-            <div className="absolute inset-0">
-                <img src={card.image} alt="" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
-            </div>
-            <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-92 group-hover:opacity-95 transition-opacity duration-500`} />
-
-            <div className={`relative z-10 h-full flex flex-col justify-between p-8 ${card.textColor}`}>
-                <div>
-                    <div className="flex items-start justify-between mb-5">
-                        <div className="w-11 h-11 rounded-2xl flex items-center justify-center" style={{ backgroundColor: "rgba(255,255,255,0.15)" }}>
-                            <card.icon className="w-5 h-5" />
-                        </div>
-                        <span className="text-xs font-bold tracking-wider opacity-60 uppercase">{card.tagline}</span>
-                    </div>
-                    <h3 className="font-extrabold text-2xl mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        {card.label}
-                    </h3>
-                    <p className={`text-sm leading-relaxed opacity-80 ${isWide ? "max-w-2xl" : ""}`}>
-                        {card.description}
-                    </p>
-                </div>
-
-                <div className={`mt-6 ${isWide ? "flex flex-wrap gap-x-8 gap-y-2" : "space-y-2"}`}>
-                    {card.features.map((f, fi) => (
-                        <motion.div
-                            key={fi}
-                            initial={{ opacity: 0, x: -12 }}
-                            animate={inView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ delay: 0.3 + index * 0.05 + fi * 0.07 }}
-                            className="flex items-center gap-2"
-                        >
-                            <CheckCircle2Icon className="w-4 h-4 opacity-80 shrink-0" />
-                            <span className="text-xs font-semibold opacity-90">{f}</span>
-                        </motion.div>
-                    ))}
-                    <motion.a
-                        href="/contact"
-                        initial={{ opacity: 0 }}
-                        animate={inView ? { opacity: 1 } : {}}
-                        transition={{ delay: 0.5 + index * 0.05 }}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase mt-4 opacity-70 hover:opacity-100 transition-opacity"
-                    >
-                        Discuss Project <ArrowRightIcon className="w-3.5 h-3.5" />
-                    </motion.a>
-                </div>
-            </div>
-        </motion.div>
-    );
-}
-
-// ─── Zigzag Process ───────────────────────────────────────────────────────────
-function ZigzagStep({ step }: { step: typeof PROCESS_STEPS[number] }) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: "-80px" });
-    const isLeft = step.align === "left";
-
-    return (
-        <motion.div
-            ref={ref}
-            initial={{ opacity: 0, x: isLeft ? -60 : 60 }}
-            animate={inView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, ease: "easeOut" }}
-            className={`relative flex flex-col lg:flex-row items-center gap-6 lg:gap-0 py-8 ${isLeft ? "" : "lg:flex-row-reverse"}`}
-        >
-            <div className={`lg:w-[calc(50%-4rem)] ${isLeft ? "lg:pr-12 lg:text-right" : "lg:pl-12"}`}>
-                <span
-                    className="inline-block text-xs font-black tracking-widest uppercase mb-2 px-3 py-1 rounded-full"
-                    style={{ backgroundColor: `${step.color}18`, color: step.color }}
-                >
-                    Step {step.step}
-                </span>
-                <h3 className="font-extrabold text-[#0e1b36] text-2xl lg:text-3xl mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                    {step.title}
-                </h3>
-                <p className="text-gray-500 text-base leading-relaxed">{step.body}</p>
-            </div>
-
-            <div
-                className="relative z-10 shrink-0 w-20 h-20 lg:mx-10 rounded-full flex items-center justify-center text-4xl shadow-xl border-4 border-white"
-                style={{ backgroundColor: step.color }}
-            >
-                {step.icon}
-                <motion.div
-                    className="absolute inset-0 rounded-full"
-                    style={{ border: `2px solid ${step.color}` }}
-                    animate={{ scale: [1, 1.4], opacity: [0.5, 0] }}
-                    transition={{ duration: 2, repeat: Infinity }}
-                />
-            </div>
-
-            <div className="hidden lg:block lg:w-[calc(50%-4rem)]" />
-        </motion.div>
-    );
-}
-
-// ─── Tech Marquee ──────────────────────────────────────────────────────────────
-function TechMarquee() {
-    const items = [...TECH_ITEMS, ...TECH_ITEMS];
-    return (
-        <div className="overflow-hidden py-6 relative">
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0e1b36] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0e1b36] to-transparent z-10 pointer-events-none" />
-            <motion.div
-                className="flex gap-4 w-max"
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{ duration: 32, repeat: Infinity, ease: "linear" }}
-            >
-                {items.map((item, i) => (
-                    <span
-                        key={i}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white/80 text-sm font-semibold whitespace-nowrap"
-                    >
-                        <SparklesIcon className="w-3 h-3 text-[#6a5acd]" />
-                        {item}
-                    </span>
-                ))}
-            </motion.div>
-        </div>
-    );
-}
-
-// ─── Stat Card ────────────────────────────────────────────────────────────────
-function StatCard({ stat, index }: { stat: typeof STATS[number]; index: number }) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: "-60px" });
-    return (
-        <motion.div
-            ref={ref}
-            initial={{ opacity: 0, y: 30 }}
-            animate={inView ? { opacity: 1, y: 0 } : {}}
-            transition={{ duration: 0.55, delay: index * 0.1 }}
-            className="text-center"
-        >
-            <div className="text-5xl font-extrabold text-white mb-2" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                {stat.value}
-            </div>
-            <div className="text-white/75 font-semibold text-sm uppercase tracking-widest">{stat.label}</div>
-        </motion.div>
-    );
-}
-
-// ─── Main Component ────────────────────────────────────────────────────────────
+// ─── Main Page Component ───────────────────────────────────────────────────────
 export const CustomSoftware = () => {
     return (
-        <main className="bg-[#f8fafc]">
+        <main className="bg-white selection:bg-slate-900 selection:text-white overflow-x-hidden">
 
-            {/* ── HERO ──────────────────────────────────────────────────────────── */}
-            <section className="relative min-h-[700px] lg:min-h-[780px] flex items-center bg-[#0e1b36] overflow-x-hidden overflow-y-hidden">
-                {/* Background image */}
-                <div className="absolute inset-0">
-                    <img
-                        src="/custom-software-hero-bg.png"
-                        alt=""
-                        className="w-full h-full object-cover opacity-30"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-r from-[#0e1b36]/95 via-[#0e1b36]/70 to-transparent" />
-                </div>
-
-                {/* Animated blobs */}
-                <div className="absolute inset-0 pointer-events-none">
+            {/* ── MASSIVE TYPOGRAPHY HERO ───────────────────────────────────────── */}
+            <section className="relative pt-32 lg:pt-40 pb-24 lg:pb-32 flex flex-col items-center justify-center text-center px-4 overflow-hidden bg-slate-50">
+                {/* Background animated gradients */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
                     <motion.div
-                        animate={{ x: [0, 30, 0], y: [0, -20, 0] }}
-                        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute top-20 right-1/4 w-80 h-80 bg-[#6a5acd]/15 rounded-full blur-3xl"
+                        animate={{ scale: [1, 1.1, 1], rotate: [0, 90, 0] }}
+                        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+                        className="w-[600px] h-[600px] sm:w-[800px] sm:h-[800px] bg-gradient-to-tr from-indigo-500/10 via-purple-500/10 to-transparent blur-[120px] rounded-full absolute"
                     />
                     <motion.div
-                        animate={{ x: [0, -20, 0], y: [0, 20, 0] }}
-                        transition={{ duration: 13, repeat: Infinity, ease: "easeInOut" }}
-                        className="absolute bottom-20 right-10 w-64 h-64 bg-[#00d4ff]/10 rounded-full blur-3xl"
+                        animate={{ scale: [1, 1.2, 1], rotate: [0, -90, 0] }}
+                        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
+                        className="w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] bg-gradient-to-tr from-cyan-500/10 to-blue-500/10 blur-[100px] rounded-full absolute"
                     />
                 </div>
 
-                <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 w-full py-24">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                        {/* Left: text */}
-                        <motion.div
-                            initial={{ opacity: 0, x: -40 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ duration: 0.7 }}
-                            className="space-y-7"
-                        >
-                            <span
-                                className="inline-block text-white/90 font-semibold tracking-[0.15em] uppercase text-sm pl-3"
-                                style={{ borderLeft: "4px solid #6a5acd" }}
-                            >
-                                Custom Software Development
-                            </span>
-                            <h1
-                                className="font-extrabold text-white text-5xl lg:text-7xl leading-[1.08] uppercase"
-                                style={{ fontFamily: "'Poppins', sans-serif" }}
-                            >
-                                Software Built <br />
-                                <span style={{ color: "#6a5acd" }}>For You,</span>
-                                <br />
-                                Not Everyone.
-                            </h1>
-                            <p className="text-white/75 text-lg lg:text-xl leading-relaxed max-w-lg">
-                                Off-the-shelf software holds your business back. We engineer bespoke systems — tailored to your exact workflow, scalable to your vision.
-                            </p>
-                            <div className="flex flex-wrap gap-4 pt-2">
-                                <a
-                                    href="/contact"
-                                    className="inline-flex items-center gap-2 bg-[#6a5acd] text-white font-bold text-sm tracking-widest uppercase px-9 py-4 rounded-full hover:bg-[#5544bb] transition-all duration-300 shadow-xl hover:shadow-2xl hover:scale-105"
-                                >
-                                    Start a Project <ArrowRightIcon className="w-4 h-4" />
-                                </a>
-                                <a
-                                    href="/contact"
-                                    className="inline-flex items-center gap-2 bg-white/10 border-2 border-white/30 text-white font-bold text-sm tracking-widest uppercase px-9 py-4 rounded-full hover:bg-white/20 transition-all duration-300"
-                                >
-                                    Request Demo
-                                </a>
-                            </div>
-                        </motion.div>
-
-                        {/* Right: dashboard image */}
-                        <motion.div
-                            initial={{ opacity: 0, x: 40, scale: 0.95 }}
-                            animate={{ opacity: 1, x: 0, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 0.2 }}
-                            className="hidden lg:flex items-center justify-center"
-                        >
-                            <div className="relative">
-                                <div className="absolute -inset-8 bg-[#6a5acd]/20 rounded-3xl blur-2xl" />
-                                <img
-                                    src="/custom-software-dashboard.png"
-                                    alt="Custom software dashboard"
-                                    className="relative w-full max-w-lg object-contain drop-shadow-2xl rounded-2xl"
-                                />
-                            </div>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ── BENTO SERVICES ────────────────────────────────────────────────── */}
-            <section className="py-24 bg-[#f8fafc]">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-14">
-                        <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-block text-[#6a5acd] font-bold tracking-widest uppercase text-sm mb-3">
-                            What We Build
-                        </motion.span>
-                        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-extrabold text-[#0e1b36] text-4xl lg:text-5xl mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                            Custom Software Services
-                        </motion.h2>
-                        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-gray-500 text-lg max-w-2xl mx-auto">
-                            Six practice areas covering every layer of your software product — from architecture to analytics.
-                        </motion.p>
+                <motion.div
+                    initial={{ opacity: 0, scale: 0.95 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.9, ease: "easeOut" }}
+                    className="relative z-10 max-w-6xl mx-auto w-full"
+                >
+                    <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-slate-200 shadow-sm mb-10 mx-auto">
+                        <SparklesIcon className="w-4 h-4 text-indigo-600" />
+                        <span className="text-sm font-bold text-slate-700 tracking-widest uppercase">Bespoke Enterprise Systems</span>
                     </div>
 
-                    <div
-                        className="gap-5"
-                        style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}
+                    <h1 className="text-5xl sm:text-8xl lg:text-[7.5rem] font-black text-slate-900 tracking-tighter leading-[0.95] mb-10">
+                        Architected for <br className="hidden sm:block" />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">
+                            Unprecedented Scale.
+                        </span>
+                    </h1>
+
+                    <p className="text-xl sm:text-2xl text-slate-500 font-medium max-w-3xl mx-auto leading-relaxed mb-14">
+                        We engineer robust, high-performance software that automates workflows, integrates deeply, and acts as the engine driving your business forward.
+                    </p>
+
+                    <div className="flex flex-col sm:flex-row gap-5 justify-center mt-4 mb-20">
+                        <a
+                            href="/contact"
+                            className="px-10 py-5 rounded-full bg-slate-900 text-white font-bold text-lg hover:bg-slate-800 transition-all hover:scale-105 shadow-[0_10px_40px_rgba(15,23,42,0.3)] flex items-center justify-center gap-3 w-full sm:w-auto"
+                        >
+                            Start Your Project <ArrowRightIcon className="w-5 h-5" />
+                        </a>
+                        <a
+                            href="#deck"
+                            className="px-10 py-5 rounded-full bg-white text-slate-900 font-bold text-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all flex items-center justify-center w-full sm:w-auto"
+                        >
+                            Explore Capabilities
+                        </a>
+                    </div>
+
+                    {/* Floating Dashboard Abstract */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 60 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 1, delay: 0.5 }}
+                        className="relative max-w-5xl mx-auto rounded-xl sm:rounded-[2.5rem] bg-white border border-slate-200/60 shadow-[0_20px_60px_-15px_rgba(0,0,0,0.1)] p-2 sm:p-4 overflow-hidden"
                     >
-                        {SERVICES.map((card, i) => (
-                            <BentoCard key={card.id} card={card} index={i} />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ── STATS BAR ─────────────────────────────────────────────────────── */}
-            <section className="py-20 bg-[#6a5acd]">
-                <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-2 lg:grid-cols-4 gap-10">
-                        {STATS.map((stat, i) => (
-                            <StatCard key={i} stat={stat} index={i} />
-                        ))}
-                    </div>
-                </div>
-            </section>
-
-            {/* ── WHY CHOOSE US ─────────────────────────────────────────────────── */}
-            <section className="py-24 bg-white">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-                        <motion.div
-                            initial={{ opacity: 0, x: -50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.75 }}
-                            className="relative"
-                        >
-                            <div className="absolute -top-8 -left-8 w-72 h-72 bg-[#6a5acd]/10 rounded-full blur-3xl -z-10" />
-                            <div className="absolute -bottom-8 -right-8 w-72 h-72 bg-[#00d4ff]/10 rounded-full blur-3xl -z-10" />
-                            <img src="/hero_images/work.png" alt="Our team at work" className="w-full max-w-xl mx-auto rounded-3xl object-cover shadow-2xl hover:scale-[1.02] transition-transform duration-500" />
-                        </motion.div>
-
-                        <motion.div
-                            initial={{ opacity: 0, x: 50 }}
-                            whileInView={{ opacity: 1, x: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ duration: 0.75 }}
-                            className="space-y-6"
-                        >
-                            <span className="inline-block text-[#6a5acd] font-bold tracking-widest uppercase text-sm">Why Choose SoFast Tech</span>
-                            <h2 className="font-extrabold text-[#0e1b36] text-4xl lg:text-5xl leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                                Your End-to-End Software Partner
-                            </h2>
-                            <p className="text-gray-500 text-lg leading-relaxed">
-                                We don't just write code — we understand your business first. Every system we build is designed to solve real operational problems, integrate with your existing tools, and scale as you grow.
-                            </p>
-                            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                                {WHY_ITEMS.map((item, i) => (
-                                    <motion.li key={i} initial={{ opacity: 0, y: 12 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.4, delay: i * 0.07 }} className="flex items-start gap-3">
-                                        <CheckCircle2Icon className="w-5 h-5 text-[#6a5acd] mt-0.5 shrink-0" />
-                                        <span className="text-gray-600 text-sm font-medium">{item}</span>
-                                    </motion.li>
-                                ))}
-                            </ul>
-                            <a href="/contact" className="inline-flex items-center gap-2 bg-[#0e1b36] text-white font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-full hover:bg-[#6a5acd] transition-all duration-300 shadow-lg hover:shadow-xl mt-4">
-                                Start Your Project <ArrowRightIcon className="w-4 h-4" />
-                            </a>
-                        </motion.div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ── ZIGZAG PROCESS ────────────────────────────────────────────────── */}
-            <section className="py-24 bg-[#f8fafc]">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-20">
-                        <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-block text-[#6a5acd] font-bold tracking-widest uppercase text-sm mb-3">
-                            How We Work
-                        </motion.span>
-                        <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-extrabold text-[#0e1b36] text-4xl lg:text-5xl" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                            Our Development Process
-                        </motion.h2>
-                        <motion.p initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} viewport={{ once: true }} transition={{ delay: 0.2 }} className="text-gray-500 text-lg mt-4 max-w-xl mx-auto">
-                            A proven, transparent delivery methodology refined across 100+ enterprise projects.
-                        </motion.p>
-                    </div>
-
-                    <div className="relative max-w-4xl mx-auto">
-                        <div className="absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-[#6a5acd] via-[#00d4ff] to-[#6a5acd] opacity-20 hidden lg:block" />
-                        <div className="space-y-6 lg:space-y-0">
-                            {PROCESS_STEPS.map((step, i) => (
-                                <ZigzagStep key={i} step={step} />
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ── TECH STACK — MARQUEE ──────────────────────────────────────────── */}
-            <section className="py-20 bg-[#0e1b36]">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
-                    <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-block text-[#00d4ff] font-bold tracking-widest uppercase text-sm mb-3">
-                        Our Stack
-                    </motion.span>
-                    <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-extrabold text-white text-4xl lg:text-5xl" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        Technologies We Master
-                    </motion.h2>
-                </div>
-                <TechMarquee />
-            </section>
-
-            {/* ── CTA ───────────────────────────────────────────────────────────── */}
-            <section className="py-24 bg-gradient-to-br from-[#6a5acd] via-[#4a3aad] to-[#00d4ff] relative" style={{ overflow: "clip" }}>
-                <div className="absolute inset-0 pointer-events-none">
-                    <motion.div animate={{ x: [0, 20, 0], y: [0, -15, 0] }} transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }} className="absolute top-0 left-0 w-96 h-96 bg-white/10 rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-                    <motion.div animate={{ x: [0, -20, 0], y: [0, 15, 0] }} transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }} className="absolute bottom-0 right-0 w-96 h-96 bg-white/10 rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-                </div>
-                <div className="relative max-w-4xl mx-auto px-4 text-center">
-                    <motion.div initial={{ opacity: 0, y: 30 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7 }}>
-                        <h2 className="font-extrabold text-white text-4xl lg:text-5xl mb-6 leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                            Ready to Build Your Custom System?
-                        </h2>
-                        <p className="text-white/85 text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
-                            Tell us your challenge. We'll design a bespoke solution and show you a demo within 5 business days.
-                        </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <a href="/contact" className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-[#0e1b36] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl">
-                                Get a Free Quote <ArrowRightIcon className="w-4 h-4" />
-                            </a>
-                            <Button className="bg-white/15 border-2 border-white text-white font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-white hover:text-[#0e1b36] transition-all duration-300 h-auto">
-                                Request a Demo
-                            </Button>
-                        </div>
+                        <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/60 pointer-events-none" />
+                        <img
+                            src="/custom-software-dashboard.png"
+                            alt="Dashboard abstract"
+                            className="w-full rounded-lg sm:rounded-[2rem] border border-slate-100 object-cover bg-slate-50 relative z-10"
+                            style={{ aspectRatio: "16/9", objectFit: "cover", objectPosition: "top" }}
+                            onError={(e) => {
+                                (e.target as HTMLImageElement).src = "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=2070";
+                            }}
+                        />
                     </motion.div>
+                </motion.div>
+            </section>
+
+            {/* ── STICKY DECK CAPABILITIES ─────────────────────────────────────── */}
+            <section id="deck" className="py-32 bg-slate-100">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                    <div className="text-center max-w-3xl mx-auto mb-20 sm:mb-32">
+                        <motion.span
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="inline-block text-indigo-600 font-bold tracking-widest uppercase text-sm mb-4"
+                        >
+                            Core Competencies
+                        </motion.span>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 30 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight"
+                        >
+                            Intelligent systems,<br /> flawlessly executed.
+                        </motion.h2>
+                    </div>
+
+                    {/* Stacking Cards Container */}
+                    <div className="relative pb-32">
+                        {SERVICES.map((card, idx) => (
+                            <div
+                                key={card.id}
+                                className={`sticky w-full rounded-[2.5rem] sm:rounded-[3.5rem] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] border border-slate-200/50 p-8 sm:p-14 lg:p-20 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center bg-white/95 backdrop-blur-xl transition-all mb-16 last:mb-0`}
+                                style={{
+                                    top: `calc(10vh + ${idx * 30}px)`, // Dynamic offset creates the deck stacking
+                                    zIndex: idx + 10,
+                                }}
+                            >
+                                {/* Left Hand: Content */}
+                                <div className="w-full lg:w-1/2 space-y-8 lg:space-y-10 order-2 lg:order-1">
+                                    <div className={`w-20 h-20 rounded-[1.5rem] flex items-center justify-center bg-gradient-to-br ${card.gradient} text-white shadow-2xl shadow-${card.gradient.split('to-')[1]}/30`}>
+                                        <card.icon className="w-10 h-10" />
+                                    </div>
+                                    <h3 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black text-slate-900 tracking-tighter leading-[1.05]">
+                                        {card.title}
+                                    </h3>
+                                    <p className="text-xl sm:text-2xl text-slate-500 font-medium leading-relaxed max-w-xl">
+                                        {card.description}
+                                    </p>
+                                    <div className="flex flex-wrap gap-3 pt-6">
+                                        {card.tags.map(tag => (
+                                            <span key={tag} className={`px-5 py-2.5 rounded-full text-base font-bold border ${card.tagStyle}`}>
+                                                {tag}
+                                            </span>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Right Hand: Abstract Graphic Area */}
+                                <div className="w-full lg:w-1/2 order-1 lg:order-2 h-64 sm:h-80 lg:h-full lg:min-h-[500px] rounded-[2rem] sm:rounded-[2.5rem] bg-slate-50 relative overflow-hidden flex items-center justify-center shadow-inner border border-slate-100">
+                                    <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-10`} />
+                                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.7)_0%,transparent_80%)] mix-blend-overlay pointer-events-none" />
+                                    <motion.div
+                                        initial={{ opacity: 0, scale: 0.8 }}
+                                        whileInView={{ opacity: 0.15, scale: 1 }}
+                                        transition={{ duration: 1 }}
+                                        viewport={{ once: true, margin: "-100px" }}
+                                    >
+                                        <card.icon className={`w-40 h-40 sm:w-64 sm:h-64 filter blur-sm ${card.tagStyle.split(" ")[0]}`} />
+                                    </motion.div>
+
+                                    {/* Glass reflection */}
+                                    <div className="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] bg-gradient-to-br from-white/40 to-transparent rotate-[30deg] pointer-events-none" />
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+
+                </div>
+            </section>
+
+            {/* ── GIANT TYPOGRAPHY PROCESS ───────────────────────────────────────── */}
+            <section className="py-32 bg-white">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="mb-24">
+                        <span className="text-indigo-600 font-bold tracking-widest uppercase text-sm mb-4 block">Our Methodology</span>
+                        <h2 className="text-5xl sm:text-7xl font-black text-slate-900 tracking-tighter">
+                            How we build.
+                        </h2>
+                    </div>
+
+                    <div className="max-w-6xl mx-auto space-y-4">
+                        {PROCESS_STEPS.map((step, i) => (
+                            <motion.div
+                                key={i}
+                                initial={{ opacity: 0, y: 30 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true, margin: "-50px" }}
+                                transition={{ duration: 0.6, delay: i * 0.1 }}
+                                className="flex flex-col md:flex-row gap-6 md:gap-16 items-start py-10 md:py-16 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors rounded-3xl md:px-12 group"
+                            >
+                                <div className="text-8xl md:text-9xl font-black text-slate-200 tracking-tighter leading-none shrink-0 group-hover:text-indigo-100 transition-colors" style={{ fontFamily: "Inter, sans-serif" }}>
+                                    {step.num}
+                                </div>
+                                <div className="pt-2 md:pt-6">
+                                    <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-5 tracking-tight group-hover:text-indigo-600 transition-colors">{step.title}</h3>
+                                    <p className="text-xl md:text-2xl text-slate-500 leading-relaxed font-medium max-w-2xl">{step.desc}</p>
+                                </div>
+                            </motion.div>
+                        ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── TECH MARQUEE ─────────────────────────────────────────────────── */}
+            <section className="py-24 bg-slate-50 border-y border-slate-200 overflow-hidden">
+                <div className="text-center mb-16">
+                    <h3 className="text-xs font-black tracking-widest uppercase text-slate-400">Our Certified Stack</h3>
+                </div>
+
+                <div className="relative">
+                    <div className="absolute left-0 top-0 bottom-0 w-32 sm:w-64 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
+                    <div className="absolute right-0 top-0 bottom-0 w-32 sm:w-64 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
+
+                    <motion.div
+                        className="flex gap-6 w-max"
+                        animate={{ x: ["0%", "-50%"] }}
+                        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
+                    >
+                        {[...TECH_ITEMS, ...TECH_ITEMS].map((item, i) => (
+                            <div key={i} className="flex items-center gap-3 px-8 py-5 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-700 font-bold text-base hover:border-indigo-300 transition-colors group cursor-default">
+                                <Code2Icon className="w-5 h-5 text-indigo-500 group-hover:text-indigo-600" />
+                                {item}
+                            </div>
+                        ))}
+                    </motion.div>
+                </div>
+            </section>
+
+            {/* ── CTA SECTION ───────────────────────────────────────────────────── */}
+            <section className="py-32 bg-white">
+                <div className="max-w-6xl mx-auto px-4 sm:px-6">
+                    <div className="relative rounded-[3rem] sm:rounded-[4rem] overflow-hidden bg-slate-900 border border-slate-800 py-24 px-8 text-center shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)]">
+                        {/* Glow effects */}
+                        <div className="absolute top-0 right-0 w-[500px] sm:w-[800px] h-[500px] sm:h-[800px] bg-indigo-500/20 blur-[130px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
+                        <div className="absolute bottom-0 left-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-cyan-500/15 blur-[100px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+
+                        <div className="relative z-10">
+                            <h2 className="text-5xl sm:text-7xl font-black text-white mb-8 tracking-tighter">Ready to orchestrate scale?</h2>
+                            <p className="text-slate-300 text-xl sm:text-2xl max-w-3xl mx-auto mb-14 leading-relaxed font-medium">
+                                Let's discuss your technical challenges and architect a solution that drives your business forward securely and rapidly.
+                            </p>
+                            <a
+                                href="/contact"
+                                className="inline-flex items-center justify-center gap-3 px-12 py-6 rounded-full bg-white text-slate-900 font-bold tracking-wide hover:scale-105 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)] text-xl"
+                            >
+                                Schedule Free Discovery Call <ArrowRightIcon className="w-6 h-6" />
+                            </a>
+                        </div>
+                    </div>
                 </div>
             </section>
 
