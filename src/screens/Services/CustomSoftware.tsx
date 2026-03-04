@@ -223,17 +223,29 @@ export const CustomSoftware = () => {
                                 </div>
 
                                 {/* Right Hand: Abstract Graphic Area */}
-                                <div className="w-full lg:w-1/2 order-1 lg:order-2 h-64 sm:h-80 lg:h-full lg:min-h-[500px] rounded-[2rem] sm:rounded-[2.5rem] bg-slate-50 relative overflow-hidden flex items-center justify-center shadow-inner border border-slate-100">
-                                    <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-10`} />
+                                <div className="w-full lg:w-1/2 order-1 lg:order-2 h-64 sm:h-80 lg:h-full lg:min-h-[500px] rounded-[2rem] sm:rounded-[2.5rem] bg-white relative overflow-hidden flex items-center justify-center shadow-inner border border-slate-100">
+                                    {card.id !== "enterprise" && <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-10`} />}
                                     <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.7)_0%,transparent_80%)] mix-blend-overlay pointer-events-none" />
-                                    <motion.div
-                                        initial={{ opacity: 0, scale: 0.8 }}
-                                        whileInView={{ opacity: 0.15, scale: 1 }}
-                                        transition={{ duration: 1 }}
-                                        viewport={{ once: true, margin: "-100px" }}
-                                    >
-                                        <card.icon className={`w-40 h-40 sm:w-64 sm:h-64 filter blur-sm ${card.tagStyle.split(" ")[0]}`} />
-                                    </motion.div>
+                                    {card.id === "enterprise" ? (
+                                        <img src="/EA.png" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-110" />
+                                    ) : card.id === "automation" ? (
+                                        <img src="/process-automation.png" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-110" />
+                                    ) : card.id === "data" ? (
+                                        <img src="/DataIntelligence.webp" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-110" />
+                                    ) : card.id === "integration" ? (
+                                        <img src="/SI.png" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-120" />
+                                    ) : card.id === "security" ? (
+                                        <img src="/S&C.webp" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-150" />
+                                    ) : (
+                                        <motion.div
+                                            initial={{ opacity: 0, scale: 0.8 }}
+                                            whileInView={{ opacity: 0.15, scale: 1 }}
+                                            transition={{ duration: 1 }}
+                                            viewport={{ once: true, margin: "-100px" }}
+                                        >
+                                            <card.icon className={`w-40 h-40 sm:w-64 sm:h-64 filter blur-sm ${card.tagStyle.split(" ")[0]}`} />
+                                        </motion.div>
+                                    )}
 
                                     {/* Glass reflection */}
                                     <div className="absolute -top-[50%] -left-[50%] w-[200%] h-[200%] bg-gradient-to-br from-white/40 to-transparent rotate-[30deg] pointer-events-none" />
