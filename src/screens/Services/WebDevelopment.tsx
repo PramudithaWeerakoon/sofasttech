@@ -92,7 +92,7 @@ const SERVICE_TABS = [
             "REST & GraphQL API integration",
             "CI/CD pipeline & cloud deployment",
         ],
-        image: "/web-apps.jpg",
+        image: "/web_apps.webp",
     },
     {
         id: "ecommerce",
@@ -108,7 +108,7 @@ const SERVICE_TABS = [
             "Inventory & order management",
             "SEO-optimised product catalogue",
         ],
-        image: "/ecom.jpg",
+        image: "/Ecom.png",
     },
     {
         id: "portals",
@@ -124,7 +124,7 @@ const SERVICE_TABS = [
             "Custom data visualisation & charts",
             "Integration with third-party APIs & CRMs",
         ],
-        image: "/portal.png",
+        image: "/wpdashboard.png",
     },
     {
         id: "cms",
@@ -156,7 +156,7 @@ const SERVICE_TABS = [
             "DDoS protection & rate limiting",
             "GDPR-compliant data handling",
         ],
-        image: "/sec.jpg",
+        image: "/sec_lock.png",
     },
     {
         id: "maintenance",
@@ -172,7 +172,7 @@ const SERVICE_TABS = [
             "Feature enhancements via sprint retainers",
             "Dedicated account manager",
         ],
-        image: "/support.png",
+        image: "/maintainweb.jpg",
     },
 ];
 
@@ -479,7 +479,7 @@ function ServicePanel({ service, index }: { service: typeof SERVICE_TABS[number]
                     <img
                         src={service.image}
                         alt={service.label}
-                        className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        className="absolute inset-0 w-full h-full object-contain transition-transform duration-700 scale-110 hover:scale-115"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-black/25 to-transparent" />
                     {/* Service number watermark */}

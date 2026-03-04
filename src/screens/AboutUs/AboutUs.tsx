@@ -102,13 +102,13 @@ export const AboutUs = () => {
                         <div className="space-y-4 pt-8">
                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
                                 <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=600" alt="Our Mission" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/90 to-transparent">
                                     <h3 className="text-white font-bold text-xl">Our Mission</h3>
                                 </div>
                             </div>
                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
                                 <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?auto=format&fit=crop&q=80&w=600" alt="Our Philosophy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/90 to-transparent">
                                     <h3 className="text-white font-bold text-xl">Our Philosophy</h3>
                                 </div>
                             </div>
@@ -116,13 +116,13 @@ export const AboutUs = () => {
                         <div className="space-y-4">
                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
                                 <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&q=80&w=600" alt="Our Vision" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/90 to-transparent">
                                     <h3 className="text-white font-bold text-xl">Our Vision</h3>
                                 </div>
                             </div>
                             <div className="relative group overflow-hidden rounded-lg aspect-[4/5] bg-gray-200">
                                 <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?auto=format&fit=crop&q=80&w=600" alt="Our Strategy" className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
-                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
+                                <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black via-black/90 to-transparent">
                                     <h3 className="text-white font-bold text-xl">Our Strategy</h3>
                                 </div>
                             </div>

@@ -156,7 +156,7 @@ export const CustomSoftware = () => {
                     >
                         <div className="absolute inset-0 bg-gradient-to-b from-transparent to-white/60 pointer-events-none" />
                         <img
-                            src="/custom-software-dashboard.png"
+                            src="/tech.hero.jpg"
                             alt="Dashboard abstract"
                             className="w-full rounded-lg sm:rounded-[2rem] border border-slate-100 object-cover bg-slate-50 relative z-10"
                             style={{ aspectRatio: "16/9", objectFit: "cover", objectPosition: "top" }}

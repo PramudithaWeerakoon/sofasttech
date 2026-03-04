@@ -30,7 +30,7 @@ export const WhatWeDoReverseSection = () => {
                         <div className="relative rounded-none overflow-hidden shadow-2xl z-10">
                             {/* Image */}
                             <img
-                                src="/hero_images/team.png"
+                                src="/php_dev.png"
                                 alt="Team collaboration"
                                 className="w-full h-auto object-cover"
                             />
