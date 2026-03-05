@@ -10,7 +10,6 @@ import {
     RefreshCwIcon,
     ArrowRightIcon,
     CheckCircle2Icon,
-    SparklesIcon,
 } from "lucide-react";
 import {
     motion,
@@ -25,7 +24,7 @@ const SLIDE_DURATION = 5000;
 const HERO_SLIDES = [
     {
         id: 0,
-        image: "/banner-home9.png",
+        image: "/MAD1.png",
         objectPosition: "center 30%",
         tag: "End-to-End Mobile App Studio",
         headline: ["Leading Mobile", "App Development"],
@@ -36,7 +35,7 @@ const HERO_SLIDES = [
     },
     {
         id: 1,
-        image: "/developer_collaboration.png",
+        image: "/MAD2.png",
         objectPosition: "center center",
         tag: "Cross-Platform & Native",
         headline: ["iOS, Android", "& Beyond"],
@@ -47,7 +46,7 @@ const HERO_SLIDES = [
     },
     {
         id: 2,
-        image: "/image1-home9.png",
+        image: "/MAD3.jpeg",
         objectPosition: "center 20%",
         tag: "Dedicated App Teams",
         headline: ["Expert Teams,", "Agile Delivery"],
@@ -187,12 +186,6 @@ const PROCESS_STEPS = [
         emoji: "🚀",
         align: "right",
     },
-];
-
-const TECH_ITEMS = [
-    "React Native", "Flutter", "Swift", "Kotlin", "Node.js",
-    "Firebase", "AWS", "GCP", "PostgreSQL", "GraphQL",
-    "Figma", "Fastlane", "Sentry", "Crashlytics", "Expo",
 ];
 
 const WHY_US = [
@@ -371,34 +364,6 @@ function ZigzagStep({ step }: { step: typeof PROCESS_STEPS[number] }) {
     );
 }
 
-// ─── Scrolling Tech Marquee ────────────────────────────────────────────────────
-function TechMarquee() {
-    const items = [...TECH_ITEMS, ...TECH_ITEMS]; // doubled for loop
-    return (
-        <div className="overflow-hidden py-6 relative">
-            {/* fade edges */}
-            <div className="absolute left-0 top-0 bottom-0 w-24 bg-gradient-to-r from-[#0e1b36] to-transparent z-10 pointer-events-none" />
-            <div className="absolute right-0 top-0 bottom-0 w-24 bg-gradient-to-l from-[#0e1b36] to-transparent z-10 pointer-events-none" />
-
-            <motion.div
-                className="flex gap-5 w-max"
-                animate={{ x: ["0%", "-50%"] }}
-                transition={{ duration: 28, repeat: Infinity, ease: "linear" }}
-            >
-                {items.map((item, i) => (
-                    <span
-                        key={i}
-                        className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/10 bg-white/5 text-white/80 text-sm font-semibold whitespace-nowrap"
-                    >
-                        <SparklesIcon className="w-3 h-3 text-[#6a5acd]" />
-                        {item}
-                    </span>
-                ))}
-            </motion.div>
-        </div>
-    );
-}
-
 // ─── Main Component ────────────────────────────────────────────────────────────
 export const MobileAppDevelopment = () => {
     const [currentSlide, setCurrentSlide] = useState(0);
@@ -475,8 +440,8 @@ export const MobileAppDevelopment = () => {
                         transition={{ duration: 0.8, ease: "easeInOut" }}
                         className="absolute inset-0"
                     >
-                        <img src={slide.image} alt="" className="w-full h-full object-cover" style={{ objectPosition: slide.objectPosition }} />
-                        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+                        <img src={slide.image} alt="" className="w-full h-full object-fill" style={{ objectPosition: slide.objectPosition }} />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/20" />
                     </motion.div>
                 </AnimatePresence>
 
@@ -601,19 +566,6 @@ export const MobileAppDevelopment = () => {
                         </motion.div>
                     </div>
                 </div>
-            </section>
-
-            {/* ── TECH STACK — MARQUEE ─────────────────────────────────────────── */}
-            <section className="py-20 bg-[#0e1b36]">
-                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-10">
-                    <motion.span initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} className="inline-block text-[#00d4ff] font-bold tracking-widest uppercase text-sm mb-3">
-                        Our Stack
-                    </motion.span>
-                    <motion.h2 initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: 0.1 }} className="font-extrabold text-white text-4xl lg:text-5xl" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        Technologies We Master
-                    </motion.h2>
-                </div>
-                <TechMarquee />
             </section>
 
             {/* ── CTA ─────────────────────────────────────────────────── */}
