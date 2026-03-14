@@ -121,27 +121,27 @@ export const CustomSoftware = () => {
                         <span className="text-sm font-bold text-slate-700 tracking-widest uppercase">Bespoke Enterprise Systems</span>
                     </div>
 
-                    <h1 className="text-5xl sm:text-8xl lg:text-[7.5rem] font-black text-slate-900 tracking-tighter leading-[0.95] mb-10">
+                    <h1 className="font-extrabold text-white text-4xl md:text-6xl lg:text-7xl mb-6 leading-[1.1] uppercase drop-shadow-lg" style={{ fontFamily: "'Poppins', sans-serif", color: "#0e1b36" }}>
                         Architected for <br className="hidden sm:block" />
                         <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">
                             Unprecedented Scale.
                         </span>
                     </h1>
 
-                    <p className="text-xl sm:text-2xl text-slate-500 font-medium max-w-3xl mx-auto leading-relaxed mb-14">
+                    <p className="text-gray-500 text-lg max-w-3xl mx-auto leading-relaxed mb-14">
                         We engineer robust, high-performance software that automates workflows, integrates deeply, and acts as the engine driving your business forward.
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-5 justify-center mt-4 mb-20">
                         <a
                             href="/contact"
-                            className="px-10 py-5 rounded-full bg-slate-900 text-white font-bold text-lg hover:bg-slate-800 transition-all hover:scale-105 shadow-[0_10px_40px_rgba(15,23,42,0.3)] flex items-center justify-center gap-3 w-full sm:w-auto"
+                            className="inline-flex items-center justify-center gap-2 bg-[#0e1b36] text-white font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-indigo-600 transition-all duration-300 shadow-lg hover:shadow-xl"
                         >
-                            Start Your Project <ArrowRightIcon className="w-5 h-5" />
+                            Start Your Project <ArrowRightIcon className="w-4 h-4" />
                         </a>
                         <a
                             href="#deck"
-                            className="px-10 py-5 rounded-full bg-white text-slate-900 font-bold text-lg border border-slate-200 hover:border-slate-300 hover:bg-slate-50 transition-all flex items-center justify-center w-full sm:w-auto"
+                            className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 transition-all duration-300"
                         >
                             Explore Capabilities
                         </a>
@@ -174,18 +174,20 @@ export const CustomSoftware = () => {
 
                     <div className="text-center max-w-3xl mx-auto mb-20 sm:mb-32">
                         <motion.span
-                            initial={{ opacity: 0, y: 20 }}
+                            initial={{ opacity: 0, y: 10 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="inline-block text-indigo-600 font-bold tracking-widest uppercase text-sm mb-4"
+                            className="inline-block text-indigo-600 font-bold tracking-widest uppercase text-sm mb-3"
                         >
                             Core Competencies
                         </motion.span>
                         <motion.h2
-                            initial={{ opacity: 0, y: 30 }}
+                            initial={{ opacity: 0, y: 20 }}
                             whileInView={{ opacity: 1, y: 0 }}
                             viewport={{ once: true }}
-                            className="text-5xl sm:text-6xl lg:text-7xl font-black text-slate-900 tracking-tight"
+                            transition={{ delay: 0.1 }}
+                            className="font-extrabold text-[#0e1b36] text-4xl lg:text-5xl mb-4 leading-tight"
+                            style={{ fontFamily: "'Poppins', sans-serif" }}
                         >
                             Intelligent systems,<br /> flawlessly executed.
                         </motion.h2>
@@ -207,15 +209,15 @@ export const CustomSoftware = () => {
                                     <div className={`w-20 h-20 rounded-[1.5rem] flex items-center justify-center bg-gradient-to-br ${card.gradient} text-white shadow-2xl shadow-${card.gradient.split('to-')[1]}/30`}>
                                         <card.icon className="w-10 h-10" />
                                     </div>
-                                    <h3 className="text-4xl sm:text-5xl lg:text-5xl xl:text-6xl font-black text-slate-900 tracking-tighter leading-[1.05]">
+                                    <h3 className="font-extrabold text-[#0e1b36] text-2xl lg:text-3xl mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
                                         {card.title}
                                     </h3>
-                                    <p className="text-xl sm:text-2xl text-slate-500 font-medium leading-relaxed max-w-xl">
+                                    <p className="text-gray-500 text-base leading-relaxed max-w-xl">
                                         {card.description}
                                     </p>
-                                    <div className="flex flex-wrap gap-3 pt-6">
+                                    <div className="flex flex-wrap gap-3 pt-4">
                                         {card.tags.map(tag => (
-                                            <span key={tag} className={`px-5 py-2.5 rounded-full text-base font-bold border ${card.tagStyle}`}>
+                                            <span key={tag} className={`px-4 py-2 rounded-full text-sm font-bold border ${card.tagStyle}`}>
                                                 {tag}
                                             </span>
                                         ))}
@@ -260,11 +262,25 @@ export const CustomSoftware = () => {
             {/* ── GIANT TYPOGRAPHY PROCESS ───────────────────────────────────────── */}
             <section className="py-32 bg-white">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="mb-24">
-                        <span className="text-indigo-600 font-bold tracking-widest uppercase text-sm mb-4 block">Our Methodology</span>
-                        <h2 className="text-5xl sm:text-7xl font-black text-slate-900 tracking-tighter">
+                    <div className="text-center mb-20">
+                        <motion.span
+                            initial={{ opacity: 0, y: 10 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="inline-block text-indigo-600 font-bold tracking-widest uppercase text-sm mb-3"
+                        >
+                            Our Methodology
+                        </motion.span>
+                        <motion.h2
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            transition={{ delay: 0.1 }}
+                            className="font-extrabold text-[#0e1b36] text-4xl lg:text-5xl leading-tight"
+                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                        >
                             How we build.
-                        </h2>
+                        </motion.h2>
                     </div>
 
                     <div className="max-w-6xl mx-auto space-y-4">
@@ -277,12 +293,12 @@ export const CustomSoftware = () => {
                                 transition={{ duration: 0.6, delay: i * 0.1 }}
                                 className="flex flex-col md:flex-row gap-6 md:gap-16 items-start py-10 md:py-16 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors rounded-3xl md:px-12 group"
                             >
-                                <div className="text-8xl md:text-9xl font-black text-slate-200 tracking-tighter leading-none shrink-0 group-hover:text-indigo-100 transition-colors" style={{ fontFamily: "Inter, sans-serif" }}>
+                                <div className="text-6xl md:text-7xl font-extrabold text-slate-200 leading-none shrink-0 group-hover:text-indigo-100 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
                                     {step.num}
                                 </div>
-                                <div className="pt-2 md:pt-6">
-                                    <h3 className="text-3xl md:text-4xl font-black text-slate-900 mb-5 tracking-tight group-hover:text-indigo-600 transition-colors">{step.title}</h3>
-                                    <p className="text-xl md:text-2xl text-slate-500 leading-relaxed font-medium max-w-2xl">{step.desc}</p>
+                                <div className="pt-2 md:pt-4">
+                                    <h3 className="font-extrabold text-[#0e1b36] text-xl mb-2 group-hover:text-indigo-600 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>{step.title}</h3>
+                                    <p className="text-gray-500 text-sm leading-relaxed max-w-2xl">{step.desc}</p>
                                 </div>
                             </motion.div>
                         ))}
@@ -324,15 +340,15 @@ export const CustomSoftware = () => {
                         <div className="absolute bottom-0 left-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-cyan-500/15 blur-[100px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
 
                         <div className="relative z-10">
-                            <h2 className="text-5xl sm:text-7xl font-black text-white mb-8 tracking-tighter">Ready to orchestrate scale?</h2>
-                            <p className="text-slate-300 text-xl sm:text-2xl max-w-3xl mx-auto mb-14 leading-relaxed font-medium">
+                            <h2 className="font-extrabold text-white text-4xl lg:text-5xl mb-6 leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>Ready to orchestrate scale?</h2>
+                            <p className="text-white/85 text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
                                 Let's discuss your technical challenges and architect a solution that drives your business forward securely and rapidly.
                             </p>
                             <a
                                 href="/contact"
-                                className="inline-flex items-center justify-center gap-3 px-12 py-6 rounded-full bg-white text-slate-900 font-bold tracking-wide hover:scale-105 transition-all shadow-[0_0_30px_rgba(255,255,255,0.15)] text-xl"
+                                className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-[#0e1b36] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl"
                             >
-                                Schedule Free Discovery Call <ArrowRightIcon className="w-6 h-6" />
+                                Schedule Free Discovery Call <ArrowRightIcon className="w-4 h-4" />
                             </a>
                         </div>
                     </div>
