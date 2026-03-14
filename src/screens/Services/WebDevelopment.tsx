@@ -575,10 +575,10 @@ export const WebDevelopment = () => {
                         <img
                             src={slide.image}
                             alt=""
-                            className="w-full h-full object-cover"
+                            className="w-full h-full object-cover brightness-[0.45]"
                             style={{ objectPosition: slide.objectPosition }}
                         />
-                        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-black/10" />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/90 to-black/80" />
                     </motion.div>
                 </AnimatePresence>
 

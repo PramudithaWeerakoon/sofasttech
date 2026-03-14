@@ -235,7 +235,7 @@ export const CustomSoftware = () => {
                                     ) : card.id === "integration" ? (
                                         <img src="/SI.png" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-120" />
                                     ) : card.id === "security" ? (
-                                        <img src="/S&C.webp" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-150" />
+                                        <img src="/Important-IT-security-threats.png" alt={card.title} className="relative z-10 h-full w-full object-contain p-2 scale-150" />
                                     ) : (
                                         <motion.div
                                             initial={{ opacity: 0, scale: 0.8 }}
