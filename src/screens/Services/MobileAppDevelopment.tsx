@@ -440,8 +440,8 @@ export const MobileAppDevelopment = () => {
                         transition={{ duration: 0.8, ease: "easeInOut" }}
                         className="absolute inset-0"
                     >
-                        <img src={slide.image} alt="" className="w-full h-full object-fill" style={{ objectPosition: slide.objectPosition }} />
-                        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/70 to-black/20" />
+                        <img src={slide.image} alt="" className="w-full h-full object-fill brightness-[0.45]" style={{ objectPosition: slide.objectPosition }} />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/90 to-black/80" />
                     </motion.div>
                 </AnimatePresence>
 
@@ -541,7 +541,7 @@ export const MobileAppDevelopment = () => {
                         <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.75 }} className="relative">
                             <div className="absolute -top-8 -left-8 w-72 h-72 bg-[#6a5acd]/10 rounded-full blur-3xl -z-10" />
                             <div className="absolute -bottom-8 -right-8 w-72 h-72 bg-[#00d4ff]/10 rounded-full blur-3xl -z-10" />
-                            <img src="/image1-home9.png" alt="Mobile dev team" className="relative w-full max-w-xl mx-auto rounded-3xl object-cover hover:scale-[1.02] transition-transform duration-500 shadow-2xl" />
+                            <img src="/mobile-application-development.png" alt="Mobile dev team" className="relative w-full max-w-xl mx-auto rounded-3xl object-cover hover:scale-[1.02] transition-transform duration-500 shadow-2xl" />
                         </motion.div>
 
                         <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true }} transition={{ duration: 0.75 }} className="space-y-6">
