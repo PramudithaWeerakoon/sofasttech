@@ -68,87 +68,67 @@ const HERO_SLIDES = [
     },
 ];
 
-// Bento grid config — colSpan/rowSpan drive the editorial varied layout:
-// iOS (2×2 hero) | Android (1×1) / Cross (1×1) | Backend (3×1 wide) | UX (1×1) + Support (2×1 medium)
-const BENTO_SERVICES = [
+const SERVICE_PANELS = [
     {
         id: "ios",
         label: "iOS Development",
         icon: SmartphoneIcon,
+        accent: "#6a5acd",
         tagline: "Swift · SwiftUI · App Store",
         description:
             "Native iOS apps crafted in Swift and SwiftUI for iPhone, iPad, and Apple Watch — polished, performant, and App Store-ready.",
         features: ["Swift & SwiftUI", "App Store submission", "Apple Watch extensions", "In-App Purchases"],
-        gradient: "from-[#6a5acd] to-[#9b8fdf]",
-        textColor: "text-white",
-        colSpan: 2,
-        rowSpan: 2,
         image: "/developer_workspace_1.png",
     },
     {
         id: "android",
-        label: "Android",
+        label: "Android Development",
         icon: TabletIcon,
+        accent: "#00d4ff",
         tagline: "Kotlin · Jetpack Compose",
         description: "Material 3 Android apps optimised for thousands of device configurations with robust Play Store pipelines.",
-        features: ["Jetpack Compose", "Material 3", "Play Store deployment"],
-        gradient: "from-[#0e1b36] to-[#1a2f5a]",
-        textColor: "text-white",
-        colSpan: 1,
-        rowSpan: 1,
+        features: ["Jetpack Compose", "Material 3", "Play Store deployment", "Adaptive layouts"],
         image: "/developer_collaboration.png",
     },
     {
         id: "crossplatform",
         label: "Cross-Platform",
         icon: RefreshCwIcon,
+        accent: "#6a5acd",
         tagline: "React Native · Flutter",
         description: "One codebase, two platforms — near-native on iOS & Android with lower cost and faster delivery.",
-        features: ["React Native & Flutter", "Shared business logic", "Hot reload"],
-        gradient: "from-[#ede9fe] to-[#ddd6fe]",
-        textColor: "text-[#0e1b36]",
-        colSpan: 1,
-        rowSpan: 1,
+        features: ["React Native & Flutter", "Shared business logic", "Hot reload", "Single codebase"],
         image: "/image1-home4.png",
     },
     {
         id: "backend",
         label: "App Backend & APIs",
         icon: BarChart3Icon,
+        accent: "#00d4ff",
         tagline: "REST · GraphQL · Firebase · AWS",
         description:
             "Scalable APIs, real-time WebSockets, push notifications, and auto-scaling cloud infra to power your mobile app at any scale.",
         features: ["REST & GraphQL APIs", "Firebase / WebSockets", "FCM / APNs push", "Auto-scaling deployment"],
-        gradient: "from-[#00d4ff] to-[#0099bb]",
-        textColor: "text-white",
-        colSpan: 3,
-        rowSpan: 1,
         image: "/bg-s1-home4.jpg",
     },
     {
         id: "ux",
         label: "UI/UX Design",
         icon: ZapIcon,
+        accent: "#6a5acd",
         tagline: "Figma · Prototypes · WCAG",
         description: "User-first mobile interfaces — wireframes, interactive prototypes, and pixel-perfect design systems.",
-        features: ["User research", "Figma prototypes", "Accessibility (WCAG 2.1)"],
-        gradient: "from-[#f8fafc] to-[#cffafe]",
-        textColor: "text-[#0e1b36]",
-        colSpan: 1,
-        rowSpan: 1,
+        features: ["User research", "Figma prototypes", "Accessibility (WCAG 2.1)", "Design systems"],
         image: "/developer_workspace_1.png",
     },
     {
         id: "maintenance",
         label: "Support & Updates",
         icon: ShieldCheckIcon,
+        accent: "#00d4ff",
         tagline: "SLA · Crashlytics · CI/CD",
         description: "SLA-backed maintenance, OS update compatibility, crash monitoring, and CI/CD to keep your app flawless.",
-        features: ["Crash monitoring", "CI/CD pipelines", "Feature sprints"],
-        gradient: "from-[#0e1b36] to-[#6a5acd]",
-        textColor: "text-white",
-        colSpan: 2,
-        rowSpan: 1,
+        features: ["Crash monitoring", "CI/CD pipelines", "Feature sprints", "Dedicated account manager"],
         image: "/slide3-home4.jpg",
     },
 ];
@@ -197,107 +177,175 @@ const WHY_US = [
     "Post-launch SLA support & maintenance plans",
 ];
 
-// ─── Bento Grid ───────────────────────────────────────────────────────────────
-function BentoGrid() {
+// ─── Unique Tab-Switcher Services Section ────────────────────────────────────
+function MobileServicesSection() {
+    const [active, setActive] = useState(0);
+    const service = SERVICE_PANELS[active];
+
     return (
-        <div
-            className="gap-5"
-            style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)" }}
-        >
-            {BENTO_SERVICES.map((card, i) => (
-                <BentoCard key={card.id} card={card} index={i} />
-            ))}
+        <div className="space-y-10">
+            {/* ── App-icon tab row ── */}
+            <div className="grid grid-cols-3 sm:grid-cols-6 gap-3">
+                {SERVICE_PANELS.map((s, i) => {
+                    const Icon = s.icon;
+                    const isActive = active === i;
+                    return (
+                        <button
+                            key={s.id}
+                            onClick={() => setActive(i)}
+                            className="relative flex flex-col items-center gap-2 p-4 rounded-2xl transition-all duration-300 group"
+                            style={{
+                                background: isActive ? `${s.accent}15` : "transparent",
+                                border: `2px solid ${isActive ? s.accent : "#e2e8f044"}`,
+                            }}
+                        >
+                            {isActive && (
+                                <motion.div
+                                    layoutId="tab-glow"
+                                    className="absolute inset-0 rounded-2xl pointer-events-none"
+                                    style={{ boxShadow: `0 0 20px ${s.accent}40` }}
+                                    transition={{ type: "spring", bounce: 0.2, duration: 0.5 }}
+                                />
+                            )}
+                            <div
+                                className="relative w-12 h-12 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
+                                style={{ backgroundColor: isActive ? s.accent : `${s.accent}20` }}
+                            >
+                                <Icon
+                                    className="w-6 h-6"
+                                    style={{ color: isActive ? "#fff" : s.accent }}
+                                />
+                            </div>
+                            <span
+                                className="text-[10px] font-bold tracking-wide text-center leading-tight uppercase"
+                                style={{ color: isActive ? s.accent : "#94a3b8" }}
+                            >
+                                {s.label.split(" ").slice(0, 2).join(" ")}
+                            </span>
+                        </button>
+                    );
+                })}
+            </div>
+
+            {/* ── Animated showcase panel ── */}
+            <AnimatePresence mode="wait">
+                <motion.div
+                    key={active}
+                    initial={{ opacity: 0, y: 24 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -16 }}
+                    transition={{ duration: 0.45, ease: "easeOut" }}
+                    className="grid grid-cols-1 lg:grid-cols-5 rounded-3xl overflow-hidden min-h-[460px] shadow-xl border border-gray-100"
+                >
+                    {/* Image side */}
+                    <div className="relative lg:col-span-2 min-h-[260px] lg:min-h-0">
+                        <img
+                            src={service.image}
+                            alt={service.label}
+                            className="absolute inset-0 w-full h-full object-cover"
+                        />
+                        <div
+                            className="absolute inset-0"
+                            style={{ background: `linear-gradient(135deg, ${service.accent}cc 0%, ${service.accent}44 60%, transparent 100%)` }}
+                        />
+                        <span
+                            className="absolute bottom-5 left-6 text-[7rem] font-black leading-none text-white/10"
+                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                        >
+                            {String(active + 1).padStart(2, "0")}
+                        </span>
+                        <div className="absolute top-5 left-5">
+                            <span
+                                className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-bold tracking-widest uppercase backdrop-blur-sm"
+                                style={{ backgroundColor: `${service.accent}99` }}
+                            >
+                                {(() => { const Icon = service.icon; return <Icon className="w-3.5 h-3.5" />; })()}
+                                {service.label}
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Content side */}
+                    <div className="lg:col-span-3 bg-white p-10 lg:p-14 flex flex-col justify-center">
+                        <motion.span
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.1 }}
+                            className="inline-block text-xs font-bold tracking-widest uppercase mb-4 px-3 py-1 rounded-full w-fit"
+                            style={{ backgroundColor: `${service.accent}15`, color: service.accent }}
+                        >
+                            {service.tagline}
+                        </motion.span>
+
+                        <motion.h3
+                            initial={{ opacity: 0, x: -10 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: 0.15 }}
+                            className="font-extrabold text-[#0e1b36] text-2xl lg:text-3xl mb-4"
+                            style={{ fontFamily: "'Poppins', sans-serif" }}
+                        >
+                            {service.label}
+                        </motion.h3>
+
+                        <motion.p
+                            initial={{ opacity: 0 }}
+                            animate={{ opacity: 1 }}
+                            transition={{ delay: 0.2 }}
+                            className="text-gray-500 text-base leading-relaxed mb-8"
+                        >
+                            {service.description}
+                        </motion.p>
+
+                        <div className="flex flex-wrap gap-3 mb-10">
+                            {service.features.map((f, fi) => (
+                                <motion.span
+                                    key={fi}
+                                    initial={{ opacity: 0, scale: 0.85 }}
+                                    animate={{ opacity: 1, scale: 1 }}
+                                    transition={{ delay: 0.25 + fi * 0.07 }}
+                                    className="flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold border"
+                                    style={{
+                                        backgroundColor: `${service.accent}08`,
+                                        borderColor: `${service.accent}30`,
+                                        color: "#0e1b36",
+                                    }}
+                                >
+                                    <CheckCircle2Icon className="w-4 h-4 shrink-0" style={{ color: service.accent }} />
+                                    {f}
+                                </motion.span>
+                            ))}
+                        </div>
+
+                        <div className="flex items-center gap-6">
+                            <a
+                                href="/contact"
+                                className="inline-flex items-center gap-2 font-bold text-sm tracking-widest uppercase px-7 py-3.5 rounded-full text-white transition-all duration-300 hover:scale-105 shadow-md"
+                                style={{ backgroundColor: service.accent }}
+                            >
+                                Get a Quote <ArrowRightIcon className="w-4 h-4" />
+                            </a>
+                            <div className="flex items-center gap-2">
+                                {SERVICE_PANELS.map((_, i) => (
+                                    <button
+                                        key={i}
+                                        onClick={() => setActive(i)}
+                                        className="rounded-full transition-all duration-300"
+                                        style={{
+                                            width: active === i ? 24 : 8,
+                                            height: 8,
+                                            backgroundColor: active === i ? service.accent : "#e2e8f0",
+                                        }}
+                                    />
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </motion.div>
+            </AnimatePresence>
         </div>
     );
 }
 
-function BentoCard({ card, index }: { card: typeof BENTO_SERVICES[number]; index: number }) {
-    const ref = useRef<HTMLDivElement>(null);
-    const inView = useInView(ref, { once: true, margin: "-60px" });
-    const isWide = card.colSpan === 3;
-
-    return (
-        <motion.div
-            ref={ref}
-            initial={{ opacity: 0, scale: 0.92, y: 30 }}
-            animate={inView ? { opacity: 1, scale: 1, y: 0 } : {}}
-            transition={{ duration: 0.6, delay: index * 0.08, ease: "easeOut" }}
-            className="relative rounded-3xl overflow-hidden group cursor-pointer"
-            style={{
-                gridColumn: `span ${card.colSpan}`,
-                gridRow: `span ${card.rowSpan}`,
-                minHeight: card.rowSpan === 2 ? 460 : isWide ? 200 : 270,
-            }}
-        >
-            {/* Background image */}
-            <div className="absolute inset-0">
-                <img
-                    src={card.image}
-                    alt=""
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                />
-            </div>
-
-            {/* Gradient overlay */}
-            <div className={`absolute inset-0 bg-gradient-to-br ${card.gradient} opacity-90 group-hover:opacity-95 transition-opacity duration-500`} />
-
-            {/* Noise texture overlay for premium feel */}
-            <div className="absolute inset-0 opacity-[0.04]" style={{
-                backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
-                backgroundSize: "200px 200px",
-            }} />
-
-            {/* Content */}
-            <div className={`relative z-10 h-full flex flex-col justify-between p-7 ${card.textColor}`}>
-                <div>
-                    <div className="flex items-start justify-between mb-5">
-                        <div
-                            className="w-11 h-11 rounded-2xl flex items-center justify-center mb-1"
-                            style={{ backgroundColor: "rgba(255,255,255,0.15)" }}
-                        >
-                            <card.icon className="w-5 h-5" />
-                        </div>
-                        <span className="text-xs font-bold tracking-wider opacity-70 uppercase pt-1">
-                            {card.tagline}
-                        </span>
-                    </div>
-
-                    <h3 className="font-extrabold text-2xl mb-3" style={{ fontFamily: "'Poppins', sans-serif" }}>
-                        {card.label}
-                    </h3>
-                    <p className="text-sm leading-relaxed opacity-80 mb-5">
-                        {card.description}
-                    </p>
-                </div>
-
-                {/* Features — shown animated on large cards */}
-                <div className="space-y-2">
-                    {card.features.map((f, fi) => (
-                        <motion.div
-                            key={fi}
-                            initial={{ opacity: 0, x: -12 }}
-                            animate={inView ? { opacity: 1, x: 0 } : {}}
-                            transition={{ delay: 0.3 + index * 0.06 + fi * 0.07 }}
-                            className="flex items-center gap-2"
-                        >
-                            <CheckCircle2Icon className="w-4 h-4 opacity-80 shrink-0" />
-                            <span className="text-xs font-semibold opacity-90">{f}</span>
-                        </motion.div>
-                    ))}
-                    <motion.a
-                        href="/contact"
-                        initial={{ opacity: 0 }}
-                        animate={inView ? { opacity: 1 } : {}}
-                        transition={{ delay: 0.5 + index * 0.06 }}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase mt-4 opacity-80 hover:opacity-100 transition-opacity"
-                    >
-                        Get Started <ArrowRightIcon className="w-3.5 h-3.5" />
-                    </motion.a>
-                </div>
-            </div>
-        </motion.div>
-    );
-}
 
 // ─── Zigzag Process ────────────────────────────────────────────────────────────
 function ZigzagProcess() {
@@ -512,7 +560,7 @@ export const MobileAppDevelopment = () => {
                             Six specialisations that cover every layer of your mobile product — from pixel-perfect UI to cloud-scale infrastructure.
                         </motion.p>
                     </div>
-                    <BentoGrid />
+                    <MobileServicesSection />
                 </div>
             </section>
 
