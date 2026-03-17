@@ -1,6 +1,5 @@
-import { PageSection } from "../../components/shared/PageSection";
 import { motion } from "framer-motion";
-import { Shield, Database, Eye, Share2, Lock, UserCheck, Cookie, Globe, Baby, Bell, Mail, Phone, MapPin, CheckCircle } from "lucide-react";
+import { Database, Eye, Share2, Lock, UserCheck, Cookie, Globe, Baby, Bell, Mail, Phone, MapPin, CheckCircle, Shield } from "lucide-react";
 
 const sections = [
     {
@@ -82,156 +81,180 @@ const sections = [
 
 export const PrivacyPolicy = () => {
     return (
-        <main className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] overflow-x-hidden">
+        <main className="bg-[#1a1f3a] overflow-x-hidden">
             {/* Hero Section */}
-            {/* Hero Section */}
-            <section className="relative h-[300px] flex items-center overflow-hidden">
-                {/* Background Pattern */}
-                <div className="absolute inset-0">
-                    <img src="/bg-pheader.jpg" alt="Background Pattern" className="w-full h-full object-cover" />
+            <section className="relative pt-[120px] pb-20 lg:pt-32 lg:pb-24 overflow-hidden">
+                {/* Dynamic Background orbs */}
+                <div className="absolute inset-0 pointer-events-none">
+                     <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-cyan-500/20 rounded-full blur-[100px] animate-pulse" />
+                     <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-[100px] animate-pulse delay-1000" />
+                     <div className="absolute top-[20%] right-[10%] w-72 h-72 bg-pink-500/10 rounded-full blur-[80px]" />
                 </div>
 
-                <div className="relative z-10 w-full max-w-7xl mx-auto px-4 md:px-8 lg:px-16 flex flex-col md:flex-row justify-between items-center h-full">
-                    <motion.h1
-                        initial={{ opacity: 0, x: -20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        className="text-white text-4xl md:text-5xl font-bold tracking-wide"
-                    >
-                        Privacy Policy
-                    </motion.h1>
+                <div className="relative z-10 container mx-auto px-6 text-center">
                     <motion.div
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: 0.2 }}
-                        className="flex items-center gap-2 text-sm font-semibold tracking-wider mt-4 md:mt-0"
+                        initial={{ opacity: 0, y: -20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6 }}
+                        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm mb-6"
                     >
-                        <span className="text-white hover:text-cyan-400 cursor-pointer uppercase transition-colors">Home</span>
-                        <span className="text-cyan-400">▶</span>
-                        <span className="text-white uppercase">Privacy Policy</span>
+                        <Shield className="w-4 h-4 text-cyan-400" />
+                        <span className="text-sm font-medium text-cyan-400 tracking-wide uppercase">Legal Documentation</span>
                     </motion.div>
+
+                    <motion.h1
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.2, duration: 0.6 }}
+                        className="text-4xl md:text-5xl lg:text-7xl font-bold text-white mb-6 tracking-tight"
+                        style={{ fontFamily: "'Poppins', sans-serif" }}
+                    >
+                        Privacy <span className="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-400">Policy</span>
+                    </motion.h1>
+
+                    <motion.p
+                        initial={{ opacity: 0, y: 20 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ delay: 0.3, duration: 0.6 }}
+                        className="text-lg md:text-xl text-gray-300 max-w-2xl mx-auto leading-relaxed"
+                    >
+                        At Sofast Tech, your privacy is our priority. This policy outlines how we handle your data with transparency and security.
+                        <br/>
+                        <span className="text-sm text-gray-400 block mt-4">Last updated: January 11, 2026</span>
+                    </motion.p>
                 </div>
             </section>
 
-            {/* Introduction */}
-            <PageSection backgroundColor="bg-white">
-                <div className="max-w-4xl mx-auto">
+            {/* Main Content Container */}
+            <div className="relative z-10 bg-white rounded-t-[40px] lg:rounded-t-[60px] px-6 py-16 lg:py-24 shadow-[0_-20px_40px_-15px_rgba(0,0,0,0.3)]">
+                <div className="container mx-auto max-w-6xl">
+                    
+                    {/* Intro Card */}
                     <motion.div
-                        initial={{ opacity: 0, y: 30 }}
+                        initial={{ opacity: 0, y: 20 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         viewport={{ once: true }}
-                        className="bg-gradient-to-br from-cyan-50 to-purple-50 rounded-3xl p-8 lg:p-10 border border-cyan-500/20 mb-12"
+                        className="bg-gradient-to-r from-cyan-50 to-purple-50 rounded-3xl p-8 lg:p-12 mb-16 text-center border border-cyan-100"
                     >
-                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-700 text-lg leading-relaxed">
-                            At Sofast Tech, we are committed to protecting your privacy and ensuring the security of your personal information. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website or use our services.
+                        <p className="[font-family:'Poppins',Helvetica] text-lg md:text-xl text-gray-700 leading-relaxed font-medium">
+                            &quot;We are committed to protecting your privacy and ensuring the security of your personal information. This page explains our practices in plain, simple language.&quot;
                         </p>
                     </motion.div>
 
-                    {/* Sections */}
-                    <div className="space-y-12">
+                    {/* Grid Layout */}
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-16">
                         {sections.map((section, index) => (
                             <motion.div
                                 key={index}
-                                initial={{ opacity: 0, y: 30 }}
+                                initial={{ opacity: 0, y: 20 }}
                                 whileInView={{ opacity: 1, y: 0 }}
                                 viewport={{ once: true }}
                                 transition={{ delay: index * 0.1 }}
-                                className="group"
+                                className={`group relative bg-white rounded-3xl p-8 border border-gray-100 shadow-sm hover:shadow-xl hover:border-cyan-200 transition-all duration-300 ${section.subsections ? 'md:col-span-2' : ''}`}
                             >
-                                <div className="flex items-start gap-4 mb-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
-                                        <section.icon className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div className="flex-1">
-                                        <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl">
+                                <div className="absolute top-0 right-0 p-8 opacity-5 group-hover:opacity-10 transition-opacity transform group-hover:scale-110 duration-500">
+                                    <section.icon className="w-24 h-24" />
+                                </div>
+
+                                <div className="flex flex-col h-full">
+                                    <div className="flex items-center gap-4 mb-6">
+                                        <div className="w-14 h-14 rounded-2xl bg-cyan-50 group-hover:bg-cyan-100 flex items-center justify-center flex-shrink-0 transition-colors duration-300 shadow-sm">
+                                            <section.icon className="w-7 h-7 text-cyan-600 group-hover:text-cyan-700 transition-colors" />
+                                        </div>
+                                        <h2 className="[font-family:'Poppins',Helvetica] text-2xl font-bold text-gray-900 group-hover:text-cyan-900 transition-colors">
                                             {index + 1}. {section.title}
                                         </h2>
                                     </div>
-                                </div>
 
-                                <div className="ml-16 space-y-4">
-                                    {section.content && (
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                            {section.content}
-                                        </p>
-                                    )}
+                                    <div className="space-y-4 flex-grow">
+                                        {section.content && (
+                                            <p className="[font-family:'Poppins',Helvetica] text-gray-600 leading-relaxed">
+                                                {section.content}
+                                            </p>
+                                        )}
 
-                                    {section.points && (
-                                        <ul className="space-y-3">
-                                            {section.points.map((point, idx) => (
-                                                <li key={idx} className="flex items-start gap-3 group/item">
-                                                    <CheckCircle className="w-5 h-5 text-cyan-500 mt-0.5 flex-shrink-0 group-hover/item:scale-110 transition-transform" />
-                                                    <span className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                                        {point}
-                                                    </span>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    )}
+                                        {section.points && (
+                                            <ul className="space-y-3 mt-4">
+                                                {section.points.map((point, idx) => (
+                                                    <li key={idx} className="flex items-start gap-3">
+                                                        <div className="mt-1 w-5 h-5 rounded-full bg-cyan-100 text-cyan-600 flex items-center justify-center flex-shrink-0 text-xs">✓</div>
+                                                        <span className="[font-family:'Poppins',Helvetica] text-gray-600 font-medium">{point}</span>
+                                                    </li>
+                                                ))}
+                                            </ul>
+                                        )}
 
-                                    {section.subsections && (
-                                        <div className="space-y-6 mt-6">
-                                            {section.subsections.map((sub, idx) => (
-                                                <div key={idx} className="bg-gradient-to-br from-gray-50 to-white rounded-2xl p-6 border border-gray-200">
-                                                    <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 text-xl mb-3">
-                                                        {sub.title}
-                                                    </h3>
-                                                    <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed">
-                                                        {sub.content}
-                                                    </p>
-                                                </div>
-                                            ))}
-                                        </div>
-                                    )}
+                                        {section.subsections && (
+                                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                                                {section.subsections.map((sub, idx) => (
+                                                    <div key={idx} className="bg-gray-50 rounded-2xl p-6 border border-gray-100 group-hover:bg-white/80 transition-colors">
+                                                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-gray-900 mb-2">
+                                                            {sub.title}
+                                                        </h3>
+                                                        <p className="[font-family:'Poppins',Helvetica] text-gray-600 text-sm leading-relaxed">
+                                                            {sub.content}
+                                                        </p>
+                                                    </div>
+                                                ))}
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </motion.div>
                         ))}
+                    </div>
 
-                        {/* Contact Section */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 30 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="border-t border-gray-200 pt-12"
-                        >
-                            <h2 className="[font-family:'Poppins',Helvetica] font-bold text-gray-900 text-2xl lg:text-3xl mb-6">
-                                10. Contact Us
+                    {/* Contact Section - Full Width Feature Block */}
+                     <motion.div
+                        initial={{ opacity: 0, scale: 0.95 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        viewport={{ once: true }}
+                        className="bg-[#1a1f3a] rounded-3xl p-8 lg:p-12 text-white relative overflow-hidden"
+                    >
+                         <div className="absolute top-0 right-0 w-64 h-64 bg-cyan-500/10 rounded-full blur-3xl" />
+                         <div className="absolute bottom-0 left-0 w-64 h-64 bg-purple-500/10 rounded-full blur-3xl" />
+
+                         <div className="relative z-10">
+                            <h2 className="[font-family:'Poppins',Helvetica] text-3xl font-bold mb-8 flex items-center gap-3">
+                                <span className="text-cyan-400">10.</span> Contact Us
                             </h2>
-                            <p className="[font-family:'Poppins',Helvetica] font-normal text-gray-600 text-base leading-relaxed mb-6">
-                                If you have any questions about this Privacy Policy, please contact us:
-                            </p>
-                            <div className="bg-gradient-to-br from-[#1a1f3a] via-[#252b4a] to-[#1a1f3a] rounded-3xl p-8 text-white space-y-4 shadow-2xl border border-cyan-500/20">
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                                        <Mail className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-sm">Email</p>
-                                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg">privacy@sofasttech.com</p>
+                            
+                            <div className="grid md:grid-cols-2 gap-12 items-center">
+                                <div className="space-y-6">
+                                    <p className="text-gray-300 text-lg leading-relaxed">
+                                        If you have any questions about this Privacy Policy, please reach out to our team. We're here to help you understand your data rights.
+                                    </p>
+                                    <div className="space-y-4">
+                                        {[
+                                            { icon: Mail, label: "Email", value: "privacy@sofasttech.com" },
+                                            { icon: Phone, label: "Phone", value: "+94 77 375 7039" },
+                                            { icon: MapPin, label: "Address", value: "123 Queen Street, Auckland CBD" },
+                                        ].map((item, idx) => (
+                                            <div key={idx} className="flex items-center gap-4 group/item cursor-pointer">
+                                                <div className="w-10 h-10 rounded-xl bg-white/5 group-hover/item:bg-white/10 flex items-center justify-center transition-colors">
+                                                    <item.icon className="w-5 h-5 text-cyan-400" />
+                                                </div>
+                                                <div>
+                                                    <p className="text-gray-400 text-xs uppercase tracking-widest">{item.label}</p>
+                                                    <p className="text-white font-bold">{item.value}</p>
+                                                </div>
+                                            </div>
+                                        ))}
                                     </div>
                                 </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-600 flex items-center justify-center flex-shrink-0">
-                                        <Phone className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-sm">Phone</p>
-                                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg">+94 713249222</p>
-                                    </div>
-                                </div>
-                                <div className="flex items-center gap-4">
-                                    <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 to-purple-600 flex items-center justify-center flex-shrink-0">
-                                        <MapPin className="w-6 h-6 text-white" />
-                                    </div>
-                                    <div>
-                                        <p className="[font-family:'Poppins',Helvetica] font-normal text-white/60 text-sm">Address</p>
-                                        <p className="[font-family:'Poppins',Helvetica] font-semibold text-white text-lg">Level 35, World Trade Center, Colombo 01, Sri Lanka</p>
-                                    </div>
+                                <div className="bg-white/5 rounded-3xl p-8 border border-white/10 backdrop-blur-sm relative overflow-hidden group">
+                                    <div className="absolute -top-10 -right-10 w-32 h-32 bg-cyan-500/20 rounded-full blur-2xl group-hover:scale-150 transition-transform duration-700" />
+                                    <CheckCircle className="w-12 h-12 text-cyan-400 mb-6" />
+                                    <p className="text-white text-xl font-bold mb-3">Your Rights Guaranteed</p>
+                                    <p className="text-gray-400 text-sm leading-relaxed">
+                                        We respect GDPR, CCPA, and global privacy standards. You can request a copy of your data or its deletion at any time by contacting us.
+                                    </p>
                                 </div>
                             </div>
-                        </motion.div>
-                    </div>
+                         </div>
+                    </motion.div>
                 </div>
-            </PageSection>
+            </div>
         </main>
     );
 };

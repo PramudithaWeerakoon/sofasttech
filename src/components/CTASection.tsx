@@ -1,4 +1,5 @@
 import { motion } from "motion/react";
+import { Link } from "react-router-dom";
 
 export const CTASection = () => {
     return (
@@ -36,15 +37,17 @@ export const CTASection = () => {
                     NEED A CONSULTATION?
                 </motion.h2>
 
-                <motion.button
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: 0.2 }}
-                    className="bg-white hover:bg-[#00d4ff] text-[#0e1b36] hover:text-white font-bold text-sm md:text-base px-12 py-5 rounded-full shadow-lg transition-all duration-300 tracking-widest uppercase transform hover:-translate-y-1"
-                >
-                    CONTACT US
-                </motion.button>
+                <Link to="/contact">
+                    <motion.button
+                        initial={{ opacity: 0, y: 20 }}
+                        whileInView={{ opacity: 1, y: 0 }}
+                        viewport={{ once: true }}
+                        transition={{ duration: 0.5, delay: 0.2 }}
+                        className="bg-white hover:bg-[#00d4ff] text-[#0e1b36] hover:text-white font-bold text-sm md:text-base px-12 py-5 rounded-full shadow-lg transition-all duration-300 tracking-widest uppercase transform hover:-translate-y-1"
+                    >
+                        CONTACT US
+                    </motion.button>
+                </Link>
             </div>
         </section>
     );

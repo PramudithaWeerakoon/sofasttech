@@ -6,7 +6,6 @@ import {
     ShieldCheckIcon,
     RefreshCwIcon,
     SparklesIcon,
-    Code2Icon,
 } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -82,11 +81,7 @@ const PROCESS_STEPS = [
     },
 ];
 
-const TECH_ITEMS = [
-    "AWS", "Google Cloud", "Azure", "Docker", "Kubernetes", "Terraform",
-    "React", "Node.js", "Python", "TypeScript", "GraphQL", "PostgreSQL",
-    "Redis", "Kafka", "Elasticsearch", "Microservices", "CI/CD"
-];
+
 
 
 // ─── Main Page Component ───────────────────────────────────────────────────────
@@ -96,17 +91,45 @@ export const CustomSoftware = () => {
 
             {/* ── MASSIVE TYPOGRAPHY HERO ───────────────────────────────────────── */}
             <section className="relative pt-32 lg:pt-40 pb-24 lg:pb-32 flex flex-col items-center justify-center text-center px-4 overflow-hidden bg-slate-50">
-                {/* Background animated gradients */}
-                <div className="absolute inset-0 pointer-events-none overflow-hidden flex items-center justify-center">
+                {/* Background animated gradients - Mesh Gradient Effect */}
+                <div className="absolute inset-0 pointer-events-none overflow-hidden">
                     <motion.div
-                        animate={{ scale: [1, 1.1, 1], rotate: [0, 90, 0] }}
-                        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
-                        className="w-[600px] h-[600px] sm:w-[800px] sm:h-[800px] bg-gradient-to-tr from-indigo-500/10 via-purple-500/10 to-transparent blur-[120px] rounded-full absolute"
+                        animate={{
+                            x: [0, 100, 0],
+                            y: [0, 50, 0],
+                            scale: [1, 1.2, 1],
+                        }}
+                        transition={{ duration: 20, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute -top-[10%] -left-[10%] w-[50%] h-[50%] bg-indigo-500/10 blur-[120px] rounded-full"
                     />
                     <motion.div
-                        animate={{ scale: [1, 1.2, 1], rotate: [0, -90, 0] }}
-                        transition={{ duration: 30, repeat: Infinity, ease: "linear" }}
-                        className="w-[500px] h-[500px] sm:w-[700px] sm:h-[700px] bg-gradient-to-tr from-cyan-500/10 to-blue-500/10 blur-[100px] rounded-full absolute"
+                        animate={{
+                            x: [0, -80, 0],
+                            y: [0, 120, 0],
+                            scale: [1, 1.1, 1],
+                        }}
+                        transition={{ duration: 25, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute top-[20%] -right-[10%] w-[45%] h-[45%] bg-cyan-500/10 blur-[100px] rounded-full"
+                    />
+                    <motion.div
+                        animate={{
+                            x: [0, 50, 0],
+                            y: [0, -100, 0],
+                        }}
+                        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute -bottom-[10%] left-[20%] w-[40%] h-[40%] bg-purple-500/10 blur-[110px] rounded-full"
+                    />
+                    
+                    {/* Floating Geometric Shapes for Depth */}
+                    <motion.div 
+                        animate={{ y: [0, -20, 0], rotate: 45 }}
+                        transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute top-1/4 left-10 w-12 h-12 border-2 border-indigo-200/30 rounded-lg hidden lg:block"
+                    />
+                    <motion.div 
+                        animate={{ y: [0, 25, 0], rotate: -20 }}
+                        transition={{ duration: 7, repeat: Infinity, ease: "easeInOut" }}
+                        className="absolute bottom-1/3 right-12 w-16 h-16 border-2 border-cyan-200/30 rounded-full hidden lg:block"
                     />
                 </div>
 
@@ -121,10 +144,10 @@ export const CustomSoftware = () => {
                         <span className="text-sm font-bold text-slate-700 tracking-widest uppercase">Bespoke Enterprise Systems</span>
                     </div>
 
-                    <h1 className="font-extrabold text-white text-4xl md:text-6xl lg:text-7xl mb-6 leading-[1.1] uppercase drop-shadow-lg" style={{ fontFamily: "'Poppins', sans-serif", color: "#0e1b36" }}>
+                    <h1 className="font-extrabold text-[#0e1b36] text-5xl md:text-7xl lg:text-8xl mb-8 leading-[1.05] tracking-tight uppercase" style={{ fontFamily: "'Poppins', sans-serif" }}>
                         Architected for <br className="hidden sm:block" />
-                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-cyan-500">
-                            Unprecedented Scale.
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-cyan-500 drop-shadow-sm">
+                            Peak Performance.
                         </span>
                     </h1>
 
@@ -133,12 +156,7 @@ export const CustomSoftware = () => {
                     </p>
 
                     <div className="flex flex-col sm:flex-row gap-5 justify-center mt-4 mb-20">
-                        <a
-                            href="/contact"
-                            className="inline-flex items-center justify-center gap-2 bg-[#0e1b36] text-white font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-indigo-600 transition-all duration-300 shadow-lg hover:shadow-xl"
-                        >
-                            Start Your Project <ArrowRightIcon className="w-4 h-4" />
-                        </a>
+
                         <a
                             href="#deck"
                             className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full border border-slate-200 hover:border-indigo-300 hover:bg-slate-50 transition-all duration-300"
@@ -196,18 +214,20 @@ export const CustomSoftware = () => {
                     {/* Stacking Cards Container */}
                     <div className="relative pb-32">
                         {SERVICES.map((card, idx) => (
-                            <div
-                                key={card.id}
-                                className={`sticky w-full rounded-[2.5rem] sm:rounded-[3.5rem] shadow-[0_20px_50px_-20px_rgba(0,0,0,0.15)] border border-slate-200/50 p-8 sm:p-14 lg:p-20 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center bg-white/95 backdrop-blur-xl transition-all mb-16 last:mb-0`}
-                                style={{
-                                    top: `calc(10vh + ${idx * 30}px)`, // Dynamic offset creates the deck stacking
-                                    zIndex: idx + 10,
-                                }}
-                            >
+                                <div
+                                    key={card.id}
+                                    className={`sticky w-full rounded-[2.5rem] sm:rounded-[3.5rem] shadow-[0_40px_80px_-20px_rgba(0,0,0,0.1)] border border-white/40 p-8 sm:p-14 lg:p-20 flex flex-col lg:flex-row gap-12 lg:gap-20 items-center bg-white/60 backdrop-blur-[40px] transition-all hover:bg-white/80 group/card mb-16 last:mb-0`}
+                                    style={{
+                                        top: `calc(12vh + ${idx * 30}px)`, // Dynamic offset creates the deck stacking
+                                        zIndex: idx + 10,
+                                    }}
+                                >
+                                    {/* Subtle internal glow on hover */}
+                                    <div className="absolute inset-0 rounded-[2.5rem] sm:rounded-[3.5rem] bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover/card:opacity-100 transition-opacity pointer-events-none" />
                                 {/* Left Hand: Content */}
                                 <div className="w-full lg:w-1/2 space-y-8 lg:space-y-10 order-2 lg:order-1">
-                                    <div className={`w-20 h-20 rounded-[1.5rem] flex items-center justify-center bg-gradient-to-br ${card.gradient} text-white shadow-2xl shadow-${card.gradient.split('to-')[1]}/30`}>
-                                        <card.icon className="w-10 h-10" />
+                                    <div className={`w-24 h-24 rounded-[2rem] flex items-center justify-center bg-gradient-to-br ${card.gradient} text-white shadow-2xl shadow-${card.gradient.split('to-')[1]}/40 group-hover/card:scale-110 transition-transform duration-500`}>
+                                        <card.icon className="w-12 h-12" />
                                     </div>
                                     <h3 className="font-extrabold text-[#0e1b36] text-2xl lg:text-3xl mb-4" style={{ fontFamily: "'Poppins', sans-serif" }}>
                                         {card.title}
@@ -283,22 +303,28 @@ export const CustomSoftware = () => {
                         </motion.h2>
                     </div>
 
-                    <div className="max-w-6xl mx-auto space-y-4">
+                    <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
                         {PROCESS_STEPS.map((step, i) => (
                             <motion.div
                                 key={i}
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
+                                initial={{ opacity: 0, scale: 0.95 }}
+                                whileInView={{ opacity: 1, scale: 1 }}
                                 viewport={{ once: true, margin: "-50px" }}
-                                transition={{ duration: 0.6, delay: i * 0.1 }}
-                                className="flex flex-col md:flex-row gap-6 md:gap-16 items-start py-10 md:py-16 border-b border-slate-100 last:border-0 hover:bg-slate-50 transition-colors rounded-3xl md:px-12 group"
+                                transition={{ duration: 0.5, delay: i * 0.1 }}
+                                className="relative p-8 lg:p-12 rounded-[2.5rem] bg-slate-50 border border-slate-200/60 hover:bg-white hover:shadow-[0_30px_60px_-15px_rgba(0,0,0,0.1)] hover:border-indigo-200 transition-all duration-500 group"
                             >
-                                <div className="text-6xl md:text-7xl font-extrabold text-slate-200 leading-none shrink-0 group-hover:text-indigo-100 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                                {/* Floating Number Asset */}
+                                <div className="absolute -top-6 -left-6 w-20 h-20 rounded-3xl bg-white shadow-xl flex items-center justify-center text-4xl font-black text-indigo-600 border border-slate-100 group-hover:bg-indigo-600 group-hover:text-white transition-colors duration-500" style={{ fontFamily: "'Poppins', sans-serif" }}>
                                     {step.num}
                                 </div>
-                                <div className="pt-2 md:pt-4">
-                                    <h3 className="font-extrabold text-[#0e1b36] text-xl mb-2 group-hover:text-indigo-600 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>{step.title}</h3>
-                                    <p className="text-gray-500 text-sm leading-relaxed max-w-2xl">{step.desc}</p>
+                                <div className="mt-6 md:mt-8">
+                                    <h3 className="font-extrabold text-[#0e1b36] text-2xl mb-4 group-hover:text-indigo-600 transition-colors" style={{ fontFamily: "'Poppins', sans-serif" }}>{step.title}</h3>
+                                    <p className="text-gray-500 text-base leading-relaxed">{step.desc}</p>
+                                </div>
+                                
+                                {/* Corner Accent */}
+                                <div className="absolute bottom-6 right-6 opacity-0 group-hover:opacity-100 transition-opacity duration-500">
+                                    <SparklesIcon className="w-6 h-6 text-indigo-400" />
                                 </div>
                             </motion.div>
                         ))}
@@ -306,50 +332,48 @@ export const CustomSoftware = () => {
                 </div>
             </section>
 
-            {/* ── TECH MARQUEE ─────────────────────────────────────────────────── */}
-            <section className="py-24 bg-slate-50 border-y border-slate-200 overflow-hidden">
-                <div className="text-center mb-16">
-                    <h3 className="text-xs font-black tracking-widest uppercase text-slate-400">Our Certified Stack</h3>
-                </div>
 
-                <div className="relative">
-                    <div className="absolute left-0 top-0 bottom-0 w-32 sm:w-64 bg-gradient-to-r from-slate-50 to-transparent z-10 pointer-events-none" />
-                    <div className="absolute right-0 top-0 bottom-0 w-32 sm:w-64 bg-gradient-to-l from-slate-50 to-transparent z-10 pointer-events-none" />
-
-                    <motion.div
-                        className="flex gap-6 w-max"
-                        animate={{ x: ["0%", "-50%"] }}
-                        transition={{ duration: 45, repeat: Infinity, ease: "linear" }}
-                    >
-                        {[...TECH_ITEMS, ...TECH_ITEMS].map((item, i) => (
-                            <div key={i} className="flex items-center gap-3 px-8 py-5 rounded-2xl bg-white border border-slate-200 shadow-sm text-slate-700 font-bold text-base hover:border-indigo-300 transition-colors group cursor-default">
-                                <Code2Icon className="w-5 h-5 text-indigo-500 group-hover:text-indigo-600" />
-                                {item}
-                            </div>
-                        ))}
-                    </motion.div>
-                </div>
-            </section>
 
             {/* ── CTA SECTION ───────────────────────────────────────────────────── */}
-            <section className="py-32 bg-white">
+            <section className="py-32 bg-slate-50">
                 <div className="max-w-6xl mx-auto px-4 sm:px-6">
-                    <div className="relative rounded-[3rem] sm:rounded-[4rem] overflow-hidden bg-slate-900 border border-slate-800 py-24 px-8 text-center shadow-[0_30px_60px_-15px_rgba(0,0,0,0.3)]">
-                        {/* Glow effects */}
-                        <div className="absolute top-0 right-0 w-[500px] sm:w-[800px] h-[500px] sm:h-[800px] bg-indigo-500/20 blur-[130px] rounded-full translate-x-1/3 -translate-y-1/3 pointer-events-none" />
-                        <div className="absolute bottom-0 left-0 w-[400px] sm:w-[600px] h-[400px] sm:h-[600px] bg-cyan-500/15 blur-[100px] rounded-full -translate-x-1/3 translate-y-1/3 pointer-events-none" />
+                    <div className="relative rounded-[3.5rem] overflow-hidden bg-[#0e1b36] py-28 px-8 text-center shadow-[0_40px_100px_-20px_rgba(14,27,54,0.4)]">
+                        {/* Dynamic Mesh Glows */}
+                        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-indigo-500/30 blur-[120px] rounded-full translate-x-1/2 -translate-y-1/2 pointer-events-none" />
+                        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-500/20 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2 pointer-events-none" />
 
                         <div className="relative z-10">
-                            <h2 className="font-extrabold text-white text-4xl lg:text-5xl mb-6 leading-tight" style={{ fontFamily: "'Poppins', sans-serif" }}>Ready to orchestrate scale?</h2>
-                            <p className="text-white/85 text-xl max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
-                                Let's discuss your technical challenges and architect a solution that drives your business forward securely and rapidly.
-                            </p>
-                            <a
-                                href="/contact"
-                                className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-[#0e1b36] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl"
+                            <motion.h2 
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                className="font-extrabold text-white text-4xl md:text-5xl lg:text-6xl mb-8 leading-tight tracking-tight" 
+                                style={{ fontFamily: "'Poppins', sans-serif" }}
                             >
-                                Schedule Free Discovery Call <ArrowRightIcon className="w-4 h-4" />
-                            </a>
+                                Ready to orchestrate <span className="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400">scale?</span>
+                            </motion.h2>
+                            <motion.p 
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.1 }}
+                                className="text-white/80 text-xl max-w-2xl mx-auto mb-12 leading-relaxed"
+                            >
+                                Let's discuss your technical challenges and architect a solution that drives your business forward securely and rapidly.
+                            </motion.p>
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                whileInView={{ opacity: 1, y: 0 }}
+                                viewport={{ once: true }}
+                                transition={{ delay: 0.2 }}
+                            >
+                                <a
+                                    href="/contact"
+                                    className="inline-flex items-center justify-center gap-3 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-12 py-6 rounded-full hover:scale-105 transition-all duration-300 shadow-2xl hover:shadow-white/20"
+                                >
+                                    Schedule Free Discovery <ArrowRightIcon className="w-5 h-5" />
+                                </a>
+                            </motion.div>
                         </div>
                     </div>
                 </div>

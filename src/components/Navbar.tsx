@@ -1,11 +1,12 @@
 "use client";
 import { useState } from "react";
-import { Menu, X, ChevronDown, Mail, Clock, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
+import { Menu, X, ChevronDown } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, AnimatePresence } from "motion/react";
 
 const companyLinks = [
     { label: "About Us", href: "/about" },
+    { label: "Contact Us", href: "/contact" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
 ];
@@ -16,12 +17,7 @@ const servicesLinks = [
     { label: "Custom Software Development", href: "/services/custom-software" },
 ];
 
-const howToStartLinks = [
-    { label: "You Asked", href: "/how-to-start#you-asked" },
-    { label: "We Proceed", href: "/how-to-start#we-proceed" },
-    { label: "Negotiate", href: "/how-to-start#negotiate" },
-    { label: "You Get", href: "/how-to-start#you-get" },
-];
+
 
 export const Navbar = () => {
     const [isOpen, setIsOpen] = useState(false);
@@ -37,36 +33,12 @@ export const Navbar = () => {
                 <div className="px-8 lg:px-16 xl:px-24 2xl:px-32 flex items-center justify-between">
                     {/* Left - Contact Info */}
                     <div className="flex items-center gap-6 text-sm">
-                        <div className="flex items-center gap-2">
-                            <Mail className="w-4 h-4" />
-                            <span>info@sofasttech.com</span>
-                        </div>
-                        <div className="flex items-center gap-2">
-                            <Clock className="w-4 h-4" />
-                            <span>Mon - Sat: 8.00 am - 7.00 pm</span>
-                        </div>
+                        {/* Contact info removed */}
                     </div>
 
                     {/* Right - Social & CTA */}
                     <div className="flex items-center gap-4">
-                        <span className="text-sm">We are creative, ambitious and ready for challenges!</span>
-                        <a href="#" className={`text-[#00d4ff] transition-colors text-sm font-semibold ${isHome ? 'hover:text-[#0056D2]' : 'hover:text-white'}`}>
-                            Hire Us
-                        </a>
-                        <div className={`flex items-center gap-3 ml-4 border-l pl-4 ${isHome ? 'border-white/20' : 'border-white/20'}`}>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">
-                                <Facebook className="w-4 h-4" />
-                            </a>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">
-                                <Twitter className="w-4 h-4" />
-                            </a>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">
-                                <Linkedin className="w-4 h-4" />
-                            </a>
-                            <a href="#" className="hover:text-[#00d4ff] transition-colors">
-                                <Instagram className="w-4 h-4" />
-                            </a>
-                        </div>
+                        {/* CTA and Social icons removed */}
                     </div>
                 </div>
             </div>
@@ -146,14 +118,14 @@ export const Navbar = () => {
 
                         <div className="flex flex-col">
                             <span className={`${isHome ? 'text-white/60' : 'text-white/60'} text-xs`}>Have Any Questions?</span>
-                            <a href="tel:+18004564923" className={`${isHome ? 'text-white' : 'text-white'} font-semibold hover:text-[#00d4ff] transition-colors`}>
-                                +1-800-456-4923
+                            <a href="tel:+94773757039" className={`${isHome ? 'text-white' : 'text-white'} font-semibold hover:text-[#00d4ff] transition-colors`}>
+                                +94 77 375 7039
                             </a>
                         </div>
 
-                        <button className="bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
+                        <Link to="/contact" className="bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-semibold px-6 py-3 rounded-full transition-all duration-300 shadow-lg hover:shadow-xl">
                             FREE QUOTE
-                        </button>
+                        </Link>
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -189,7 +161,7 @@ export const Navbar = () => {
                             className="fixed top-[92px] left-0 right-0 z-[200] bg-white border-b border-gray-200 shadow-2xl max-h-[calc(100vh-92px)] overflow-y-auto"
                         >
                             <div className="container mx-auto px-8 lg:px-16 xl:px-24 2xl:px-32 py-12">
-                                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
                                     {/* Company Section */}
                                     <div>
                                         <h3 className="text-2xl font-bold text-[#16205e] mb-6 uppercase border-b-4 border-[#ff9900] pb-2 inline-block">
@@ -232,26 +204,22 @@ export const Navbar = () => {
                                         </ul>
                                     </div>
 
-                                    {/* How to Start Section */}
-                                    <div>
-                                        <h3 className="text-2xl font-bold text-[#16205e] mb-6 uppercase border-b-4 border-[#ff9900] pb-2 inline-block">
-                                            How to Start
-                                        </h3>
-                                        <ul className="space-y-4 mt-6">
-                                            {howToStartLinks.map((link) => (
-                                                <li key={link.label}>
-                                                    <Link
-                                                        to={link.href}
-                                                        onClick={() => setIsOpen(false)}
-                                                        className="group relative flex items-center gap-2 text-lg font-semibold text-[#16205e] hover:text-[#ff9900] transition-colors py-2"
-                                                    >
-                                                        <span className="absolute left-0 bottom-0 w-0 h-0.5 bg-[#ff9900] group-hover:w-full transition-all duration-300"></span>
-                                                        {link.label}
-                                                    </Link>
-                                                </li>
-                                            ))}
-                                        </ul>
+
+                                </div>
+
+                                {/* Mobile CTA Section */}
+                                <div className="mt-12 pt-12 border-t border-gray-100 flex flex-col items-center gap-6">
+                                    <div className="text-center">
+                                        <p className="text-[#16205e]/60 text-sm mb-1 uppercase tracking-widest font-medium">Ready to start?</p>
+                                        <p className="text-[#16205e] font-bold text-lg">+94 77 375 7039</p>
                                     </div>
+                                    <Link 
+                                        to="/contact" 
+                                        onClick={() => setIsOpen(false)}
+                                        className="w-full max-w-xs bg-[#00d4ff] hover:bg-[#00b4d8] text-white font-bold text-center px-8 py-4 rounded-full shadow-lg transition-all duration-300 uppercase tracking-widest"
+                                    >
+                                        Get a Free Quote
+                                    </Link>
                                 </div>
                             </div>
                         </motion.div>

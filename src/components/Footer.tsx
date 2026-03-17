@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 
 const footerCompany = [
     { label: "About Us", href: "/about" },
-    { label: "Success Stories", href: "/success-stories" },
     { label: "Privacy Policy", href: "/privacy-policy" },
     { label: "Terms & Conditions", href: "/terms" },
     { label: "Contact Us", href: "/contact" },
@@ -12,16 +11,10 @@ const footerCompany = [
 const footerServices = [
     { label: "Web Development", href: "/services/web-development" },
     { label: "Mobile App Development", href: "/services/mobile-app-development" },
-    { label: "Cloud Solutions", href: "/services/cloud-solutions" },
     { label: "Custom Software Development", href: "/services/custom-software" },
 ];
 
-const footerHowToStart = [
-    { label: "You Asked", href: "/how-to-start#you-asked" },
-    { label: "We Proceed", href: "/how-to-start#we-proceed" },
-    { label: "Negotiate", href: "/how-to-start#negotiate" },
-    { label: "You Get", href: "/how-to-start#you-get" },
-];
+
 
 const socialIcons = [
     { src: "/linkedin.svg", alt: "LinkedIn" },
@@ -35,7 +28,7 @@ export const Footer = (): JSX.Element => {
     return (
         <footer className="bg-[#1a1f3a] border-t border-white/10 py-12">
             <div className="px-8 lg:px-16 xl:px-24 2xl:px-32">
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-16 mb-12">
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:gap-16 mb-12">
                     <div>
                         <div className="mb-8">
                             <img
@@ -54,7 +47,7 @@ export const Footer = (): JSX.Element => {
                             <div className="flex items-center gap-3">
                                 <PhoneIcon className="w-6 h-6 text-[#00d4ff]" />
                                 <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-lg tracking-[0] leading-[normal]">
-                                    +94 713249222
+                                    +94 77 375 7039
                                 </p>
                             </div>
 
@@ -70,11 +63,13 @@ export const Footer = (): JSX.Element => {
                                 <p className="[font-family:'Poppins',Helvetica] font-normal text-white text-lg tracking-[0] leading-[normal]">
                                     Sofast Tech Solutions
                                     <br />
-                                    Level 35
+                                    Level 12
                                     <br />
-                                    World Trade Center
+                                    123 Queen Street
                                     <br />
-                                    Colombo 01
+                                    Auckland CBD
+                                    <br />
+                                    New Zealand
                                 </p>
                             </div>
                         </div>
@@ -135,22 +130,7 @@ export const Footer = (): JSX.Element => {
                         </nav>
                     </div>
 
-                    <div>
-                        <h3 className="[font-family:'Poppins',Helvetica] font-semibold text-white text-[22px] tracking-[0] leading-[normal] mb-6">
-                            How to Start
-                        </h3>
-                        <nav className="space-y-4">
-                            {footerHowToStart.map((link, index) => (
-                                <Link
-                                    key={index}
-                                    to={link.href}
-                                    className="block [font-family:'Poppins',Helvetica] font-normal text-white/80 text-lg tracking-[0] leading-[normal] hover:text-[#00d4ff] transition-colors"
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </nav>
-                    </div>
+
                 </div>
 
                 <div className="border-t border-white/10 pt-6">

@@ -207,9 +207,7 @@ export const HowToStart = () => {
                             Schedule Free Consultation
                             <ArrowRightIcon className="ml-2 w-6 h-6" />
                         </Button>
-                        <Button className="rounded-xl border-2 border-white bg-transparent hover:bg-white text-white hover:text-[#16205e] [font-family:'Poppins',Helvetica] font-bold text-lg px-12 py-6 transition-all hover:scale-105">
-                            View Our Work
-                        </Button>
+
                     </div>
                 </div>
             </PageSection>

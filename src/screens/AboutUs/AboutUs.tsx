@@ -167,18 +167,8 @@ export const AboutUs = () => {
                         transition={{ duration: 0.6, delay: 0.3 }}
                         className="flex flex-col sm:flex-row gap-4"
                     >
-                        <a
-                            href="/contact"
-                            className="inline-flex items-center justify-center gap-2 bg-[#00d4ff] text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-full hover:bg-white transition-all duration-300 shadow-lg hover:shadow-xl"
-                        >
-                            Work With Us <ArrowRightIcon className="w-4 h-4" />
-                        </a>
-                        <a
-                            href="/projects"
-                            className="inline-flex items-center justify-center gap-2 bg-white/10 border border-white/20 text-white font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-full hover:bg-white/20 transition-all duration-300"
-                        >
-                            View Our Work
-                        </a>
+
+
                     </motion.div>
                 </div>
             </section>
@@ -255,12 +245,7 @@ export const AboutUs = () => {
                                     </motion.li>
                                 ))}
                             </ul>
-                            <a
-                                href="/contact"
-                                className="inline-flex items-center gap-2 bg-[#0e1b36] text-white font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-full hover:bg-[#6a5acd] transition-all duration-300 shadow-lg hover:shadow-xl mt-4"
-                            >
-                                Start a Conversation <ArrowRightIcon className="w-4 h-4" />
-                            </a>
+
                         </motion.div>
                     </div>
                 </div>
@@ -427,20 +412,7 @@ export const AboutUs = () => {
                         <p className="text-white/85 text-xl mb-10 max-w-2xl mx-auto leading-relaxed">
                             Let's talk about your project. We'll define the scope, design the solution, and deliver on time — every time.
                         </p>
-                        <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                            <a
-                                href="/contact"
-                                className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-[#0e1b36] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl"
-                            >
-                                Start Your Project <ArrowRightIcon className="w-4 h-4" />
-                            </a>
-                            <a
-                                href="/services"
-                                className="inline-flex items-center justify-center gap-2 bg-white/15 border-2 border-white text-white font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-white hover:text-[#0e1b36] transition-all duration-300"
-                            >
-                                Explore Services
-                            </a>
-                        </div>
+
                     </motion.div>
                 </div>
             </section>

@@ -43,7 +43,8 @@ const stats = [
         image: "/fun-fact1.jpg"
     },
     {
-        number: "24/7",
+        number: "24",
+        suffix: "/7",
         title: "Support & Maintenance",
         description: "Round-the-clock technical support ensuring your mission-critical applications are always secure and running.",
         color: "from-purple-600/70 via-purple-400/60 to-transparent",
@@ -89,7 +90,7 @@ export const StatsCardsSection = () => {
                                 {/* Number */}
                                 <div className="mb-6 pointer-events-none">
                                     <span className={`text-6xl lg:text-7xl font-bold bg-gradient-to-r ${stat.color} bg-clip-text text-transparent flex items-center`}>
-                                        <CountUp to={stat.number} />
+                                        <CountUp to={stat.number} suffix={stat.suffix} />
                                     </span>
                                 </div>
 

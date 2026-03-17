@@ -1,7 +1,6 @@
 import { PageSection } from "../../components/shared/PageSection";
-import { Button } from "../../components/ui/button";
 import { motion } from "motion/react";
-import { ArrowRightIcon, CheckCircle, Users, Star, Award, Rocket } from "lucide-react";
+import { CheckCircle, Users, Star, Award, Rocket } from "lucide-react";
 
 const caseStudies = [
     {
@@ -422,17 +421,7 @@ export const SuccessStories = () => {
                         >
                             Let's work together to achieve exceptional results for your business with cutting-edge technology solutions.
                         </motion.p>
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            transition={{ delay: 0.3 }}
-                        >
-                            <Button className="rounded-xl bg-gradient-to-r from-cyan-500 to-purple-600 hover:from-cyan-600 hover:to-purple-700 text-white [font-family:'Poppins',Helvetica] font-bold text-base lg:text-lg px-10 py-6 shadow-2xl hover:shadow-cyan-500/30 hover:scale-105 transition-all duration-300 border-0">
-                                Start Your Project
-                                <ArrowRightIcon className="ml-2 w-5 h-5" />
-                            </Button>
-                        </motion.div>
+
                     </div>
                 </div>
             </PageSection>

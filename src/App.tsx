@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Navbar } from "./components/Navbar";
+import { ScrollToTop } from "./components/ScrollToTop";
 import { Footer } from "./components/Footer";
 import { Frame } from "./screens/Frame";
 import { AboutUs } from "./screens/AboutUs/AboutUs";
@@ -17,6 +18,7 @@ import { HowToStart } from "./screens/HowToStart/HowToStart";
 export const App = () => {
     return (
         <BrowserRouter>
+            <ScrollToTop />
             <Routes>
                 <Route path="/" element={<Frame />} />
                 <Route path="/about" element={<><Navbar /><AboutUs /><Footer /></>} />

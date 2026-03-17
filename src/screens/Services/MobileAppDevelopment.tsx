@@ -488,8 +488,8 @@ export const MobileAppDevelopment = () => {
                         transition={{ duration: 0.8, ease: "easeInOut" }}
                         className="absolute inset-0"
                     >
-                        <img src={slide.image} alt="" className="w-full h-full object-fill brightness-[0.45]" style={{ objectPosition: slide.objectPosition }} />
-                        <div className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/90 to-black/80" />
+                        <img src={slide.image} alt="" className="w-full h-full object-cover brightness-[0.55]" style={{ objectPosition: slide.objectPosition }} />
+                        <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent" />
                     </motion.div>
                 </AnimatePresence>
 
@@ -508,10 +508,10 @@ export const MobileAppDevelopment = () => {
                             <span className="inline-block text-white/90 font-semibold tracking-[0.15em] uppercase mb-4 text-sm pl-3" style={{ borderLeft: `4px solid ${slide.accent}` }}>
                                 {slide.tag}
                             </span>
-                            <h1 className="font-extrabold text-white text-4xl md:text-6xl lg:text-7xl mb-6 leading-[1.1] uppercase drop-shadow-lg" style={{ fontFamily: "'Poppins', sans-serif" }}>
+                            <h1 className="font-extrabold text-white text-3xl sm:text-4xl md:text-6xl lg:text-7xl mb-6 leading-[1.2] md:leading-[1.1] uppercase drop-shadow-lg" style={{ fontFamily: "'Poppins', sans-serif" }}>
                                 {slide.headline[0]} <br /> {slide.headline[1]}
                             </h1>
-                            <p className="text-white/85 text-lg lg:text-xl leading-relaxed mb-10 max-w-lg font-medium">
+                            <p className="text-white/85 text-base md:text-lg lg:text-xl leading-relaxed mb-10 max-w-lg font-medium">
                                 {slide.description}
                             </p>
                             <Button className="text-white px-10 py-6 rounded-full font-bold text-sm tracking-widest uppercase shadow-xl hover:shadow-2xl transition-all duration-300 hover:scale-105" style={{ backgroundColor: slide.accent }}>
@@ -521,11 +521,11 @@ export const MobileAppDevelopment = () => {
                     </AnimatePresence>
                 </div>
 
-                <button onClick={goPrev} aria-label="Previous slide" className="absolute left-4 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/30 flex items-center justify-center text-white transition-all duration-200 backdrop-blur-sm">
-                    <ChevronLeftIcon className="w-6 h-6" />
+                <button onClick={goPrev} aria-label="Previous slide" className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/20 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-all duration-200 backdrop-blur-sm">
+                    <ChevronLeftIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
-                <button onClick={goNext} aria-label="Next slide" className="absolute right-4 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-12 h-12 rounded-full bg-white/10 hover:bg-white/25 border border-white/30 flex items-center justify-center text-white transition-all duration-200 backdrop-blur-sm">
-                    <ChevronRightIcon className="w-6 h-6" />
+                <button onClick={goNext} aria-label="Next slide" className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 z-30 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/20 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-all duration-200 backdrop-blur-sm">
+                    <ChevronRightIcon className="w-5 h-5 sm:w-6 sm:h-6" />
                 </button>
 
                 <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 flex flex-col items-center gap-3">
@@ -608,9 +608,7 @@ export const MobileAppDevelopment = () => {
                                     </motion.li>
                                 ))}
                             </ul>
-                            <a href="/contact" className="inline-flex items-center gap-2 bg-[#0e1b36] text-white font-bold text-sm tracking-widest uppercase px-8 py-4 rounded-full hover:bg-[#6a5acd] transition-all duration-300 shadow-lg hover:shadow-xl mt-4">
-                                Start Your Project <ArrowRightIcon className="w-4 h-4" />
-                            </a>
+
                         </motion.div>
                     </div>
                 </div>
@@ -634,9 +632,7 @@ export const MobileAppDevelopment = () => {
                             <a href="/contact" className="inline-flex items-center justify-center gap-2 bg-white text-[#0e1b36] font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-[#0e1b36] hover:text-white transition-all duration-300 shadow-xl hover:shadow-2xl">
                                 Get a Free Quote <ArrowRightIcon className="w-4 h-4" />
                             </a>
-                            <a href="/projects" className="inline-flex items-center justify-center gap-2 bg-white/15 border-2 border-white text-white font-bold text-sm tracking-widest uppercase px-10 py-5 rounded-full hover:bg-white hover:text-[#0e1b36] transition-all duration-300">
-                                View Our Work
-                            </a>
+
                         </div>
                     </motion.div>
                 </div>

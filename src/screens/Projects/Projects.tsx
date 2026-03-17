@@ -437,17 +437,7 @@ export const Projects = () => {
                     />
 
                     <div className="relative z-10">
-                        <motion.div
-                            initial={{ scale: 0 }}
-                            whileInView={{ scale: 1 }}
-                            viewport={{ once: true }}
-                            className="inline-flex items-center gap-2 px-6 py-2 bg-white/20 backdrop-blur-sm rounded-full mb-6"
-                        >
-                            <Sparkles className="w-5 h-5 text-yellow-300" />
-                            <span className="[font-family:'Poppins',Helvetica] text-white font-semibold">
-                                Start Your Project Today
-                            </span>
-                        </motion.div>
+
                         <h2 className="[font-family:'Poppins',Helvetica] font-bold text-white text-4xl lg:text-5xl mb-6">
                             Ready to Build Something Amazing?
                         </h2>
